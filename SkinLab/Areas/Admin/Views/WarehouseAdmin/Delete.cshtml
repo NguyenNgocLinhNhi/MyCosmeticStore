@@ -1,0 +1,53 @@
+﻿@model SkinLab.Models.Warehouse
+
+@{
+    ViewBag.Title = "Xóa Kho Hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-trash-alt"></i> Xác Nhận Xóa Kho Hàng</h2>
+        <hr />
+    </div>
+</div>
+
+<div class="alert alert-danger">
+    <h4>Bạn có chắc chắn muốn xóa kho hàng này không?</h4>
+    <p>
+        **Việc xóa có thể ảnh hưởng đến các dữ liệu liên quan (ví dụ: tồn kho, lịch sử nhập xuất).**
+    </p>
+</div>
+
+<div>
+    <h4>Thông tin Kho: **@Html.DisplayFor(model => model.warehouseName)**</h4>
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.warehouseName)</dt>
+        <dd>@Html.DisplayFor(model => model.warehouseName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.warehouseName)</dt>
+        <dd>@Html.DisplayFor(model => model.warehouseName)</dd>
+
+        <dt>Quản lý Kho</dt>
+        <dd>
+            @{
+                var managerName = Model.Account?.UserProfile?.fullName ?? Model.Account?.username ?? "Chưa gán";
+            }
+            @managerName (ID: @Html.DisplayFor(model => model.managerId))
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color mt-4">
+            <button type="submit" class="btn btn-danger">
+                <i class="fas fa-trash"></i> Xóa
+            </button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary ml-2">
+                <i class="fas fa-undo"></i> Hủy và Quay lại
+            </a>
+        </div>
+    }
+</div>

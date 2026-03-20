@@ -1,0 +1,118 @@
+﻿@{
+    // Thiết lập tiêu đề trang
+    ViewBag.Title = "Giới thiệu SkinLab Beauty & Skin";
+
+    // Nếu bạn đang sử dụng Layout chung, hãy chỉ định đường dẫn:
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+}
+
+<div class="hero-section hero-about-us mb-5">
+    <div class="container text-center text-white">
+        <h1 class="font-weight-bold hero-main-title">
+            SkinLab Beauty & Skin
+        </h1>
+        <h2 class="hero-sub-title">
+            Dưỡng Da Căng Mịn & Khỏe Mạnh
+        </h2>
+        <p class="lead mb-4 hero-description">
+            Khám phá bộ sưu tập các sản phẩm dưỡng ẩm, phục hồi và chăm sóc da chính hãng, an toàn và hiệu quả. Mua sắm dễ dàng, nhận tư vấn tận tâm và giao hàng nhanh chóng để làn da bạn luôn mềm mịn, rạng rỡ mỗi ngày.
+        </p>
+
+        <a href="@Url.Action("Products", "Store")" class="btn btn-primary btn-lg custom-btn-blue">
+            Khám phá sản phẩm
+        </a>
+    </div>
+</div>
+
+<div class="container mt-5 mb-5">
+
+    <div class="row">
+        <div class="col-12 text-center">
+            <hr class="my-4">
+        </div>
+    </div>
+
+    <div class="row align-items-center extra-large-mb">
+        <div class="col-lg-6 mb-4">
+            <h3 class="text-primary">Câu Chuyện:</h3>
+            <p>
+                SkinLab được thành lập vào năm 2025, bắt đầu từ đam mê chăm sóc làn da và mong muốn giúp mọi người tự tin hơn với làn da khỏe đẹp. Chúng tôi tập trung vào công thức lành tính, hiệu quả và trải nghiệm mua sắm tiện lợi, đồng hành cùng khách hàng trong hành trình chăm sóc da mỗi ngày.
+            </p>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <img src="~/Content/images/abouts/about-story-img.png" class="img-fluid rounded shadow-sm content-img-fixed" alt="Hình ảnh Câu chuyện">
+        </div>
+    </div>
+
+    <div class="row align-items-center flex-row-reverse mt-5 mb-5">
+        <div class="col-lg-6 mb-4">
+            <img src="~/Content/images/abouts/about-mission-img.png" class="img-fluid rounded shadow-sm content-img-fixed" alt="Hình ảnh Mục tiêu">
+        </div>
+        <div class="col-lg-6 mb-4">
+            <h3 class="text-primary">Mục tiêu:</h3>
+            <p>
+                Trở thành thương hiệu mỹ phẩm đáng tin cậy, cung cấp giải pháp chăm sóc da chuyên sâu và phù hợp với mọi loại da, giúp khách hàng cảm nhận sự khác biệt ngay từ lần sử dụng đầu tiên.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+
+
+<div class="container skinlab-features-section mb-5">
+
+    <h2 class="section-title text-start skinlab-title mb-5">Khám Phá SkinLab</h2>
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <div class="feature-item d-flex align-items-start mb-4">
+                <i class="fa fa-globe feature-icon"></i>
+                <div>
+                    <h4 class="feature-heading">Làn da khỏe - Tự tin mỗi ngày</h4>
+                    <p class="feature-text">
+                        SkinLab & Beautiful & Skin cung cấp sản phẩm dưỡng ẩm và chăm sóc da chính hãng, lành tính, giúp da mềm mịn và rạng rỡ chỉ sau 1 tuần.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature-item d-flex align-items-start mb-4">
+                <i class="fa fa-lock feature-icon"></i>
+                <div>
+                    <h4 class="feature-heading">Mua sắm dễ dàng - Tận tâm & đáng tin cậy</h4>
+                    <p class="feature-text">
+                        Website thân thiện, thanh toán nhanh chóng và tư vấn nhiệt tình. Giá cả hợp lý, giao hàng nhanh, khách hàng hoàn toàn yên tâm.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="feature-item d-flex align-items-start mb-4">
+                <i class="fa fa-user feature-icon"></i>
+                <div>
+                    <h4 class="feature-heading">Yêu Làn Da – Chăm Sóc Từ SkinLab</h4>
+                    <p class="feature-text">
+                        Tại SkinLab & Beautiful & Skin, mọi sản phẩm đều được phát triển để cấp ẩm nhanh, an toàn và hiệu quả. Khách hàng chỉ sau một tuần sử dụng đã cảm nhận sự khác biệt.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feature-item d-flex align-items-start mb-4">
+                <i class="fa fa-calendar-check-o feature-icon"></i>
+                <div>
+                    <h4 class="feature-heading">Da Mềm Mịn, Rạng Rỡ Từ SkinLab</h4>
+                    <p class="feature-text">
+                        Chăm sóc da chưa bao giờ dễ dàng đến thế với SkinLab & Beautiful & Skin. Sản phẩm được thiết kế để cấp ẩm nhanh, an toàn và hiệu quả, giúp làn da mềm mịn chỉ sau vài ngày sử dụng.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

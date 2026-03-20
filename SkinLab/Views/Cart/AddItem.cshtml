@@ -1,0 +1,88 @@
+﻿@using SkinLab.Models.DBContext
+@model Product
+
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title text-primary">Thêm vào Giỏ hàng</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    @if (Model != null && Model.stock > 0)
+    {
+        @* THAY THẾ: SỬ DỤNG THẺ <form> HTML và thuộc tính data-ajax *@
+        <form method="post"
+              action="@Url.Action("AddItem", "Cart")"
+              data-ajax="true"
+              data-ajax-method="POST"
+              data-ajax-success="onModalAddItemSuccess" // <<< Gọi hàm mới
+              data-ajax-failure="onAddItemFailure"
+              id="modalAddItemForm">
+
+            @Html.AntiForgeryToken()
+            @Html.Hidden("productId", Model.productId)
+
+            <div class="modal-body">
+                <div class="media mb-3 align-items-center">
+                    <img src="@Url.Content(Model.imageUrl)" alt="@Model.name" class="mr-3 img-fluid" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+                    <div class="media-body">
+                        <h6 class="mt-0 font-weight-bold">@Model.name</h6>
+                        <p class="text-danger">@string.Format("{0:N0}", Model.price) VNĐ</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Số lượng:</label>
+                    <input type="number"
+                           name="quantity"
+                           class="form-control text-center"
+                           value="1"
+                           min="1"
+                           max="@Model.stock"
+                           required style="width: 100px;">
+                </div>
+
+                <p class="text-muted"><small>Tồn kho: @Model.stock sản phẩm</small></p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-custom-primary" id="confirmAddItemBtn">
+                    <i class="fa fa-cart-plus"></i> Xác nhận thêm
+                </button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <div class="modal-body text-center">
+            <p class="text-danger font-weight-bold">Sản phẩm này hiện đã hết hàng!</p>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+        </div>
+    }
+
+    <a href="#" class="btn-add-to-cart"
+       data-product-id="1"
+       onclick="addToCart(this); return false;">Thêm vào Giỏ</a>
+
+    <script>
+    function addToCart(element) {
+        var productId = $(element).data('product-id');
+
+        $.ajax({
+            type: "POST",
+            url: "@Url.Action("AddItem", "Cart")", // URL POST chính xác
+            data: { productId: productId, quantity: 1 }, // Gửi dữ liệu dưới dạng POST body
+            success: function(response) {
+                if (response.success) {
+                    alert("Đã thêm: " + response.productName);
+                    // Cập nhật badge giỏ hàng (sử dụng window.updateCartCount)
+                } else {
+                    alert("Lỗi: " + response.message);
+                }
+            }
+        });
+    }
+    </script>
+</div>

@@ -1,0 +1,210 @@
+﻿/* File: Content/css/form-product-utility.css */
+
+/* ======================================= */
+/* STORE FRONT & PRODUCT CARD */
+/* ======================================= */
+
+.sidebar-filter-box {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.filter-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.filter-list {
+    padding-left: 0;
+    list-style: none;
+    margin-top: 10px;
+}
+
+    .filter-list li a {
+        color: var(--text-color);
+        display: block;
+        padding: 3px 0;
+        transition: color 0.2s;
+    }
+
+        .filter-list li a:hover, .filter-list li a.active-filter {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+
+/* --- Product Card --- */
+.product-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    transition: box-shadow 0.3s;
+}
+
+    .product-card:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.product-img-f {
+    max-height: 200px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    display: block;
+}
+
+/* (Thêm các style liên quan đến Product Card, Badge nếu cần) */
+
+
+/* ======================================= */
+/* 11. FORM AUTHENTICATION FIXES & PROFILE STYLES */
+/* (SỬA LỖI CĂN CHỈNH KHOẢNG CÁCH) */
+/* ======================================= */
+
+/* Lỗi Form chung: Đảm bảo label và input có khoảng cách */
+/* SỬA LỖI CĂN CHỈNH LABEL: Buộc font-weight đồng đều */
+.form-label {
+    /* Đảm bảo style chung cho label ở mọi form */
+    font-size: 1rem;
+    font-weight: 600; /* Làm chữ đậm hơn */
+    color: var(--text-color);
+    margin-bottom: 0.5rem; /* Tăng khoảng cách giữa Label và Input */
+    display: block;
+    width: 100%;
+}
+
+.register-form .form-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a4a4a;
+    margin-bottom: 5px;
+    display: block;
+    width: 100%;
+}
+
+.form-control {
+    border-radius: 4px;
+    height: 45px; /* Chiều cao cố định cho tất cả inputs */
+    font-size: 15px;
+}
+
+/* SỬA LỖI AVATAR VÀ CĂN CHỈNH TIÊU ĐỀ */
+.avatar-xl {
+    width: 250px !important;
+    height: 250px !important;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    /* Margin cho Avatar để cách xa các phần tử khác */
+    margin-bottom: 10px;
+}
+
+/* Nút Icon Chỉnh sửa */
+.btn-edit-avatar {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    line-height: 1;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+/* Fix tiêu đề màu xanh đậm (blue) */
+.text-primary {
+    color: #19345E !important;
+}
+
+/* ======================================= */
+/* UTILITY & TOAST STYLES */
+/* ======================================= */
+
+/* Thiết lập mặc định cho Toastr */
+.toast-success {
+    background-color: #28a745 !important; /* Màu xanh lá */
+}
+
+.toast-error {
+    background-color: #dc3545 !important; /* Màu đỏ */
+}
+
+.toast-warning {
+    background-color: #ffc107 !important; /* Màu vàng */
+    color: #333 !important; /* Đặt màu chữ đen cho toast màu vàng */
+}
+/* Đảm bảo nội dung toast hiển thị màu trắng để nổi bật */
+#toast-container .toast {
+    color: white !important;
+    opacity: 0.9;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+/* Nếu bạn có khối .toast-header, hãy đảm bảo màu nền của nó */
+.toast-header.bg-success {
+    background-color: #28aa46 !important;
+    color: white !important;
+}
+
+/* File: form-product-utility.css (SỬA LỖI XẾP HÀNG NGANG & VỊ TRÍ) */
+
+/* 1. Đảm bảo khối cha Flexbox được áp dụng (cho label và input-group) */
+/* Cần kiểm tra View chứa nó có display: flex không. Giả định có: */
+/* <div class="d-flex align-items-center mb-4">...</div> */
+
+
+/* 2. KHỐI ĐIỀU KHIỂN SỐ LƯỢNG: Buộc Flexbox và Chiều cao đồng bộ */
+.input-group.quantity-control {
+    display: flex !important; /* Bắt buộc Flexbox */
+    flex-wrap: nowrap; /* Quan trọng: Ngăn không cho các nút xuống hàng */
+    align-items: stretch; /* Đảm bảo các phần tử có cùng chiều cao */
+
+    width: 130px !important; /* Đặt chiều rộng hợp lý */
+    height: 35px !important; /* Chiều cao cố định cho toàn bộ khối */
+    border: 1px solid #ced4da;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+/* 3. NÚT VÀ INPUT: Loại bỏ Border và Bo góc lỗi */
+.quantity-control .btn {
+    /* Loại bỏ hoàn toàn hình tròn và border thừa */
+    border-radius: 0 !important;
+    border: none !important;
+    width: 35px !important; /* Giữ kích thước nút nhỏ */
+    height: 35px !important;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Ngăn nút bị co lại */
+}
+
+/* 4. INPUT SỐ LƯỢNG */
+.quantity-control input.form-control {
+    border: none !important;
+    box-shadow: none !important;
+    text-align: center;
+    flex-grow: 1; /* Cho phép Input chiếm hết không gian giữa */
+    height: 35px !important;
+    padding: 0;
+}
+
+/* Áp dụng cho khối cột Form và khối cột Ảnh */
+.col-md-6.order-1,
+.col-md-6.order-2 {
+    /* Buộc margin-top trên màn hình trung bình trở lên */
+    margin-top: 3rem !important;
+}
+/* (Thêm các style Toast và Quantity Control khác ở đây) */
+/* ... */

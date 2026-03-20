@@ -1,0 +1,59 @@
+﻿@model SkinLab.Models.DBContext.ImportReceipt
+@{
+    ViewBag.Title = "Chỉnh sửa Phiếu nhập #" + Model.importId;
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">📝 Chỉnh sửa Phiếu nhập kho #@Model.importId</h2>
+    <hr />
+
+    @using (Html.BeginForm("Edit", "ImportAdmin", FormMethod.Post, new { id = "editImportForm" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.importId)
+        @Html.HiddenFor(m => m.staffId)
+        @Html.HiddenFor(m => m.importDate)
+        @Html.HiddenFor(m => m.totalAmount) @* Giữ nguyên tổng tiền cũ vì không sửa chi tiết *@
+
+        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+        <div class="card shadow-sm p-4 mb-4">
+            <h4 class="fw-bold text-primary mb-3">Thông tin chung</h4>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Nhà cung cấp <span class="text-danger">*</span></label>
+                    @Html.DropDownListFor(m => m.supplierId, (SelectList)ViewBag.Suppliers, new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.supplierId, "", new { @class = "text-danger" })
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-semibold">Ngày nhập</label>
+                  
+                    <p class="form-control-static form-control bg-light">@Model.importDate?.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Ghi chú</label>
+                @Html.TextAreaFor(m => m.note, new { @class = "form-control", placeholder = "Ghi chú về lô hàng", rows = 3 })
+                @Html.ValidationMessageFor(m => m.note, "", new { @class = "text-danger" })
+            </div>
+            
+             <div class="alert alert-warning mt-3">
+                <i class="bi bi-exclamation-triangle-fill"></i> **Lưu ý:** Trang này chỉ cho phép chỉnh sửa thông tin chung (NCC, Ghi chú). Để sửa Chi tiết sản phẩm, bạn phải **xóa phiếu nhập** và tạo lại phiếu mới.
+            </div>
+        </div>
+
+        <div class="card shadow-sm p-4">
+            <h4 class="fw-bold text-dark">Tổng tiền phiếu nhập: 
+                <span class="text-danger">@Model.totalAmount?.ToString("N0") VNĐ</span>
+            </h4>
+            
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top mt-3">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Lưu thay đổi</button>
+                <a href="@Url.Action("Details", new { id = Model.importId })" class="btn btn-secondary">Hủy</a>
+            </div>
+        </div>
+    }
+</div>

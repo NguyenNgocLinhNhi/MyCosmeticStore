@@ -1,0 +1,86 @@
+﻿/* File: Content/css/global-base.css (Thiết lập chung và Biến) */
+
+/* ======================================= */
+/* 1. Thiết lập chung & Colors */
+/* ======================================= */
+:root {
+    --primary-color: #3b5998; /* Màu xanh đậm (Navy) - SkinLab */
+    --secondary-color: #d81b60; /* Màu nhấn (Hồng/Đỏ) */
+    --text-color: #4a4a4a;
+    --background-color: #f6f7fb; /* Màu nền nhẹ của các section */
+    --border-color: #e0e0e0;
+    --footer-bg-color: #EFECE9; /* Màu nền mới theo yêu cầu */
+    --success-color: #28a745;
+    --error-color: #dc3545;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: var(--text-color);
+    background-color: #ffffff;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* ======================================= */
+/* 2. BUTTONS (SkinLab Style) */
+/* ======================================= */
+
+.btn {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+/* Nút chính - màu hồng */
+.btn-primary,
+.btn-custom-primary {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+}
+
+    .btn-primary:hover,
+    .btn-custom-primary:hover {
+        background-color: #a3144a;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+    }
+
+/* Nút viền xanh (phụ) */
+.btn-outline-secondary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: white !important; /* Nền trắng */
+}
+
+    .btn-outline-secondary:hover {
+        background-color: var(--primary-color) !important;
+        color: white !important;
+    }
+
+/* Nút Đăng ký (Màu xanh đậm theo ảnh) - Ghi đè */
+.btn-primary {
+    background-color: #19345E !important;
+    border-color: #19345E !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+}
+
+    .btn-primary:hover {
+        background-color: #2a5286 !important;
+        border-color: #2a5286 !important;
+    }

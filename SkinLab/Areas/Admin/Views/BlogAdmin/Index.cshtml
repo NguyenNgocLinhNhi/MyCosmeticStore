@@ -1,0 +1,79 @@
+﻿@model IEnumerable<SkinLab.Models.ViewModels.BlogVM>
+@{
+    ViewBag.Title = "Quản lý blog";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Danh sách bài viết</h2>
+    <hr />
+
+    <div class="d-flex justify-content-between mb-4">
+        <div class="input-group w-50 me-2">
+            <input type="text" class="form-control" placeholder="Tìm kiếm bài viết...">
+            <button class="btn btn-primary" type="button">Tìm kiếm</button>
+        </div>
+        <a href="@Url.Action("Create")" class="btn btn-success">Thêm mới</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">STT</th>
+                        <th style="width: 25%;">Tiêu đề</th>
+                        <th style="width: 15%;">Tác giả</th>
+                        <th style="width: 15%;">Danh mục</th>
+                        <th style="width: 15%;">Ngày tạo</th>
+                        <th style="width: 10%;">Trạng thái</th>
+                        <th style="width: 15%;" class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{int stt = 1;}
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td>@item.title</td>
+                            <td>@item.author</td>
+                            <td>@item.CategoryNames</td>
+
+                            <td>
+                                @{
+                                    if (item.createdAt.HasValue)
+                                    {
+                                        @item.createdAt.Value.ToString("dd/MM/yyyy HH:mm:ss")
+                                    }
+                                    else
+                                    {
+                                        @:N/A
+                                    }
+                                }
+                            </td>
+
+                            <td>
+                                @{
+                                    string statusClass = "bg-secondary";
+                                    string statusText = "N/A";
+                                    switch (item.status)
+                                    {
+                                        case "Approved": statusText = "Đã duyệt"; statusClass = "bg-success"; break;
+                                        case "Rejected": statusText = "Đã từ chối"; statusClass = "bg-danger"; break;
+                                        case "Pending": statusText = "Chờ duyệt"; statusClass = "bg-warning text-dark"; break;
+                                    }
+                                }
+                                <span class="badge @statusClass">@statusText</span>
+                            </td>
+
+                            <td class="text-center">
+                                <a href="@Url.Action("Details", new { id = item.blogId })" class="btn btn-sm btn-info">Xem</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,104 @@
+﻿@model SkinLab.Models.ViewModels.BlogDetailViewModel
+@{
+    // Thiết lập Layout và Tiêu đề
+    ViewBag.Title = Model.Blog.title;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS Tùy chỉnh cho trang Blog Detail */
+    .blog-content-wrapper {
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    .blog-meta {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .related-blog-item {
+        min-height: 250px;
+        border: 1px solid #eee;
+        padding: 15px;
+        border-radius: 8px;
+        transition: box-shadow 0.3s;
+    }
+
+        .related-blog-item:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+    .related-blog-img {
+        height: 150px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 10px;
+    }
+</style>
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <h1 class="blog-main-title text-primary mb-3">@Model.Blog.title</h1>
+
+            <div class="blog-meta mb-4">
+                <i class="fa fa-user me-1"></i> Tác giả: <strong>@Model.AuthorName</strong>
+                | <i class="fa fa-calendar me-1"></i> Ngày đăng: @Model.Blog.createdAt.ToString("dd/MM/yyyy")
+                | Danh mục:
+                @foreach (var cat in Model.Blog.BlogCategory)
+                {
+                    <span class="badge bg-secondary me-1">@cat.name</span>
+                }
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.Blog.imageUrl))
+            {
+                <img src="@Url.Content(Model.Blog.imageUrl)" class="img-fluid rounded mb-5" style="max-height: 400px; width: 100%; object-fit: cover;" alt="@Model.Blog.title" />
+            }
+
+            <div class="blog-content-wrapper">
+                @Html.Raw(Model.Blog.content) @* Hiển thị nội dung đầy đủ (nếu là HTML) *@
+            </div>
+
+            <hr class="my-5" />
+
+            <h3 class="mb-4 text-primary"><i class="fa fa-arrow-right me-2"></i> Bài viết gợi ý khác</h3>
+
+            @if (Model.RelatedBlogs != null && Model.RelatedBlogs.Any())
+            {
+                <div class="row g-4">
+                    @foreach (var relatedBlog in Model.RelatedBlogs)
+                    {
+                        <div class="col-md-4">
+                            <a href="@Url.Action("BlogDetail", "Home", new { id = relatedBlog.BlogId })" class="text-decoration-none text-dark">
+                                <div class="related-blog-item">
+                                    @if (!string.IsNullOrEmpty(relatedBlog.ImageUrl))
+                                    {
+                                        <img src="@Url.Content(relatedBlog.ImageUrl)" alt="@relatedBlog.Title" class="related-blog-img" />
+                                    }
+                                    <h5 class="fw-bold">@relatedBlog.Title</h5>
+                                    <p class="small text-muted">@relatedBlog.Summary</p>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">Hiện chưa có bài viết liên quan nào khác.</p>
+            }
+
+            <div class="mt-5 text-center">
+                <a href="@Url.Action("Blog", "Home")" class="btn btn-outline-secondary">
+                    <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách Blog
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

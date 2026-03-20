@@ -1,0 +1,68 @@
+﻿@model SkinLab.Models.ViewModels.ProductVM
+@{
+    ViewBag.Title = "Thêm sản phẩm mới";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>➕ Thêm sản phẩm mới</h2>
+    <hr />
+
+    @using (Html.BeginForm("Create", "ProductAdmin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Tên sản phẩm</label>
+                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", placeholder = "Nhập tên sản phẩm" })
+                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Giá bán (VNĐ)</label>
+                @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", step = "1000" })
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">Số lượng tồn</label>
+                @Html.TextBoxFor(m => m.Stock, new { @class = "form-control", type = "number", min = "0" })
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mô tả</label>
+            @Html.TextAreaFor(m => m.Description, 5, 100, new { @class = "form-control" })
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Danh mục</label>
+                @Html.DropDownList("CategoryId", null, "-- Chọn danh mục --", new { @class = "form-select" })
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Thương hiệu</label>
+                @Html.DropDownList("BrandId", null, "-- Chọn thương hiệu --", new { @class = "form-select" })
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Trạng thái</label>
+                @Html.DropDownListFor(m => m.Status,
+                    new SelectList(new[] { "Available", "OutOfStock" }),
+                    "-- Chọn trạng thái --",
+                    new { @class = "form-select" })
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Ảnh sản phẩm</label>
+            <input type="file" name="newImageFile" class="form-control" accept="image/*" />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">💾 Lưu</button>
+            <a href="@Url.Action("Index")" class="btn btn-secondary">⬅️ Quay lại</a>
+        </div>
+    }
+</div>

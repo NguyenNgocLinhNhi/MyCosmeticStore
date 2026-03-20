@@ -1,0 +1,74 @@
+﻿@model IEnumerable<SkinLab.Models.ViewModels.AccountVM>
+@{
+    ViewBag.Title = "Quản lý nhân viên";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<style>
+    .staff-table thead th {
+        background-color: #e0f7ff;
+        font-weight: bold;
+        color: #1a2b63;
+    }
+</style>
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Danh sách nhân viên</h2>
+    <hr />
+
+    <div class="d-flex justify-content-between mb-4">
+        <div class="input-group w-50 me-2">
+            <input type="text" class="form-control" placeholder="Tìm kiếm nhân viên...">
+            <button class="btn btn-primary" type="button">Tìm kiếm</button>
+        </div>
+        <a href="@Url.Action("Create")" class="btn btn-success">Thêm nhân viên mới</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 staff-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">STT</th>
+                        <th style="width: 15%;">Mã NV</th>
+                        <th style="width: 20%;">Họ tên</th>
+                        <th style="width: 15%;">Email</th>
+                        <th style="width: 10%;">Vai trò</th>
+                        <th style="width: 10%;">Trạng thái</th>
+                        <th style="width: 15%;" class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{int stt = 1;}
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td>@item.accountId</td>
+                            <td>@item.CustomerName</td>
+                            <td>@item.email</td>
+                            <td>@item.role</td>
+                            <td>
+                                @{
+                                    string statusClass = item.status == "Active" ? "bg-success" : "bg-danger";
+                                }
+                                <span class="badge @statusClass">@item.status</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="d-grid gap-1 mx-auto" style="max-width: 100px;">
+                                    <a href="@Url.Action("Edit", new { id = item.accountId })" class="btn btn-sm btn-primary">Sửa</a>
+
+                                    @using (Html.BeginForm("Delete", "StaffAdmin", new { id = item.accountId }, FormMethod.Post, new { style = "display:inline;", onsubmit = "return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

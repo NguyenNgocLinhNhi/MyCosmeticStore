@@ -1,0 +1,76 @@
+﻿@model SkinLab.Models.ViewModels.LoginViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Đăng Nhập";
+}
+
+<section class="container py-5">
+    <div class="row align-items-stretch justify-content-center g-0 border rounded shadow-lg">
+
+
+        <div class="col-12 col-md-6 order-md-1 order-2 p-4 p-md-5 bg-white" style="margin-top: 50px;">
+
+
+            <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+                <h2 class="section-title mb-2 text-dark" style="font-size: 2rem; font-weight: 700;">Đăng Nhập Tài Khoản</h2>
+                <p class="text-muted mb-0">Chào mừng bạn quay trở lại! Vui lòng đăng nhập.</p>
+            </div>
+
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "login-form row g-3" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger alert alert-danger col-12" })
+
+
+                <div class="col-12 mb-4">
+                    @Html.LabelFor(m => m.LoginIdentifier)
+                    @Html.TextBoxFor(m => m.LoginIdentifier, new { @class = "form-control", @placeholder = "Tên đăng nhập hoặc Email" })
+                    @Html.ValidationMessageFor(m => m.LoginIdentifier, "", new { @class = "text-danger" })
+                </div>
+
+                @* Trường Mật khẩu *@
+                <div class="col-12 mb-4">
+                    @Html.LabelFor(m => m.Password)
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Mật khẩu" })
+                    @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                </div>
+
+                @* Ghi nhớ tôi *@
+                <div class="col-12 mb-4">
+                    <div class="checkbox">
+                        <label>
+                            @Html.CheckBoxFor(m => m.RememberMe) @Html.DisplayNameFor(m => m.RememberMe)
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        Đăng Nhập
+                    </button>
+                </div>
+
+                <div class="col-12 mt-3 text-center">
+                    <a href="@Url.Action("Register", "Account")" class="text-muted">Chưa có tài khoản? Đăng ký ngay</a>
+                </div>
+            }
+        </div>
+
+        @* Cột 2: Khung Ảnh Mặc định (Giữ nguyên) *@
+        <div class="col-12 col-md-6 order-md-2 order-1 d-flex align-items-center justify-content-center p-4 h-100" style="background-color: transparent; margin-top: 50px;">
+
+            @* SỬA LỖI: Thêm h-100 vào đây để chiếm hết chiều cao cột cha *@
+            <div class="register-image-container w-100 h-100 d-flex align-items-center justify-content-center">
+
+                @* Khối Avatar (để căn giữa theo chiều ngang và dọc tuyệt đối) *@
+                <div class="text-center">
+                    <img src="~/Content/images/placeholder-avatar.png"
+                         alt="Minh họa Đăng nhập/Đăng ký"
+                         class="img-fluid rounded-circle avatar-xl shadow-sm">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>

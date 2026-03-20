@@ -1,0 +1,44 @@
+﻿@model SkinLab.Models.ViewModels.CategoryVM
+@{
+    ViewBag.Title = "Cập nhật danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Cập nhật danh mục: @Model.categoryName</h2>
+    <hr />
+
+    @using (Html.BeginForm("Edit", "CategoryAdmin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.categoryId)
+
+        <div class="row">
+            <div class="col-lg-10 offset-lg-1">
+                <div class="card shadow-sm p-4">
+                    <h3 class="card-title fw-bold text-primary mb-4">Thông tin chi tiết</h3>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên danh mục</label>
+                        @Html.TextBoxFor(m => m.categoryName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.categoryName, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Mô tả ngắn</label>
+                        @Html.TextAreaFor(m => m.description, new { @class = "form-control", rows = 3 })
+                        @Html.ValidationMessageFor(m => m.description, "", new { @class = "text-danger" })
+                    </div>
+
+                    @Html.ValidationSummary(false, "", new { @class = "text-danger mb-3" })
+
+
+                    <div class="d-flex justify-content-start gap-2 pt-3 border-top">
+                        <button type="submit" class="btn btn-primary">Cập nhật</button>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

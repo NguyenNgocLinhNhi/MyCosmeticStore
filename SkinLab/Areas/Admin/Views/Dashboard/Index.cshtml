@@ -1,0 +1,203 @@
+﻿@model SkinLab.Models.ViewModels.DashboardVM
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Bảng điều khiển";
+}
+
+<div class="container-fluid py-4">
+    <h3 class="mb-4">Chào mừng trở lại, Quản trị viên!</h3>
+
+    <!-- 4 CARD THỐNG KÊ -->
+    <div class="row text-center mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Sản phẩm</h6>
+                <h3>@Model.TotalProducts</h3>
+                <i class="fa-solid fa-box text-primary fa-2x"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Khách hàng</h6>
+                <h3>@Model.TotalCustomers</h3>
+                <i class="fa-solid fa-users text-success fa-2x"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Đơn hàng</h6>
+                <h3>@Model.TotalOrders</h3>
+                <i class="fa-solid fa-cart-shopping text-warning fa-2x"></i>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3">
+                <h6 class="text-muted">Doanh thu</h6>
+                <h3>@String.Format("{0:N0} ₫", Model.TotalRevenue)</h3>
+                <i class="fa-solid fa-coins text-danger fa-2x"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- BIỂU ĐỒ -->
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="card-title">📊 Doanh thu 7 ngày gần nhất</h5>
+            <canvas id="revenueChart" height="120"></canvas>
+        </div>
+    </div>
+
+    <!-- 3 KHỐI DỮ LIỆU -->
+    <div class="row">
+        <!-- 🔝 Sản phẩm bán chạy -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white fw-bold">Sản phẩm bán chạy</div>
+                <ul class="list-group list-group-flush">
+                    @if (Model.TopProducts != null && Model.TopProducts.Any())
+                    {
+                        foreach (var p in Model.TopProducts)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>@p.Name</span>
+                                <span class="badge bg-success">@p.Stock</span>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-muted text-center">Không có dữ liệu sản phẩm</li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- 🧾 Đơn hàng gần đây -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-info text-white fw-bold">Đơn hàng gần đây</div>
+                <ul class="list-group list-group-flush">
+                    @if (Model.RecentOrders != null && Model.RecentOrders.Any())
+                    {
+                        foreach (var o in Model.RecentOrders)
+                        {
+                            <li class="list-group-item d-flex justify-content-between">
+                                <span>#@o.orderId - @o.CustomerName</span>
+                                <span class="badge bg-secondary">@o.status</span>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-muted text-center">Không có đơn hàng gần đây</li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- ⚠️ Cảnh báo tồn kho -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-danger text-white fw-bold">⚠️ Cảnh báo tồn kho</div>
+                <ul class="list-group list-group-flush">
+                    @if (Model.LowStockProducts != null && Model.LowStockProducts.Any())
+                    {
+                        foreach (var p in Model.LowStockProducts)
+                        {
+                            <li class="list-group-item d-flex align-items-center">
+                                <img src="@p.ImageUrl" alt="@p.Name"
+                                     class="rounded me-3" style="width: 45px; height: 45px; object-fit: cover;" />
+                                <div class="flex-grow-1">
+                                    <strong>@p.Name</strong><br />
+                                    <small class="text-muted">@p.BrandName</small>
+                                </div>
+                                <span class="badge bg-danger ms-auto px-3 py-2">@p.Stock</span>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-center text-muted">
+                            ✅ Tất cả sản phẩm đều còn đủ hàng.
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- 📰 Bài viết mới nhất -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-warning text-dark fw-bold">Bài viết mới nhất</div>
+                <ul class="list-group list-group-flush">
+                    @if (Model.RecentBlogs != null && Model.RecentBlogs.Any())
+                    {
+                        foreach (var b in Model.RecentBlogs)
+                        {
+                            <li class="list-group-item">
+                                <strong>@b.title</strong><br />
+                                <small class="text-muted">@b.createdAt?.ToString("dd/MM/yyyy")</small>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item text-muted text-center">Không có bài viết mới</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- THAO TÁC NHANH -->
+    <div class="row mt-4 text-center">
+        <div class="col-md-3 mb-3">
+            <a href="@Url.Action("Create", "ProductAdmin", new { area = "Admin" })" class="btn btn-outline-primary w-100 py-3">
+                <i class="fa fa-plus-circle fa-2x mb-2"></i><br />Thêm sản phẩm
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="@Url.Action("Create", "OrderAdmin", new { area = "Admin" })" class="btn btn-outline-success w-100 py-3">
+                <i class="fa fa-file-invoice fa-2x mb-2"></i><br />Tạo đơn hàng
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="@Url.Action("Create", "BlogAdmin", new { area = "Admin" })" class="btn btn-outline-warning w-100 py-3">
+                <i class="fa fa-pen fa-2x mb-2"></i><br />Viết bài blog
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="#" class="btn btn-outline-danger w-100 py-3">
+                <i class="fa fa-chart-line fa-2x mb-2"></i><br />Xem báo cáo
+            </a>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var labels = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.RevenueByDate.Select(r => r.Date)));
+        var values = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.RevenueByDate.Select(r => r.Value)));
+
+        new Chart(document.getElementById('revenueChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: values,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}

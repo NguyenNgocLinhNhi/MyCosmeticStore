@@ -1,0 +1,59 @@
+﻿@model IEnumerable<SkinLab.Models.ViewModels.BrandVM>
+@{
+    ViewBag.Title = "Quản lý thương hiệu";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Danh sách thương hiệu</h2>
+    <hr />
+
+    <div class="d-flex justify-content-between mb-4">
+        <div class="input-group w-50 me-2">
+            <input type="text" class="form-control" placeholder="Tìm kiếm thương hiệu...">
+            <button class="btn btn-primary" type="button">Tìm kiếm</button>
+        </div>
+        <a href="@Url.Action("Create")" class="btn btn-success">Thêm thương hiệu</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">STT</th>
+                        <th style="width: 15%;">Mã thương hiệu</th>
+                        <th style="width: 25%;">Tên thương hiệu</th>
+                        <th style="width: 35%;">Mô tả</th>
+                        <th style="width: 10%;">Quốc gia</th>
+                        <th style="width: 10%;" class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{int stt = 1;}
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td>@item.brandId</td>
+                            <td>@item.brandName</td>
+                            <td>@item.description</td>
+                            <td>@item.country</td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="@Url.Action("Edit", new { id = item.brandId })" class="btn btn-sm btn-primary">Cập nhật</a>
+
+                                    @using (Html.BeginForm("Delete", "BrandAdmin", new { id = item.brandId }, FormMethod.Post, new { style = "display:inline;", onsubmit = "return confirm('Bạn có chắc chắn muốn xóa thương hiệu này?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

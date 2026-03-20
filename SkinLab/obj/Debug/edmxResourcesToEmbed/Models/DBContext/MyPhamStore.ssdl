@@ -1,0 +1,1809 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="MyPhamStoreModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Account">
+    <Key>
+      <PropertyRef Name="accountId" />
+    </Key>
+    <Property Name="accountId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="username" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="password" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="email" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="role" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Account_Tier">
+    <Key>
+      <PropertyRef Name="accountId" />
+    </Key>
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="tierId" Type="int" Nullable="false" />
+    <Property Name="assignedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="AdminActionLog">
+    <Key>
+      <PropertyRef Name="actionId" />
+    </Key>
+    <Property Name="actionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="adminId" Type="int" Nullable="false" />
+    <Property Name="actionType" Type="nvarchar" MaxLength="50" />
+    <Property Name="targetTable" Type="nvarchar" MaxLength="50" />
+    <Property Name="targetId" Type="int" />
+    <Property Name="description" Type="nvarchar" MaxLength="255" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Blog">
+    <Key>
+      <PropertyRef Name="blogId" />
+    </Key>
+    <Property Name="blogId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="authorId" Type="int" Nullable="false" />
+    <Property Name="title" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="content" Type="nvarchar(max)" Nullable="false" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="createdAt" Type="datetime" Nullable="false" />
+    <Property Name="updatedAt" Type="datetime" />
+    <Property Name="imageUrl" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="Blog_BlogCategory">
+    <Key>
+      <PropertyRef Name="blogId" />
+      <PropertyRef Name="blogCategoryId" />
+    </Key>
+    <Property Name="blogId" Type="int" Nullable="false" />
+    <Property Name="blogCategoryId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BlogCategory">
+    <Key>
+      <PropertyRef Name="blogCategoryId" />
+    </Key>
+    <Property Name="blogCategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="description" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="Brand">
+    <Key>
+      <PropertyRef Name="brandId" />
+    </Key>
+    <Property Name="brandId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="brandName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="country" Type="nvarchar" MaxLength="100" />
+    <Property Name="description" Type="nvarchar" MaxLength="500" />
+    <Property Name="logoUrl" Type="nvarchar" MaxLength="255" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Cart">
+    <Key>
+      <PropertyRef Name="cartId" />
+    </Key>
+    <Property Name="cartId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="CartItem">
+    <Key>
+      <PropertyRef Name="cartItemId" />
+    </Key>
+    <Property Name="cartItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="cartId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Category">
+    <Key>
+      <PropertyRef Name="categoryId" />
+    </Key>
+    <Property Name="categoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="description" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="CostOfGoodsSoldLog">
+    <Key>
+      <PropertyRef Name="cogsLogId" />
+    </Key>
+    <Property Name="cogsLogId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="orderDetailId" Type="int" />
+    <Property Name="transactionDate" Type="datetime" />
+    <Property Name="unitCost" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+    <Property Name="sourceType" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="CustomerSurvey">
+    <Key>
+      <PropertyRef Name="surveyId" />
+    </Key>
+    <Property Name="surveyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" />
+    <Property Name="gender" Type="nvarchar" MaxLength="10" />
+    <Property Name="birthYear" Type="int" />
+    <Property Name="skinType" Type="nvarchar" MaxLength="50" />
+    <Property Name="concerns" Type="nvarchar" MaxLength="255" />
+    <Property Name="favoriteBrands" Type="nvarchar" MaxLength="255" />
+    <Property Name="preferredProductTypes" Type="nvarchar" MaxLength="255" />
+    <Property Name="surveyDate" Type="datetime" />
+    <Property Name="lastUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="ChatMessage">
+    <Key>
+      <PropertyRef Name="messageId" />
+    </Key>
+    <Property Name="messageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ticketId" Type="int" Nullable="false" />
+    <Property Name="senderId" Type="int" Nullable="false" />
+    <Property Name="receiverId" Type="int" Nullable="false" />
+    <Property Name="message" Type="nvarchar(max)" />
+    <Property Name="sentAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="DiscountCode">
+    <Key>
+      <PropertyRef Name="discountCodeId" />
+    </Key>
+    <Property Name="discountCodeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="code" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="description" Type="nvarchar" MaxLength="255" />
+    <Property Name="discountPercent" Type="float" />
+    <Property Name="minOrderAmount" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="startDate" Type="date" />
+    <Property Name="endDate" Type="date" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Feedback">
+    <Key>
+      <PropertyRef Name="feedbackId" />
+    </Key>
+    <Property Name="feedbackId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="rating" Type="int" />
+    <Property Name="content" Type="nvarchar" MaxLength="500" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="ImportReceipt">
+    <Key>
+      <PropertyRef Name="importId" />
+    </Key>
+    <Property Name="importId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="supplierId" Type="int" Nullable="false" />
+    <Property Name="staffId" Type="int" Nullable="false" />
+    <Property Name="importDate" Type="datetime" />
+    <Property Name="totalAmount" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="note" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="ImportReceiptDetail">
+    <Key>
+      <PropertyRef Name="importDetailId" />
+    </Key>
+    <Property Name="importDetailId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="importId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+    <Property Name="unitCost" Type="decimal" Precision="12" Scale="2" />
+  </EntityType>
+  <EntityType Name="Invoice">
+    <Key>
+      <PropertyRef Name="invoiceId" />
+    </Key>
+    <Property Name="invoiceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="orderId" Type="int" Nullable="false" />
+    <Property Name="issueDate" Type="datetime" />
+    <Property Name="vat" Type="decimal" Precision="5" Scale="2" />
+    <Property Name="totalAmount" Type="decimal" Precision="12" Scale="2" />
+  </EntityType>
+  <EntityType Name="Lookbook">
+    <Key>
+      <PropertyRef Name="lookbookId" />
+    </Key>
+    <Property Name="lookbookId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="lookbookName" Type="nvarchar" MaxLength="200" Nullable="false" />
+    <Property Name="description" Type="nvarchar" MaxLength="1000" />
+    <Property Name="imageUrl" Type="nvarchar" MaxLength="255" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+    <Property Name="createdBy" Type="int" />
+    <Property Name="createdDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="LookbookProduct">
+    <Key>
+      <PropertyRef Name="lookbookId" />
+      <PropertyRef Name="productId" />
+    </Key>
+    <Property Name="lookbookId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="LoyaltyPoint">
+    <Key>
+      <PropertyRef Name="pointId" />
+    </Key>
+    <Property Name="pointId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="points" Type="int" />
+    <Property Name="lastUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="LoyaltyTier">
+    <Key>
+      <PropertyRef Name="tierId" />
+    </Key>
+    <Property Name="tierId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="minPoints" Type="int" Nullable="false" />
+    <Property Name="discountRate" Type="float" />
+    <Property Name="upgradeCriteria" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="Notification">
+    <Key>
+      <PropertyRef Name="notificationId" />
+    </Key>
+    <Property Name="notificationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="adminId" Type="int" Nullable="false" />
+    <Property Name="blogId" Type="int" Nullable="false" />
+    <Property Name="message" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="isRead" Type="bit" Nullable="false" />
+    <Property Name="createdAt" Type="datetime" Nullable="false" />
+  </EntityType>
+  <EntityType Name="NotificationPreference">
+    <Key>
+      <PropertyRef Name="accountId" />
+    </Key>
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="emailMarketing" Type="bit" />
+    <Property Name="smsUpdates" Type="bit" />
+    <Property Name="orderAlerts" Type="bit" />
+  </EntityType>
+  <EntityType Name="Order">
+    <Key>
+      <PropertyRef Name="orderId" />
+    </Key>
+    <Property Name="orderId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="orderDate" Type="datetime" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="totalAmount" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="shippingAddress" Type="nvarchar" MaxLength="255" />
+    <Property Name="discountCodeId" Type="int" />
+    <Property Name="assignedShipperId" Type="int" />
+    <Property Name="shippingFee" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="note" Type="nvarchar" MaxLength="255" />
+    <Property Name="paymentStatus" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="OrderDetail">
+    <Key>
+      <PropertyRef Name="orderDetailId" />
+    </Key>
+    <Property Name="orderDetailId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="orderId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="quantity" Type="int" Nullable="false" />
+    <Property Name="unitPrice" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Payment">
+    <Key>
+      <PropertyRef Name="paymentId" />
+    </Key>
+    <Property Name="paymentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="orderId" Type="int" />
+    <Property Name="paymentMethod" Type="nvarchar" MaxLength="20" />
+    <Property Name="paymentDate" Type="datetime" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+    <Property Name="transactionCode" Type="nvarchar" MaxLength="100" />
+    <Property Name="amount" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="gateway" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="productId" />
+    </Key>
+    <Property Name="productId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="description" Type="nvarchar(max)" />
+    <Property Name="price" Type="decimal" Precision="12" Scale="2" Nullable="false" />
+    <Property Name="stock" Type="int" Nullable="false" />
+    <Property Name="imageUrl" Type="nvarchar" MaxLength="255" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="categoryId" Type="int" />
+    <Property Name="brandId" Type="int" />
+    <Property Name="createdAt" Type="datetime" />
+    <Property Name="costPrice" Type="decimal" Precision="12" Scale="2" />
+    <Property Name="weight" Type="decimal" Precision="8" Scale="2" />
+    <Property Name="origin" Type="nvarchar" MaxLength="100" />
+    <Property Name="updatedAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="ProductAttributes">
+    <Key>
+      <PropertyRef Name="productId" />
+    </Key>
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="suitableSkinType" Type="nvarchar" MaxLength="50" />
+    <Property Name="targetConcern" Type="nvarchar" MaxLength="100" />
+    <Property Name="productType" Type="nvarchar" MaxLength="100" />
+    <Property Name="expiryDate" Type="date" />
+  </EntityType>
+  <EntityType Name="ProductImage">
+    <Key>
+      <PropertyRef Name="imageId" />
+    </Key>
+    <Property Name="imageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="imageUrl" Type="nvarchar" MaxLength="255" />
+    <Property Name="isPrimary" Type="bit" />
+  </EntityType>
+  <EntityType Name="ProductRanking">
+    <Key>
+      <PropertyRef Name="productId" />
+    </Key>
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="views" Type="int" />
+    <Property Name="purchases" Type="int" />
+    <Property Name="averageRating" Type="float" />
+    <Property Name="lastUpdated" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Recommendation">
+    <Key>
+      <PropertyRef Name="recommendationId" />
+    </Key>
+    <Property Name="recommendationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="reason" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="sourceType" Type="nvarchar" MaxLength="20" />
+    <Property Name="confidenceScore" Type="float" />
+  </EntityType>
+  <EntityType Name="Referral">
+    <Key>
+      <PropertyRef Name="referralId" />
+    </Key>
+    <Property Name="referralId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="referrerId" Type="int" Nullable="false" />
+    <Property Name="referredId" Type="int" Nullable="false" />
+    <Property Name="rewardPoints" Type="int" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Report">
+    <Key>
+      <PropertyRef Name="reportId" />
+    </Key>
+    <Property Name="reportId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="type" Type="nvarchar" MaxLength="50" />
+    <Property Name="generatedDate" Type="datetime" />
+    <Property Name="createdBy" Type="int" />
+    <Property Name="data" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="ReturnRequest">
+    <Key>
+      <PropertyRef Name="returnId" />
+    </Key>
+    <Property Name="returnId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="orderId" Type="int" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="reason" Type="nvarchar" MaxLength="255" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+    <Property Name="requestDate" Type="datetime" />
+    <Property Name="processedBy" Type="int" />
+  </EntityType>
+  <EntityType Name="Review">
+    <Key>
+      <PropertyRef Name="reviewId" />
+    </Key>
+    <Property Name="reviewId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="rating" Type="int" />
+    <Property Name="comment" Type="nvarchar" MaxLength="1000" />
+    <Property Name="reviewDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Shipment">
+    <Key>
+      <PropertyRef Name="shipmentId" />
+    </Key>
+    <Property Name="shipmentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="orderId" Type="int" Nullable="false" />
+    <Property Name="shippingCompanyId" Type="int" Nullable="false" />
+    <Property Name="trackingCode" Type="nvarchar" MaxLength="50" />
+    <Property Name="shipDate" Type="datetime" />
+    <Property Name="estimatedDeliveryDate" Type="datetime" />
+    <Property Name="actualDeliveryDate" Type="datetime" />
+    <Property Name="shipperId" Type="int" />
+    <Property Name="status" Type="nvarchar" MaxLength="30" />
+    <Property Name="createdAt" Type="datetime" />
+    <Property Name="note" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="ShipperProfile">
+    <Key>
+      <PropertyRef Name="shipperId" />
+    </Key>
+    <Property Name="shipperId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="150" />
+    <Property Name="phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="vehicleInfo" Type="nvarchar" MaxLength="100" />
+    <Property Name="currentLocation" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="ShippingCompany">
+    <Key>
+      <PropertyRef Name="shippingCompanyId" />
+    </Key>
+    <Property Name="shippingCompanyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="companyName" Type="nvarchar" MaxLength="100" />
+    <Property Name="hotline" Type="nvarchar" MaxLength="20" />
+    <Property Name="feePerKm" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="website" Type="nvarchar" MaxLength="100" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="ShippingHistory">
+    <Key>
+      <PropertyRef Name="historyId" />
+    </Key>
+    <Property Name="historyId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="shipmentId" Type="int" Nullable="false" />
+    <Property Name="oldStatus" Type="nvarchar" MaxLength="30" />
+    <Property Name="newStatus" Type="nvarchar" MaxLength="30" Nullable="false" />
+    <Property Name="changedAt" Type="datetime" />
+    <Property Name="note" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="StockTransaction">
+    <Key>
+      <PropertyRef Name="transactionId" />
+    </Key>
+    <Property Name="transactionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="warehouseId" Type="int" Nullable="false" />
+    <Property Name="quantityChange" Type="int" Nullable="false" />
+    <Property Name="transactionType" Type="nvarchar" MaxLength="20" />
+    <Property Name="relatedId" Type="int" />
+    <Property Name="note" Type="nvarchar" MaxLength="255" />
+    <Property Name="transactionDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Supplier">
+    <Key>
+      <PropertyRef Name="supplierId" />
+    </Key>
+    <Property Name="supplierId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="supplierName" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="contactName" Type="nvarchar" MaxLength="100" />
+    <Property Name="phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="email" Type="nvarchar" MaxLength="100" />
+    <Property Name="address" Type="nvarchar" MaxLength="255" />
+    <Property Name="country" Type="nvarchar" MaxLength="100" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="SupportTicket">
+    <Key>
+      <PropertyRef Name="ticketId" />
+    </Key>
+    <Property Name="ticketId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="staffId" Type="int" />
+    <Property Name="subject" Type="nvarchar" MaxLength="200" />
+    <Property Name="description" Type="nvarchar(max)" />
+    <Property Name="status" Type="nvarchar" MaxLength="20" />
+    <Property Name="createdAt" Type="datetime" />
+    <Property Name="closedAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="TransactionLog">
+    <Key>
+      <PropertyRef Name="logId" />
+    </Key>
+    <Property Name="logId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="action" Type="nvarchar" MaxLength="100" />
+    <Property Name="tableName" Type="nvarchar" MaxLength="100" />
+    <Property Name="recordId" Type="int" />
+    <Property Name="accountId" Type="int" />
+    <Property Name="actionTime" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UserBehavior">
+    <Key>
+      <PropertyRef Name="behaviorId" />
+    </Key>
+    <Property Name="behaviorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="actionType" Type="nvarchar" MaxLength="20" />
+    <Property Name="actionDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="UserProfile">
+    <Key>
+      <PropertyRef Name="profileId" />
+    </Key>
+    <Property Name="profileId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="150" />
+    <Property Name="phone" Type="nvarchar" MaxLength="20" />
+    <Property Name="address" Type="nvarchar" MaxLength="255" />
+    <Property Name="birthDate" Type="date" />
+    <Property Name="skinType" Type="nvarchar" MaxLength="50" />
+    <Property Name="concerns" Type="nvarchar" MaxLength="255" />
+    <Property Name="favoriteBrands" Type="nvarchar" MaxLength="255" />
+    <Property Name="AvatarUrl" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="VoucherUsageHistory">
+    <Key>
+      <PropertyRef Name="usageId" />
+    </Key>
+    <Property Name="usageId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="discountCodeId" Type="int" Nullable="false" />
+    <Property Name="orderId" Type="int" Nullable="false" />
+    <Property Name="usedDate" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Warehouse">
+    <Key>
+      <PropertyRef Name="warehouseId" />
+    </Key>
+    <Property Name="warehouseId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="warehouseName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="location" Type="nvarchar" MaxLength="255" />
+    <Property Name="managerId" Type="int" />
+    <Property Name="capacity" Type="int" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Wishlist">
+    <Key>
+      <PropertyRef Name="wishlistId" />
+    </Key>
+    <Property Name="wishlistId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="createdAt" Type="datetime" />
+  </EntityType>
+  <EntityType Name="WishlistItem">
+    <Key>
+      <PropertyRef Name="wishlistItemId" />
+    </Key>
+    <Property Name="wishlistItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="wishlistId" Type="int" Nullable="false" />
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="addedDate" Type="datetime" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'MyPhamStore.dbo.vw_CustomerLoyaltySummary' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="vw_CustomerLoyaltySummary">
+    <Key>
+      <PropertyRef Name="accountId" />
+      <PropertyRef Name="TotalPoints" />
+      <PropertyRef Name="CurrentTier" />
+      <PropertyRef Name="TierDiscount" />
+    </Key>
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="CustomerName" Type="nvarchar" MaxLength="150" />
+    <Property Name="TotalPoints" Type="int" Nullable="false" />
+    <Property Name="CurrentTier" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="TierDiscount" Type="float" Nullable="false" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'MyPhamStore.dbo.vw_ProductRanking' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="vw_ProductRanking">
+    <Key>
+      <PropertyRef Name="productId" />
+      <PropertyRef Name="name" />
+    </Key>
+    <Property Name="productId" Type="int" Nullable="false" />
+    <Property Name="name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="views" Type="int" />
+    <Property Name="purchases" Type="int" />
+    <Property Name="averageRating" Type="float" />
+  </EntityType>
+  <!--Errors Found During Generation:
+warning 6002: The table/view 'MyPhamStore.dbo.vw_UserBehaviorSummary' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+  <EntityType Name="vw_UserBehaviorSummary">
+    <Key>
+      <PropertyRef Name="accountId" />
+    </Key>
+    <Property Name="accountId" Type="int" Nullable="false" />
+    <Property Name="totalViews" Type="int" />
+    <Property Name="totalAdds" Type="int" />
+    <Property Name="totalPurchases" Type="int" />
+    <Property Name="totalReviews" Type="int" />
+  </EntityType>
+  <Association Name="FK__Account_T__accou__1C873BEC">
+    <End Role="Account" Type="Self.Account" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Account_Tier" Type="Self.Account_Tier" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Account_Tier">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Account_T__tierI__1D7B6025">
+    <End Role="LoyaltyTier" Type="Self.LoyaltyTier" Multiplicity="1" />
+    <End Role="Account_Tier" Type="Self.Account_Tier" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoyaltyTier">
+        <PropertyRef Name="tierId" />
+      </Principal>
+      <Dependent Role="Account_Tier">
+        <PropertyRef Name="tierId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__AdminActi__admin__345EC57D">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="AdminActionLog" Type="Self.AdminActionLog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="AdminActionLog">
+        <PropertyRef Name="adminId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Blog__authorId__690797E6">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Blog" Type="Self.Blog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Blog">
+        <PropertyRef Name="authorId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Blog_Blog__blogC__6CD828CA">
+    <End Role="BlogCategory" Type="Self.BlogCategory" Multiplicity="1" />
+    <End Role="Blog_BlogCategory" Type="Self.Blog_BlogCategory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BlogCategory">
+        <PropertyRef Name="blogCategoryId" />
+      </Principal>
+      <Dependent Role="Blog_BlogCategory">
+        <PropertyRef Name="blogCategoryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Blog_Blog__blogI__6BE40491">
+    <End Role="Blog" Type="Self.Blog" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Blog_BlogCategory" Type="Self.Blog_BlogCategory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Blog">
+        <PropertyRef Name="blogId" />
+      </Principal>
+      <Dependent Role="Blog_BlogCategory">
+        <PropertyRef Name="blogId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Cart__accountId__06CD04F7">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Cart" Type="Self.Cart" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Cart">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CartItem__cartId__0A9D95DB">
+    <End Role="Cart" Type="Self.Cart" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CartItem" Type="Self.CartItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Cart">
+        <PropertyRef Name="cartId" />
+      </Principal>
+      <Dependent Role="CartItem">
+        <PropertyRef Name="cartId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CartItem__produc__0B91BA14">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="CartItem" Type="Self.CartItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="CartItem">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CostOfGoo__order__607251E5">
+    <End Role="OrderDetail" Type="Self.OrderDetail" Multiplicity="0..1" />
+    <End Role="CostOfGoodsSoldLog" Type="Self.CostOfGoodsSoldLog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="OrderDetail">
+        <PropertyRef Name="orderDetailId" />
+      </Principal>
+      <Dependent Role="CostOfGoodsSoldLog">
+        <PropertyRef Name="orderDetailId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CostOfGoo__produ__5F7E2DAC">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="CostOfGoodsSoldLog" Type="Self.CostOfGoodsSoldLog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="CostOfGoodsSoldLog">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__CustomerS__accou__0E391C95">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="CustomerSurvey" Type="Self.CustomerSurvey" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="CustomerSurvey">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ChatMessa__recei__078C1F06">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="ChatMessage" Type="Self.ChatMessage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="ChatMessage">
+        <PropertyRef Name="receiverId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ChatMessa__sende__0697FACD">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="ChatMessage" Type="Self.ChatMessage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="ChatMessage">
+        <PropertyRef Name="senderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ChatMessa__ticke__05A3D694">
+    <End Role="SupportTicket" Type="Self.SupportTicket" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ChatMessage" Type="Self.ChatMessage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SupportTicket">
+        <PropertyRef Name="ticketId" />
+      </Principal>
+      <Dependent Role="ChatMessage">
+        <PropertyRef Name="ticketId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Feedback__accoun__27F8EE98">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Feedback" Type="Self.Feedback" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Feedback">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ImportRec__impor__540C7B00">
+    <End Role="ImportReceipt" Type="Self.ImportReceipt" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ImportReceiptDetail" Type="Self.ImportReceiptDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ImportReceipt">
+        <PropertyRef Name="importId" />
+      </Principal>
+      <Dependent Role="ImportReceiptDetail">
+        <PropertyRef Name="importId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ImportRec__produ__55009F39">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="ImportReceiptDetail" Type="Self.ImportReceiptDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="ImportReceiptDetail">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ImportRec__staff__4F47C5E3">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="ImportReceipt" Type="Self.ImportReceipt" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="ImportReceipt">
+        <PropertyRef Name="staffId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ImportRec__suppl__4E53A1AA">
+    <End Role="Supplier" Type="Self.Supplier" Multiplicity="1" />
+    <End Role="ImportReceipt" Type="Self.ImportReceipt" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Supplier">
+        <PropertyRef Name="supplierId" />
+      </Principal>
+      <Dependent Role="ImportReceipt">
+        <PropertyRef Name="supplierId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Invoice__orderId__2645B050">
+    <End Role="Order" Type="Self.Order" Multiplicity="1" />
+    <End Role="Invoice" Type="Self.Invoice" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="orderId" />
+      </Principal>
+      <Dependent Role="Invoice">
+        <PropertyRef Name="orderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Lookbook__create__7755B73D">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+    <End Role="Lookbook" Type="Self.Lookbook" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Lookbook">
+        <PropertyRef Name="createdBy" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LookbookP__lookb__7A3223E8">
+    <End Role="Lookbook" Type="Self.Lookbook" Multiplicity="1" />
+    <End Role="LookbookProduct" Type="Self.LookbookProduct" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Lookbook">
+        <PropertyRef Name="lookbookId" />
+      </Principal>
+      <Dependent Role="LookbookProduct">
+        <PropertyRef Name="lookbookId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LookbookP__produ__7B264821">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="LookbookProduct" Type="Self.LookbookProduct" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="LookbookProduct">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__LoyaltyPo__accou__18B6AB08">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="LoyaltyPoint" Type="Self.LoyaltyPoint" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="LoyaltyPoint">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Notificat__accou__13F1F5EB">
+    <End Role="Account" Type="Self.Account" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="NotificationPreference" Type="Self.NotificationPreference" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="NotificationPreference">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Notificat__admin__719CDDE7">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Notification" Type="Self.Notification" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Notification">
+        <PropertyRef Name="adminId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Notificat__blogI__72910220">
+    <End Role="Blog" Type="Self.Blog" Multiplicity="1" />
+    <End Role="Notification" Type="Self.Notification" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Blog">
+        <PropertyRef Name="blogId" />
+      </Principal>
+      <Dependent Role="Notification">
+        <PropertyRef Name="blogId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Order__accountId__1332DBDC">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Order" Type="Self.Order" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Order">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Order__assignedS__151B244E">
+    <End Role="ShipperProfile" Type="Self.ShipperProfile" Multiplicity="0..1" />
+    <End Role="Order" Type="Self.Order" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShipperProfile">
+        <PropertyRef Name="shipperId" />
+      </Principal>
+      <Dependent Role="Order">
+        <PropertyRef Name="assignedShipperId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Order__discountC__14270015">
+    <End Role="DiscountCode" Type="Self.DiscountCode" Multiplicity="0..1" />
+    <End Role="Order" Type="Self.Order" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DiscountCode">
+        <PropertyRef Name="discountCodeId" />
+      </Principal>
+      <Dependent Role="Order">
+        <PropertyRef Name="discountCodeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderDeta__order__19DFD96B">
+    <End Role="Order" Type="Self.Order" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="OrderDetail" Type="Self.OrderDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="orderId" />
+      </Principal>
+      <Dependent Role="OrderDetail">
+        <PropertyRef Name="orderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__OrderDeta__produ__1AD3FDA4">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="OrderDetail" Type="Self.OrderDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="OrderDetail">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Payment__orderId__2180FB33">
+    <End Role="Order" Type="Self.Order" Multiplicity="0..1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Payment" Type="Self.Payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="orderId" />
+      </Principal>
+      <Dependent Role="Payment">
+        <PropertyRef Name="orderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Product__brandId__5AEE82B9">
+    <End Role="Brand" Type="Self.Brand" Multiplicity="0..1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Brand">
+        <PropertyRef Name="brandId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="brandId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Product__categor__59FA5E80">
+    <End Role="Category" Type="Self.Category" Multiplicity="0..1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Category">
+        <PropertyRef Name="categoryId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="categoryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ProductAt__produ__5DCAEF64">
+    <End Role="Product" Type="Self.Product" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ProductAttributes" Type="Self.ProductAttributes" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="ProductAttributes">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ProductIm__produ__619B8048">
+    <End Role="Product" Type="Self.Product" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ProductImage" Type="Self.ProductImage" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="ProductImage">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ProductRa__produ__68487DD7">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="ProductRanking" Type="Self.ProductRanking" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="ProductRanking">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Recommend__accou__76969D2E">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Recommendation" Type="Self.Recommendation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Recommendation">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Recommend__produ__778AC167">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="Recommendation" Type="Self.Recommendation" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="Recommendation">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Referral__referr__22401542">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Referral" Type="Self.Referral" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Referral">
+        <PropertyRef Name="referrerId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Referral__referr__2334397B">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Referral" Type="Self.Referral" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Referral">
+        <PropertyRef Name="referredId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Report__createdB__2CBDA3B5">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+    <End Role="Report" Type="Self.Report" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Report">
+        <PropertyRef Name="createdBy" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ReturnReq__accou__31B762FC">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="ReturnRequest" Type="Self.ReturnRequest" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="ReturnRequest">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ReturnReq__order__30C33EC3">
+    <End Role="Order" Type="Self.Order" Multiplicity="1" />
+    <End Role="ReturnRequest" Type="Self.ReturnRequest" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="orderId" />
+      </Principal>
+      <Dependent Role="ReturnRequest">
+        <PropertyRef Name="orderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ReturnReq__proce__32AB8735">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+    <End Role="ReturnRequest" Type="Self.ReturnRequest" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="ReturnRequest">
+        <PropertyRef Name="processedBy" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Review__accountI__6D0D32F4">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="Review" Type="Self.Review" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Review">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Review__productI__6E01572D">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="Review" Type="Self.Review" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="Review">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Shipment__orderI__3D2915A8">
+    <End Role="Order" Type="Self.Order" Multiplicity="1" />
+    <End Role="Shipment" Type="Self.Shipment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="orderId" />
+      </Principal>
+      <Dependent Role="Shipment">
+        <PropertyRef Name="orderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Shipment__shippi__3E1D39E1">
+    <End Role="ShippingCompany" Type="Self.ShippingCompany" Multiplicity="1" />
+    <End Role="Shipment" Type="Self.Shipment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ShippingCompany">
+        <PropertyRef Name="shippingCompanyId" />
+      </Principal>
+      <Dependent Role="Shipment">
+        <PropertyRef Name="shippingCompanyId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ShipperPr__accou__4316F928">
+    <End Role="Account" Type="Self.Account" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ShipperProfile" Type="Self.ShipperProfile" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="ShipperProfile">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ShippingH__shipm__41EDCAC5">
+    <End Role="Shipment" Type="Self.Shipment" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="ShippingHistory" Type="Self.ShippingHistory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Shipment">
+        <PropertyRef Name="shipmentId" />
+      </Principal>
+      <Dependent Role="ShippingHistory">
+        <PropertyRef Name="shipmentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__StockTran__produ__59C55456">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="StockTransaction" Type="Self.StockTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="StockTransaction">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__StockTran__wareh__5AB9788F">
+    <End Role="Warehouse" Type="Self.Warehouse" Multiplicity="1" />
+    <End Role="StockTransaction" Type="Self.StockTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Warehouse">
+        <PropertyRef Name="warehouseId" />
+      </Principal>
+      <Dependent Role="StockTransaction">
+        <PropertyRef Name="warehouseId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SupportTi__accou__00DF2177">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="SupportTicket" Type="Self.SupportTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="SupportTicket">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__SupportTi__staff__01D345B0">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+    <End Role="SupportTicket" Type="Self.SupportTicket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="SupportTicket">
+        <PropertyRef Name="staffId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Transacti__accou__308E3499">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+    <End Role="TransactionLog" Type="Self.TransactionLog" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="TransactionLog">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__UserBehav__accou__72C60C4A">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="UserBehavior" Type="Self.UserBehavior" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="UserBehavior">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__UserBehav__produ__73BA3083">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="UserBehavior" Type="Self.UserBehavior" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="UserBehavior">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__UserProfi__accou__3F466844">
+    <End Role="Account" Type="Self.Account" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="UserProfile" Type="Self.UserProfile" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="UserProfile">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__VoucherUs__accou__2A164134">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="VoucherUsageHistory" Type="Self.VoucherUsageHistory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="VoucherUsageHistory">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__VoucherUs__disco__2B0A656D">
+    <End Role="DiscountCode" Type="Self.DiscountCode" Multiplicity="1" />
+    <End Role="VoucherUsageHistory" Type="Self.VoucherUsageHistory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DiscountCode">
+        <PropertyRef Name="discountCodeId" />
+      </Principal>
+      <Dependent Role="VoucherUsageHistory">
+        <PropertyRef Name="discountCodeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__VoucherUs__order__2BFE89A6">
+    <End Role="Order" Type="Self.Order" Multiplicity="1" />
+    <End Role="VoucherUsageHistory" Type="Self.VoucherUsageHistory" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Order">
+        <PropertyRef Name="orderId" />
+      </Principal>
+      <Dependent Role="VoucherUsageHistory">
+        <PropertyRef Name="orderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Warehouse__manag__498EEC8D">
+    <End Role="Account" Type="Self.Account" Multiplicity="0..1" />
+    <End Role="Warehouse" Type="Self.Warehouse" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Warehouse">
+        <PropertyRef Name="managerId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Wishlist__accoun__7C4F7684">
+    <End Role="Account" Type="Self.Account" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Wishlist" Type="Self.Wishlist" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="accountId" />
+      </Principal>
+      <Dependent Role="Wishlist">
+        <PropertyRef Name="accountId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__WishlistI__produ__02084FDA">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="WishlistItem" Type="Self.WishlistItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="productId" />
+      </Principal>
+      <Dependent Role="WishlistItem">
+        <PropertyRef Name="productId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__WishlistI__wishl__01142BA1">
+    <End Role="Wishlist" Type="Self.Wishlist" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="WishlistItem" Type="Self.WishlistItem" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Wishlist">
+        <PropertyRef Name="wishlistId" />
+      </Principal>
+      <Dependent Role="WishlistItem">
+        <PropertyRef Name="wishlistId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="RecommendProductsForUser" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="accountId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_AddNewAdmin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="creatorUsername" Type="nvarchar" Mode="In" />
+    <Parameter Name="newUsername" Type="nvarchar" Mode="In" />
+    <Parameter Name="password" Type="nvarchar" Mode="In" />
+    <Parameter Name="email" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="sp_ProcessOrderFulfillment" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="orderId" Type="int" Mode="In" />
+    <Parameter Name="staffId" Type="int" Mode="In" />
+  </Function>
+  <EntityContainer Name="MyPhamStoreModelStoreContainer">
+    <EntitySet Name="Account" EntityType="Self.Account" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Account_Tier" EntityType="Self.Account_Tier" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AdminActionLog" EntityType="Self.AdminActionLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Blog" EntityType="Self.Blog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Blog_BlogCategory" EntityType="Self.Blog_BlogCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BlogCategory" EntityType="Self.BlogCategory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Brand" EntityType="Self.Brand" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Cart" EntityType="Self.Cart" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CartItem" EntityType="Self.CartItem" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Category" EntityType="Self.Category" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CostOfGoodsSoldLog" EntityType="Self.CostOfGoodsSoldLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ChatMessage" EntityType="Self.ChatMessage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="DiscountCode" EntityType="Self.DiscountCode" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Feedback" EntityType="Self.Feedback" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ImportReceipt" EntityType="Self.ImportReceipt" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ImportReceiptDetail" EntityType="Self.ImportReceiptDetail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Invoice" EntityType="Self.Invoice" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Lookbook" EntityType="Self.Lookbook" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LookbookProduct" EntityType="Self.LookbookProduct" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LoyaltyPoint" EntityType="Self.LoyaltyPoint" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="LoyaltyTier" EntityType="Self.LoyaltyTier" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Notification" EntityType="Self.Notification" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="NotificationPreference" EntityType="Self.NotificationPreference" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="OrderDetail" EntityType="Self.OrderDetail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Payment" EntityType="Self.Payment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductAttributes" EntityType="Self.ProductAttributes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductImage" EntityType="Self.ProductImage" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductRanking" EntityType="Self.ProductRanking" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Recommendation" EntityType="Self.Recommendation" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Referral" EntityType="Self.Referral" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Report" EntityType="Self.Report" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ReturnRequest" EntityType="Self.ReturnRequest" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Review" EntityType="Self.Review" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Shipment" EntityType="Self.Shipment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ShipperProfile" EntityType="Self.ShipperProfile" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ShippingCompany" EntityType="Self.ShippingCompany" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ShippingHistory" EntityType="Self.ShippingHistory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="StockTransaction" EntityType="Self.StockTransaction" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Supplier" EntityType="Self.Supplier" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="SupportTicket" EntityType="Self.SupportTicket" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TransactionLog" EntityType="Self.TransactionLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserBehavior" EntityType="Self.UserBehavior" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserProfile" EntityType="Self.UserProfile" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="VoucherUsageHistory" EntityType="Self.VoucherUsageHistory" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Warehouse" EntityType="Self.Warehouse" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Wishlist" EntityType="Self.Wishlist" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="WishlistItem" EntityType="Self.WishlistItem" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="vw_CustomerLoyaltySummary" EntityType="Self.vw_CustomerLoyaltySummary" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [vw_CustomerLoyaltySummary].[accountId] AS [accountId], 
+    [vw_CustomerLoyaltySummary].[CustomerName] AS [CustomerName], 
+    [vw_CustomerLoyaltySummary].[TotalPoints] AS [TotalPoints], 
+    [vw_CustomerLoyaltySummary].[CurrentTier] AS [CurrentTier], 
+    [vw_CustomerLoyaltySummary].[TierDiscount] AS [TierDiscount]
+    FROM [dbo].[vw_CustomerLoyaltySummary] AS [vw_CustomerLoyaltySummary]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="vw_ProductRanking" EntityType="Self.vw_ProductRanking" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [vw_ProductRanking].[productId] AS [productId], 
+    [vw_ProductRanking].[name] AS [name], 
+    [vw_ProductRanking].[views] AS [views], 
+    [vw_ProductRanking].[purchases] AS [purchases], 
+    [vw_ProductRanking].[averageRating] AS [averageRating]
+    FROM [dbo].[vw_ProductRanking] AS [vw_ProductRanking]</DefiningQuery>
+    </EntitySet>
+    <EntitySet Name="vw_UserBehaviorSummary" EntityType="Self.vw_UserBehaviorSummary" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [vw_UserBehaviorSummary].[accountId] AS [accountId], 
+    [vw_UserBehaviorSummary].[totalViews] AS [totalViews], 
+    [vw_UserBehaviorSummary].[totalAdds] AS [totalAdds], 
+    [vw_UserBehaviorSummary].[totalPurchases] AS [totalPurchases], 
+    [vw_UserBehaviorSummary].[totalReviews] AS [totalReviews]
+    FROM [dbo].[vw_UserBehaviorSummary] AS [vw_UserBehaviorSummary]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK__Account_T__accou__1C873BEC" Association="Self.FK__Account_T__accou__1C873BEC">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Account_Tier" EntitySet="Account_Tier" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Account_T__tierI__1D7B6025" Association="Self.FK__Account_T__tierI__1D7B6025">
+      <End Role="LoyaltyTier" EntitySet="LoyaltyTier" />
+      <End Role="Account_Tier" EntitySet="Account_Tier" />
+    </AssociationSet>
+    <AssociationSet Name="FK__AdminActi__admin__345EC57D" Association="Self.FK__AdminActi__admin__345EC57D">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="AdminActionLog" EntitySet="AdminActionLog" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Blog__authorId__690797E6" Association="Self.FK__Blog__authorId__690797E6">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Blog" EntitySet="Blog" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Blog_Blog__blogC__6CD828CA" Association="Self.FK__Blog_Blog__blogC__6CD828CA">
+      <End Role="BlogCategory" EntitySet="BlogCategory" />
+      <End Role="Blog_BlogCategory" EntitySet="Blog_BlogCategory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Blog_Blog__blogI__6BE40491" Association="Self.FK__Blog_Blog__blogI__6BE40491">
+      <End Role="Blog" EntitySet="Blog" />
+      <End Role="Blog_BlogCategory" EntitySet="Blog_BlogCategory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Cart__accountId__06CD04F7" Association="Self.FK__Cart__accountId__06CD04F7">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Cart" EntitySet="Cart" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CartItem__cartId__0A9D95DB" Association="Self.FK__CartItem__cartId__0A9D95DB">
+      <End Role="Cart" EntitySet="Cart" />
+      <End Role="CartItem" EntitySet="CartItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CartItem__produc__0B91BA14" Association="Self.FK__CartItem__produc__0B91BA14">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="CartItem" EntitySet="CartItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CostOfGoo__order__607251E5" Association="Self.FK__CostOfGoo__order__607251E5">
+      <End Role="OrderDetail" EntitySet="OrderDetail" />
+      <End Role="CostOfGoodsSoldLog" EntitySet="CostOfGoodsSoldLog" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CostOfGoo__produ__5F7E2DAC" Association="Self.FK__CostOfGoo__produ__5F7E2DAC">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="CostOfGoodsSoldLog" EntitySet="CostOfGoodsSoldLog" />
+    </AssociationSet>
+    <AssociationSet Name="FK__CustomerS__accou__0E391C95" Association="Self.FK__CustomerS__accou__0E391C95">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="CustomerSurvey" EntitySet="CustomerSurvey" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ChatMessa__recei__078C1F06" Association="Self.FK__ChatMessa__recei__078C1F06">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="ChatMessage" EntitySet="ChatMessage" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ChatMessa__sende__0697FACD" Association="Self.FK__ChatMessa__sende__0697FACD">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="ChatMessage" EntitySet="ChatMessage" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ChatMessa__ticke__05A3D694" Association="Self.FK__ChatMessa__ticke__05A3D694">
+      <End Role="SupportTicket" EntitySet="SupportTicket" />
+      <End Role="ChatMessage" EntitySet="ChatMessage" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Feedback__accoun__27F8EE98" Association="Self.FK__Feedback__accoun__27F8EE98">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Feedback" EntitySet="Feedback" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ImportRec__impor__540C7B00" Association="Self.FK__ImportRec__impor__540C7B00">
+      <End Role="ImportReceipt" EntitySet="ImportReceipt" />
+      <End Role="ImportReceiptDetail" EntitySet="ImportReceiptDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ImportRec__produ__55009F39" Association="Self.FK__ImportRec__produ__55009F39">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="ImportReceiptDetail" EntitySet="ImportReceiptDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ImportRec__staff__4F47C5E3" Association="Self.FK__ImportRec__staff__4F47C5E3">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="ImportReceipt" EntitySet="ImportReceipt" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ImportRec__suppl__4E53A1AA" Association="Self.FK__ImportRec__suppl__4E53A1AA">
+      <End Role="Supplier" EntitySet="Supplier" />
+      <End Role="ImportReceipt" EntitySet="ImportReceipt" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Invoice__orderId__2645B050" Association="Self.FK__Invoice__orderId__2645B050">
+      <End Role="Order" EntitySet="Order" />
+      <End Role="Invoice" EntitySet="Invoice" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Lookbook__create__7755B73D" Association="Self.FK__Lookbook__create__7755B73D">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Lookbook" EntitySet="Lookbook" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LookbookP__lookb__7A3223E8" Association="Self.FK__LookbookP__lookb__7A3223E8">
+      <End Role="Lookbook" EntitySet="Lookbook" />
+      <End Role="LookbookProduct" EntitySet="LookbookProduct" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LookbookP__produ__7B264821" Association="Self.FK__LookbookP__produ__7B264821">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="LookbookProduct" EntitySet="LookbookProduct" />
+    </AssociationSet>
+    <AssociationSet Name="FK__LoyaltyPo__accou__18B6AB08" Association="Self.FK__LoyaltyPo__accou__18B6AB08">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="LoyaltyPoint" EntitySet="LoyaltyPoint" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Notificat__accou__13F1F5EB" Association="Self.FK__Notificat__accou__13F1F5EB">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="NotificationPreference" EntitySet="NotificationPreference" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Notificat__admin__719CDDE7" Association="Self.FK__Notificat__admin__719CDDE7">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Notification" EntitySet="Notification" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Notificat__blogI__72910220" Association="Self.FK__Notificat__blogI__72910220">
+      <End Role="Blog" EntitySet="Blog" />
+      <End Role="Notification" EntitySet="Notification" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Order__accountId__1332DBDC" Association="Self.FK__Order__accountId__1332DBDC">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Order" EntitySet="Order" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Order__assignedS__151B244E" Association="Self.FK__Order__assignedS__151B244E">
+      <End Role="ShipperProfile" EntitySet="ShipperProfile" />
+      <End Role="Order" EntitySet="Order" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Order__discountC__14270015" Association="Self.FK__Order__discountC__14270015">
+      <End Role="DiscountCode" EntitySet="DiscountCode" />
+      <End Role="Order" EntitySet="Order" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderDeta__order__19DFD96B" Association="Self.FK__OrderDeta__order__19DFD96B">
+      <End Role="Order" EntitySet="Order" />
+      <End Role="OrderDetail" EntitySet="OrderDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK__OrderDeta__produ__1AD3FDA4" Association="Self.FK__OrderDeta__produ__1AD3FDA4">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="OrderDetail" EntitySet="OrderDetail" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Payment__orderId__2180FB33" Association="Self.FK__Payment__orderId__2180FB33">
+      <End Role="Order" EntitySet="Order" />
+      <End Role="Payment" EntitySet="Payment" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Product__brandId__5AEE82B9" Association="Self.FK__Product__brandId__5AEE82B9">
+      <End Role="Brand" EntitySet="Brand" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Product__categor__59FA5E80" Association="Self.FK__Product__categor__59FA5E80">
+      <End Role="Category" EntitySet="Category" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ProductAt__produ__5DCAEF64" Association="Self.FK__ProductAt__produ__5DCAEF64">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="ProductAttributes" EntitySet="ProductAttributes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ProductIm__produ__619B8048" Association="Self.FK__ProductIm__produ__619B8048">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="ProductImage" EntitySet="ProductImage" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ProductRa__produ__68487DD7" Association="Self.FK__ProductRa__produ__68487DD7">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="ProductRanking" EntitySet="ProductRanking" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Recommend__accou__76969D2E" Association="Self.FK__Recommend__accou__76969D2E">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Recommendation" EntitySet="Recommendation" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Recommend__produ__778AC167" Association="Self.FK__Recommend__produ__778AC167">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="Recommendation" EntitySet="Recommendation" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Referral__referr__22401542" Association="Self.FK__Referral__referr__22401542">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Referral" EntitySet="Referral" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Referral__referr__2334397B" Association="Self.FK__Referral__referr__2334397B">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Referral" EntitySet="Referral" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Report__createdB__2CBDA3B5" Association="Self.FK__Report__createdB__2CBDA3B5">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Report" EntitySet="Report" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ReturnReq__accou__31B762FC" Association="Self.FK__ReturnReq__accou__31B762FC">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="ReturnRequest" EntitySet="ReturnRequest" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ReturnReq__order__30C33EC3" Association="Self.FK__ReturnReq__order__30C33EC3">
+      <End Role="Order" EntitySet="Order" />
+      <End Role="ReturnRequest" EntitySet="ReturnRequest" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ReturnReq__proce__32AB8735" Association="Self.FK__ReturnReq__proce__32AB8735">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="ReturnRequest" EntitySet="ReturnRequest" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Review__accountI__6D0D32F4" Association="Self.FK__Review__accountI__6D0D32F4">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Review" EntitySet="Review" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Review__productI__6E01572D" Association="Self.FK__Review__productI__6E01572D">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="Review" EntitySet="Review" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Shipment__orderI__3D2915A8" Association="Self.FK__Shipment__orderI__3D2915A8">
+      <End Role="Order" EntitySet="Order" />
+      <End Role="Shipment" EntitySet="Shipment" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Shipment__shippi__3E1D39E1" Association="Self.FK__Shipment__shippi__3E1D39E1">
+      <End Role="ShippingCompany" EntitySet="ShippingCompany" />
+      <End Role="Shipment" EntitySet="Shipment" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ShipperPr__accou__4316F928" Association="Self.FK__ShipperPr__accou__4316F928">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="ShipperProfile" EntitySet="ShipperProfile" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ShippingH__shipm__41EDCAC5" Association="Self.FK__ShippingH__shipm__41EDCAC5">
+      <End Role="Shipment" EntitySet="Shipment" />
+      <End Role="ShippingHistory" EntitySet="ShippingHistory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__StockTran__produ__59C55456" Association="Self.FK__StockTran__produ__59C55456">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="StockTransaction" EntitySet="StockTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK__StockTran__wareh__5AB9788F" Association="Self.FK__StockTran__wareh__5AB9788F">
+      <End Role="Warehouse" EntitySet="Warehouse" />
+      <End Role="StockTransaction" EntitySet="StockTransaction" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SupportTi__accou__00DF2177" Association="Self.FK__SupportTi__accou__00DF2177">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="SupportTicket" EntitySet="SupportTicket" />
+    </AssociationSet>
+    <AssociationSet Name="FK__SupportTi__staff__01D345B0" Association="Self.FK__SupportTi__staff__01D345B0">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="SupportTicket" EntitySet="SupportTicket" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Transacti__accou__308E3499" Association="Self.FK__Transacti__accou__308E3499">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="TransactionLog" EntitySet="TransactionLog" />
+    </AssociationSet>
+    <AssociationSet Name="FK__UserBehav__accou__72C60C4A" Association="Self.FK__UserBehav__accou__72C60C4A">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="UserBehavior" EntitySet="UserBehavior" />
+    </AssociationSet>
+    <AssociationSet Name="FK__UserBehav__produ__73BA3083" Association="Self.FK__UserBehav__produ__73BA3083">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="UserBehavior" EntitySet="UserBehavior" />
+    </AssociationSet>
+    <AssociationSet Name="FK__UserProfi__accou__3F466844" Association="Self.FK__UserProfi__accou__3F466844">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="UserProfile" EntitySet="UserProfile" />
+    </AssociationSet>
+    <AssociationSet Name="FK__VoucherUs__accou__2A164134" Association="Self.FK__VoucherUs__accou__2A164134">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="VoucherUsageHistory" EntitySet="VoucherUsageHistory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__VoucherUs__disco__2B0A656D" Association="Self.FK__VoucherUs__disco__2B0A656D">
+      <End Role="DiscountCode" EntitySet="DiscountCode" />
+      <End Role="VoucherUsageHistory" EntitySet="VoucherUsageHistory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__VoucherUs__order__2BFE89A6" Association="Self.FK__VoucherUs__order__2BFE89A6">
+      <End Role="Order" EntitySet="Order" />
+      <End Role="VoucherUsageHistory" EntitySet="VoucherUsageHistory" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Warehouse__manag__498EEC8D" Association="Self.FK__Warehouse__manag__498EEC8D">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Warehouse" EntitySet="Warehouse" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Wishlist__accoun__7C4F7684" Association="Self.FK__Wishlist__accoun__7C4F7684">
+      <End Role="Account" EntitySet="Account" />
+      <End Role="Wishlist" EntitySet="Wishlist" />
+    </AssociationSet>
+    <AssociationSet Name="FK__WishlistI__produ__02084FDA" Association="Self.FK__WishlistI__produ__02084FDA">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="WishlistItem" EntitySet="WishlistItem" />
+    </AssociationSet>
+    <AssociationSet Name="FK__WishlistI__wishl__01142BA1" Association="Self.FK__WishlistI__wishl__01142BA1">
+      <End Role="Wishlist" EntitySet="Wishlist" />
+      <End Role="WishlistItem" EntitySet="WishlistItem" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

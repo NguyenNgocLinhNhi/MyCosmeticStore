@@ -1,0 +1,104 @@
+﻿@model SkinLab.Models.ViewModels.BlogVM
+@{
+    // Xác định tiêu đề và trạng thái hiển thị
+    string status = Model.status;
+    string title = status == "Pending" ? "Xem và duyệt blog - Chờ duyệt"
+                   : status == "Approved" ? "Xem và duyệt blog - Đã duyệt"
+                   : "Xem và duyệt blog - Đã từ chối";
+
+    ViewBag.Title = title;
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    string defaultImagePath = "https://via.placeholder.com/400x300.png?text=Blog+Image";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">@title</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-lg-7">
+            <div class="card shadow-sm p-4">
+                <h3 class="card-title fw-bold text-primary mb-4">Thông tin bài viết</h3>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Tiêu đề:</label>
+                    <p class="form-control-static form-control bg-light">@Model.title</p>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tác giả:</label>
+                        <p class="form-control-static form-control bg-light">@Model.author</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Ngày tạo:</label>
+                        <p class="form-control-static form-control bg-light">
+                            @(Model.createdAt.HasValue ? Model.createdAt.Value.ToString("dd/MM/yyyy HH:mm:ss") : "N/A")
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Danh mục:</label>
+                    <p class="form-control-static form-control bg-light">@Model.CategoryNames</p>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nội dung:</label>
+                    <div class="p-3 border rounded bg-light" style="min-height: 150px;">
+                        @Html.Raw(Model.content)
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Trạng thái hiện tại:</label>
+                    @{
+                        string statusClass = status == "Approved" ? "bg-success"
+                                           : status == "Rejected" ? "bg-danger"
+                                           : "bg-warning text-dark";
+                        string statusText = status == "Approved" ? "ĐÃ DUYỆT"
+                                          : status == "Rejected" ? "ĐÃ TỪ CHỐI"
+                                          : "CHỜ DUYỆT";
+                    }
+                    <span class="badge @statusClass fs-6">@statusText</span>
+                </div>
+
+                <div class="d-flex justify-content-start gap-2 pt-3 border-top">
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+
+                    @if (status == "Pending")
+                    {
+                        // Nút duyệt (Chuyển sang Approved)
+                        using (Html.BeginForm("Approve", "BlogAdmin", new { id = Model.blogId }, FormMethod.Post, new { style = "display:inline;" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-success">Duyệt bài</button>
+                        }
+                        // Nút từ chối (Chuyển sang Rejected)
+                        using (Html.BeginForm("Reject", "BlogAdmin", new { id = Model.blogId }, FormMethod.Post, new { style = "display:inline;" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-danger">Từ chối</button>
+                        }
+                    }
+                    else if (status != "Rejected")
+                    {
+                        // Nút chỉnh sửa nội dung
+                        <a href="@Url.Action("Edit", new { id = Model.blogId })" class="btn btn-primary">Chỉnh sửa nội dung</a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm p-3 border-primary">
+                <h3 class="card-title text-center fw-bold mb-3 text-primary">
+                    Hình ảnh blog
+                </h3>
+                <div class="text-center" style="min-height: 300px;">
+                    <img src="@(Model.imageUrl ?? defaultImagePath)" alt="Ảnh blog" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

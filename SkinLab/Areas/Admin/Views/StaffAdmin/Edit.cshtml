@@ -1,0 +1,82 @@
+﻿@model SkinLab.Models.ViewModels.AccountVM
+@{
+    ViewBag.Title = "Sửa nhân viên";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Sửa thông tin nhân viên</h2>
+    <hr />
+
+    @using (Html.BeginForm("Edit", "StaffAdmin", FormMethod.Post, new { @class = "row" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.accountId)
+
+        <div class="col-lg-8 offset-lg-2">
+            @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
+            <div class="card shadow-sm p-4">
+                <h3 class="card-title fw-bold text-primary mb-4">Mã NV: @Model.accountId (@Model.username)</h3>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tên đăng nhập</label>
+                        @Html.TextBoxFor(m => m.username, new { @class = "form-control bg-light", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(m => m.username, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email</label>
+                        @Html.TextBoxFor(m => m.email, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.email, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Vai trò</label>
+                        @Html.DropDownListFor(m => m.role, (SelectList)ViewBag.Roles, new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.role, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Trạng thái tài khoản</label>
+                        @Html.DropDownListFor(m => m.status, new SelectList(new[] { "Active", "Locked" }, Model.status), new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.status, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <h3 class="card-title fw-bold text-primary mb-3 mt-4 border-top pt-3">Thông tin cá nhân</h3>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Họ tên</label>
+                        @Html.TextBoxFor(m => m.CustomerName, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.CustomerName, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Số điện thoại</label>
+                        @Html.TextBoxFor(m => m.CustomerPhone, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.CustomerPhone, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Ngày sinh</label>
+                        @Html.TextBoxFor(m => m.CustomerBirthDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        @Html.ValidationMessageFor(m => m.CustomerBirthDate, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Địa chỉ</label>
+                        @Html.TextBoxFor(m => m.CustomerAddress, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.CustomerAddress, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <button type="submit" class="btn btn-primary">Lưu</button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

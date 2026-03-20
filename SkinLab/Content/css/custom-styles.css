@@ -1,0 +1,1210 @@
+﻿/* ======================================= */
+/* 1. Thiết lập chung & Colors */
+/* ======================================= */
+:root {
+    --primary-color: #3b5998; /* Màu xanh đậm (Navy) - SkinLab */
+    --secondary-color: #d81b60; /* Màu nhấn (Hồng/Đỏ) */
+    --text-color: #4a4a4a;
+    --background-color: #f6f7fb; /* Màu nền nhẹ của các section */
+    --border-color: #e0e0e0;
+    --footer-bg-color: #EFECE9; /* Màu nền mới theo yêu cầu */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: var(--text-color);
+    background-color: #ffffff;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.section-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* =========================================================
+   2. HEADER & NAVIGATION (SkinLab New Responsive Navbar)
+   ========================================================= */
+
+.navbar-container {
+    background-color: #EFECE9;
+    padding: 10px 30px 0 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* --- TOP AREA: Logo, Brand, Toggle, Icons --- */
+.navbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo img {
+    width: 80px;
+    height: 80px;
+    margin-right: 10px;
+}
+
+.navbar-logo .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.brand-text .brand-name {
+    font-size: 25px;
+    font-weight: 700;
+    color: #19345E;
+}
+
+.brand-text .brand-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: #19345E;
+}
+
+/* --- Menu Toggle --- */
+.menu-toggle {
+    border: none;
+    background: none;
+    font-size: 30px;
+    color: #19345E;
+    cursor: pointer;
+    display: none; /* hidden by default (for large screen) */
+}
+
+/* --- NAV LINKS --- */
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 0px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+}
+
+    .navbar-links a {
+        text-decoration: none;
+        color: #19345E;
+        font-size: 18px;
+        font-weight: 600;
+        padding: 10px 10px;
+        transition: color 0.2s ease;
+    }
+
+.navbar-links a:hover {
+    color: #007bff;
+}
+
+/* --- ICONS --- */
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.navbar-icons i {
+    font-size: 20px;
+    color: #19345E;
+    background-color: white;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.navbar-icons i:hover {
+    background-color: #19345E;
+    color: #fff;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 991px) {
+    .menu-toggle {
+        display: block; /* show 3-line button */
+    }
+
+    .navbar-links {
+        display: none; /* hidden by default */
+        flex-direction: column;
+        background-color: #EFECE9;
+        padding: 15px 0;
+        width: 100%;
+        border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .navbar-links.active {
+        display: flex; /* show when toggled */
+    }
+
+    .navbar-top {
+        justify-content: space-between;
+    }
+
+    .navbar-icons {
+        margin-left: auto;
+    }
+}
+
+/* ======================================= */
+/* 2.A. CART BADGE & USER DROPDOWN FIXES (FINAL FIX) */
+/* ======================================= */
+
+/* --- User Dropdown Menu --- */
+.dropdown-menu {
+    /* QUAN TRỌNG: Buộc hiển thị khối và xóa mọi kiểu Flex/Inline */
+    display: none;
+    text-align: center;
+    min-width: 120px !important; 
+    max-width: 150px !important;
+    /* Thiết lập vị trí tuyệt đối so với khối cha .dropdown */
+    position: absolute;
+    top: 130% !important; /* Đẩy menu xuống */
+    left: auto !important;
+    right: 0 !important; /* Căn lề phải */
+
+    min-width: 150px !important;
+    padding: 0.5rem 0;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: 1px solid var(--border-color);
+}
+
+/* Logic hiển thị khi có class 'show' (từ JS/Bootstrap) */
+.dropdown.show .dropdown-menu {
+    display: block !important;
+}
+
+/* Đảm bảo mỗi item chiếm hết chiều rộng và NGẮT DÒNG */
+.dropdown-item {
+    display: block !important; /* QUAN TRỌNG: Buộc mỗi mục chiếm một hàng */
+    width: 100% !important;
+    white-space: normal !important; /* Ngăn chặn white-space: nowrap */
+    /* Styling */
+    font-size: 0.95rem !important; /* Tăng cỡ chữ lên 0.95rem (khoảng 12px) */
+    font-weight: 600; /* Làm chữ đậm hơn */
+    color: var(--primary-color) !important;
+    padding: 8px 5px !important;
+    transition: background-color 0.2s;
+    line-height: 1.2;
+}
+
+.dropdown-item:hover {
+    background-color: var(--background-color) !important;
+}
+
+/* Fix xung đột icon (đã làm trước) */
+.dropdown-toggle {
+    text-decoration: none !important;
+}
+
+.cart-icon {
+    position: relative;
+}
+
+/* --- Cart Badge --- (Giữ nguyên) */
+.cart-count-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 50%;
+    padding: 2px 5px;
+    min-width: 18px;
+    height: 18px;
+    text-align: center;
+    line-height: 14px;
+    z-index: 1010;
+}
+
+/* ======================================= */
+/* 3. HERO BANNER */
+/* ======================================= */
+
+.hero-banner-section {
+    padding: 0;
+    margin-top: 0 !important;
+}
+
+.hero-image-container {
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Nội dung ở bên trái hoặc căn giữa tùy thiết kế Figma */
+    position: relative;
+    padding-left: 10%;
+}
+
+.hero-content {
+    /* Điều chỉnh style chữ cho banner nếu cần */
+}
+
+.btn-custom-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+    font-weight: 600;
+    padding: 10px 30px;
+}
+
+.btn-custom-primary:hover {
+    background-color: #a3144a;
+    border-color: #a3144a;
+    color: white;
+}
+
+/* ======================================= */
+/* 3.A. HERO SECTION TRANG CHỦ (HOME V2) */
+/* ======================================= */
+
+.hero-home-v2 {
+    /* Đảm bảo dính sát header */
+    margin-top: 0 !important;
+    /* Xóa padding mặc định của section nếu có */
+    padding: 0 !important;
+}
+
+.hero-home-v2 .hero-image-container {
+    /* Đảm bảo chiếm đủ không gian ngang và dọc */
+    height: 600px; /* Chiều cao cố định */
+    width: 100%;
+    
+    background-size: cover !important;
+    background-position: center 25% !important; /* Căn giữa ngang, hơi thấp xuống để thấy rõ sản phẩm */
+    background-repeat: no-repeat;
+    position: relative;
+    /* Thiết lập Flexbox để căn giữa nội dung (nếu có) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Trong Content/css/custom-styles.css */
+
+/* ======================================= */
+/* 3.B. HERO CAROUSEL STYLE (Cho Hero Động) */
+/* ======================================= */
+
+.hero-home-v2 {
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+/* KHỐI CHỨA ẢNH/NỘI DUNG MỖI SLIDE */
+.hero-carousel-item {
+    /* QUAN TRỌNG: Thiết lập chiều cao cố định */
+    height: 600px !important; /* Chiều cao cố định cho tất cả các banner */
+    width: 100%;
+    /* Các thuộc tính cần thiết để hiển thị background-image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    /* Dùng Flexbox để căn giữa nội dung theo chiều dọc (Tùy chọn) */
+    display: flex;
+    align-items: center;
+}
+
+/* THÊM QUY TẮC CỨNG CHO KHỐI CHỨA CAROUSEL VÀ INNER */
+.hero-home-v2,
+.hero-home-v2 .carousel,
+.hero-home-v2 .carousel-inner {
+    height: 600px !important; /* Bắt buộc các khối cha phải có chiều cao */
+    min-height: 600px !important;
+    width: 100%;
+}
+
+.carousel-item {
+    height: 100%; /* Đảm bảo item chiếm hết chiều cao của inner */
+    min-height: 600px; /* Giữ lại quy tắc min-height này */
+    width: 100%;
+}
+
+/* KHỐI NỘI DUNG (CAPTION) */
+.carousel-caption {
+    top: 50%;
+    transform: translateY(-50%); /* Căn giữa hoàn toàn theo chiều dọc */
+    bottom: auto; /* Loại bỏ thuộc tính bottom mặc định */
+    left: 10%;
+    right: 10%;
+    /* Tạo bóng chữ để chữ dễ đọc trên nền ảnh */
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-caption .hero-title {
+    font-size: 3rem; /* Tùy chỉnh kích thước tiêu đề */
+    font-weight: bold;
+}
+
+/* Đảm bảo các khối nội bộ của Carousel chiếm đúng không gian */
+.carousel-inner, .carousel-item {
+    width: 100%;
+    min-height: 600px;
+}
+
+/* ======================================= */
+/* 4. CATEGORY SLIDER (Features Section ban đầu) */
+/* ======================================= */
+
+.category-slider-section {
+    padding: 50px 0;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fff;
+}
+
+.category-slider-item {
+    text-align: center;
+    padding: 15px;
+}
+
+.category-slider-icon-box {
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-slider-icon {
+    font-size: 40px;
+    color: var(--secondary-color);
+}
+
+/* ======================================= */
+/* 5. FLASH SALE SECTION */
+/* ======================================= */
+
+.flash-sale-section {
+    background-color: var(--background-color);
+    border-top: 10px solid var(--primary-color); /* Đường viền xanh đậm trên cùng */
+    padding: 40px 0;
+}
+
+.flash-sale-header {
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+    .flash-sale-header .section-title {
+        color: var(--primary-color);
+        font-size: 24px;
+        text-align: left;
+        margin: 0;
+    }
+
+.timer-box {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.timer-value {
+    color: var(--secondary-color);
+    margin-left: 5px;
+}
+
+.product-item-sale {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    transition: box-shadow 0.3s;
+    height: 100%;
+}
+
+.sale-product-img {
+    max-height: 120px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.product-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.current-price {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-right: 10px;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 0.9em;
+}
+
+.discount-badge {
+    background-color: #e6e6e6;
+    color: var(--primary-color);
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+/* ======================================= */
+/* 6. BEST SELLING PRODUCT & BRANDS */
+/* ======================================= */
+.best-selling-section {
+    padding: 50px 0;
+}
+
+.best-selling-info h3 {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+.brand-section {
+    padding-bottom: 50px;
+}
+
+.product-info-point {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+    .product-info-point::before {
+        content: "•";
+        color: var(--primary-color);
+        font-weight: bold;
+        display: inline-block;
+        width: 1em;
+        margin-left: -1em;
+    }
+
+.brand-item {
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+}
+
+    .brand-item img {
+        max-height: 200px;
+        width: 100%;
+        object-fit: contain;
+    }
+
+/* ======================================= */
+/* 7. CUSTOMER REVIEWS */
+/* ======================================= */
+.reviews-section {
+    background-color: var(--background-color);
+    padding: 50px 0;
+}
+
+.review-card {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    height: 100%;
+}
+
+.reviewer-name {
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+}
+
+
+/* ======================================= */
+/* 8. FOOTER (SkinLab Style) */
+/* ======================================= */
+
+.skinlab-footer {
+    /* Màu nền xanh nhạt SkinLab */
+    background-color: var(--footer-bg-color);
+    /* Màu chữ xanh đậm để nổi bật trên nền nhạt */
+    color: var(--primary-color);
+    font-size: 14px;
+    margin-top: 80px;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.skinlab-footer a {
+    /* Màu chữ liên kết nhạt hơn */
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.skinlab-footer a:hover {
+    /* Màu chữ khi hover */
+    color: var(--secondary-color);
+}
+
+.footer-heading {
+    /* Tiêu đề cột (Danh mục, Chính sách,...) */
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color); /* Màu chữ xanh đậm */
+    margin-bottom: 15px;
+}
+
+/* Phần Logo và Icon ở cột đầu tiên */
+.footer-col-logo {
+    /* Căn giữa tất cả nội dung khối Logo */
+    text-align: center;
+}
+
+.footer-col-logo .logo-text-main {
+    /* "SkinLab" - Dùng màu xanh đậm và font dày hơn */
+    font-size: 20px;
+    font-weight: 800; /* Tăng độ đậm */
+    color: var(--primary-color);
+    margin-top: 10px;
+}
+
+.footer-col-logo .logo-text-sub {
+    /* "Beauty & Skin" - Dùng màu xanh đậm, font thường, và đẩy sát lên */
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary-color); 
+    display: block;
+    margin-top: -5px; /* Giảm khoảng cách */
+}
+
+.footer-art-icon {
+    /* Icon nghệ thuật phía trên logo */
+    max-width: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+/* Icons Mạng xã hội */
+.social-icons {
+    /* Cần một khối bao bọc để các icon nằm trên cùng một hàng */
+    display: inline-block;
+    margin-top: 10px;
+    padding: 0 5px;
+}
+
+.social-icons a {
+    color: var(--primary-color); /* Màu chữ xanh đậm */
+    font-size: 18px;
+    margin-right: 12px; 
+    margin-left: 12px;
+    transition: color 0.3s;
+}
+
+    .social-icons a:hover {
+        color: var(--secondary-color); /* Màu nhấn (hồng) khi hover */
+    }
+
+/* Danh sách liên kết */
+.footer-nav-list li {
+    margin-bottom: 5px;
+}
+
+.footer-nav-list a {
+    display: block;
+    padding: 2px 0;
+}
+
+/* Thông tin liên hệ */
+.footer-contact-list {
+    color: var(--primary-color);
+}
+
+.footer-contact-list li {
+    margin-bottom: 5px;
+}
+
+/* Copyright */
+.copyright-text {
+    font-size: 12px;
+}
+
+/* ======================================= */
+/* 9. BUTTONS (SkinLab Style) */
+/* ======================================= */
+
+.btn {
+    border-radius: 25px;
+    padding: 10px 25px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+/* Nút chính - màu hồng */
+.btn-primary,
+.btn-custom-primary {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border: none;
+}
+
+    .btn-primary:hover,
+    .btn-custom-primary:hover {
+        background-color: #a3144a;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+    }
+
+/* Nút viền xanh (phụ) */
+.btn-outline-secondary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: white !important; /* Nền trắng */
+}
+
+    .btn-outline-secondary:hover {
+        /* Đảo ngược màu khi hover */
+        background-color: var(--primary-color) !important;
+        color: white !important;
+    }
+
+/* 9.A. TINH CHỈNH NÚT SẢN PHẨM */
+
+/* Bố cục nút trong thẻ sản phẩm */
+.product-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+    .product-actions .btn {
+        white-space: nowrap;
+    }
+
+/* Nút "Xem chi tiết" */
+.product-btn-separated {
+    border-radius: 25px !important;
+    padding: 8px 15px !important;
+    width: 70%; /* Chiếm 70% không gian */
+}
+
+/* Nút Icon (Khung tròn) */
+.product-btn-icon-circle {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important; /* Hình tròn */
+    background-color: var(--secondary-color) !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: white !important;
+    border: 2px solid var(--secondary-color) !important;
+    transition: all 0.3s ease;
+}
+
+    .product-btn-icon-circle i {
+        margin: 0;
+    }
+
+    /* Hiệu ứng hover cho nút icon */
+    .product-btn-icon-circle:hover {
+        background-color: #a3144a !important;
+        border-color: #a3144a !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(216, 27, 96, 0.3);
+    }
+
+/* ======================================= */
+/* 10. STORE FRONT & PRODUCT CARD */
+/* ======================================= */
+
+.sidebar-filter-box {
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+.filter-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.filter-list {
+    padding-left: 0;
+    list-style: none;
+    margin-top: 10px;
+}
+
+    .filter-list li a {
+        color: var(--text-color);
+        display: block;
+        padding: 3px 0;
+        transition: color 0.2s;
+    }
+
+        .filter-list li a:hover, .filter-list li a.active-filter {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+
+/* --- Product Card --- */
+.product-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+    transition: box-shadow 0.3s;
+}
+
+    .product-card:hover {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+.product-img-f {
+    max-height: 200px;
+    width: auto;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    display: block;
+}
+
+.product-badge.badge-sale {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+}
+
+.product-brand {
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.current-price {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 0.9em;
+}
+
+/* ======================================= */
+/* 11. FORM AUTHENTICATION FIXES */
+/* ======================================= */
+
+/* Đảm bảo Form mới có khoảng cách và style phù hợp */
+.register-form .form-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4a4a4a;
+    margin-bottom: 5px; 
+    display: block;
+    width: 100%;
+}
+
+.register-form .form-control {
+    border-radius: 4px;
+    height: 45px;
+    font-size: 15px;
+}
+
+/* KHẮC PHỤC LỖI THẲNG HÀNG HỌ/TÊN */
+.register-form .col-md-6,
+.register-form .col-12 {
+    /* Đảm bảo không có padding ngang bên trong g-3 để input full width */
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.register-form .col-md-6:nth-child(even) {
+    /* Thêm lại khoảng cách ở giữa cho trường TÊN (Smitherton) */
+    padding-left: 10px !important;
+}
+
+.register-form .col-md-6:nth-child(odd) {
+    /* Thêm lại khoảng cách ở giữa cho trường HỌ (Jane) */
+    padding-right: 10px !important;
+}
+
+/* Fix tiêu đề màu xanh đậm (blue) */
+.text-primary, .text-dark {
+    color: #19345E !important;
+}
+
+/* Nút Đăng ký (Màu xanh đậm theo ảnh) */
+.btn-primary {
+    background-color: #19345E !important;
+    border-color: #19345E !important;
+    font-weight: 700 !important;
+    border-radius: 6px !important;
+}
+
+    .btn-primary:hover {
+        background-color: #2a5286 !important;
+        border-color: #2a5286 !important;
+    }
+
+/* Cột Ảnh */
+.register-image-container {
+    height: 100%;
+    /* Thêm style để ảnh dính sát và bo góc đúng */
+}
+
+.register-image-container img {
+    object-fit: cover;
+}
+
+/* Sửa khoảng cách dưới cho form elements */
+.login-form .form-group,
+.register-form .form-group {
+    /* Đảm bảo có khoảng cách dưới cho các form-group */
+    margin-bottom: 1.5rem; /* Tăng khoảng cách giữa các trường */
+}
+
+.login-form label,
+.register-form label {
+    /* Khoảng cách giữa label và input */
+    margin-bottom: 0.5rem;
+    display: block; /* Quan trọng để label chiếm hết hàng */
+}
+
+/* ======================================= */
+/* 12. REGISTER AVATAR STYLES */
+/* ======================================= */
+
+/* Định nghĩa kích thước ảnh mới (XL - Extra Large) */
+.avatar-xl {
+    /* ĐẢM BẢO KÍCH THƯỚC CỐ ĐỊNH */
+    width: 250px !important; /* GIỚI HẠN CHIỀU RỘNG TỐI ĐA */
+    height: 250px !important; /* GIỚI HẠN CHIỀU CAO */
+
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #fff;
+}
+
+/* Khối chứa ảnh (đảm bảo ảnh không bị kéo giãn) */
+.register-image-container {
+    background-color: #F8F8F8;
+    min-height: 580px; /* Tăng chiều cao tối thiểu để khớp với form */
+    display: flex; /* Dùng Flex để căn giữa nội dung bên trong */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Khối bao bọc Avatar */
+.avatar-upload-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Nút Icon Chỉnh sửa */
+.btn-edit-avatar {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    padding: 10px;
+    line-height: 1;
+    font-size: 1.1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* ======================================= */
+/* 13. TOAST NOTIFICATION STYLES */
+/* ======================================= */
+
+/* Giảm kích thước tối đa của Toast và thêm bo góc nhẹ */
+#toast-container .toast {
+    opacity: 1 !important;
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    max-width: 300px; /* Giới hạn chiều rộng tối đa */
+    border-radius: 6px;
+}
+
+/* Header Toast - Dùng màu chính của SkinLab */
+.toast-header.bg-success {
+    /* Đã sửa trong HTML để dùng màu xanh đậm (Primary Color) */
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 0.5rem 0.75rem !important; /* Giảm padding */
+}
+
+.toast-header .close {
+    opacity: 1; /* Đảm bảo nút X hiển thị */
+    text-shadow: none;
+    font-size: 1.2rem;
+}
+
+/* Toast Body - Giữ nội dung sát và gọn */
+#toast-container .toast-body {
+    padding: 0.75rem !important;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* ==== STYLE CHO BỘ ĐẾM SỐ LƯỢNG ==== */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 120px;
+    overflow: hidden;
+}
+
+    .quantity-control .btn {
+        border: none;
+        background: #f8f9fa;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+
+    .quantity-control .form-control {
+        border: none !important;
+        text-align: center;
+        width: 45px;
+        height: 36px;
+        font-weight: 500;
+    }
+
+/* ==== TOAST NHẸ, ĐẸP, KHÔNG CHIẾM DIỆN TÍCH ==== */
+#toast-container {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+}
+
+
+/* ======================================= */
+/* HEADER RESPONSIVE FIXED VERSION */
+/* ======================================= */
+
+/* Mobile (logo giữa, 2 hàng) */
+@media (max-width: 991.98px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .skinlab-logo {
+        order: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .navbar-toggler {
+        order: 2;
+        align-self: flex-start;
+        margin-left: 15px;
+    }
+
+    .skinlab-header-icons {
+        order: 3;
+        align-self: flex-end;
+        margin-right: 15px;
+        margin-top: -40px; /* kéo lên cùng hàng với nút 3 gạch */
+    }
+
+    .navbar-collapse {
+        order: 4;
+        width: 100%;
+    }
+
+    .skinlab-main-nav {
+        text-align: center;
+    }
+
+    .skinlab-main-nav .nav-link {
+        font-size: 16px;
+        padding: 10px;
+    }
+}
+
+/* Desktop (1 hàng) */
+@media (min-width: 992px) {
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .skinlab-logo {
+        display: flex;
+        align-items: center;
+        margin-right: 30px;
+    }
+
+    .navbar-collapse {
+        flex-grow: 1;
+    }
+
+    .skinlab-header-icons {
+        display: flex;
+        align-items: center;
+    }
+
+    .skinlab-main-nav .nav-link {
+        padding: 10px 18px;
+        font-weight: 500;
+        color: var(--text-dark);
+    }
+
+    .skinlab-main-nav .nav-link:hover {
+        color: var(--secondary-color);
+    }
+}
+
+/* =======================================
+   5. Bộ đếm số lượng (đã chỉnh hiển thị ngang)
+======================================= */
+.quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+    .quantity button {
+        width: 30px;
+        height: 30px;
+        background-color: #ddd;
+        color: #333;
+        font-size: 18px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .quantity button:hover {
+            background-color: #ccc;
+        }
+
+    .quantity input {
+        width: 45px;
+        text-align: center;
+        font-size: 16px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        padding: 3px;
+    }
+
+/* =======================================
+   9. Thông báo (đẹp, rõ, có nút X, tự ẩn sau thời gian)
+======================================= */
+.message {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    background-color: var(--success-color);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 220px;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateY(0);
+}
+
+    .message.hide {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+
+    .message.success {
+        background-color: var(--success-color);
+    }
+
+    .message.error {
+        background-color: var(--error-color);
+    }
+
+    .message button.close-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 20px;
+        margin-left: 15px;
+        cursor: pointer;
+        transition: color 0.2s;
+    }
+
+        .message button.close-btn:hover {
+            color: #ddd;
+        }

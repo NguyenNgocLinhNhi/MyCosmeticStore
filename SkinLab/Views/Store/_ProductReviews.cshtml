@@ -1,0 +1,48 @@
+﻿@model IEnumerable<SkinLab.Models.DBContext.Review>
+
+<style>
+    /* CSS Thu nhỏ Avatar */
+    .reviewer-avatar {
+        width: 48px; /* Kích thước nhỏ hơn */
+        height: 48px;
+        object-fit: cover;
+    }
+</style>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">Chưa có đánh giá nào cho sản phẩm này.</div>
+}
+else
+{
+    <ul class="list-unstyled">
+        @foreach (var review in Model.OrderByDescending(r => r.reviewDate))
+        {
+            <li>
+                <div class="d-flex align-items-start mb-3">
+                    <img src="~/Content/images/placeholder-avatar.png" class="reviewer-avatar rounded-circle me-3" alt="Avatar">
+                    <div>
+                        @* Lấy tên người dùng từ UserProfile *@
+                        @{ // Lấy UserProfile an toàn
+                            var userProfile = review.Account.UserProfile.FirstOrDefault();
+                            // Nếu userProfile là null, sử dụng tên mặc định
+                            string reviewerName = (userProfile != null && !string.IsNullOrEmpty(userProfile.name)) ? userProfile.name : "Khách hàng"; }
+                        <h6 class="reviewer-name mb-0">@reviewerName</h6>
+                        <p class="small text-muted mb-1">
+                            @if (review.reviewDate.HasValue)
+                            {
+                                @review.reviewDate.Value.ToString("dd/MM/yyyy")
+                            }
+                            else
+                            {
+                                @:Không xác định
+                            }
+                        </p>
+                    </div>
+                </div>
+                <p class="ms-5">@review.comment</p>
+                <hr />
+            </li>
+        }
+    </ul>
+}

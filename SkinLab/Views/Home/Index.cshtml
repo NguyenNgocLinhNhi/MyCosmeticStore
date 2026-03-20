@@ -1,0 +1,313 @@
+﻿@using SkinLab.Models.DBContext
+@using SkinLab.Models.ViewModels
+@model HomeViewModel
+
+@{
+    ViewBag.Title = "Trang Chủ - SkinLab Beauty & Skin";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* KHẮC PHỤC LỖI CHỒNG CHÉO TRONG FLASH SALE */
+    .flash-sale-section .row {
+        margin: 0 -10px !important;
+    }
+
+    .flash-sale-section [class*="col-"] {
+        padding: 0 10px !important;
+    }
+
+    .product-item-sale {
+        display: flex !important;
+        flex-direction: column;
+        height: 100%;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+        .product-item-sale a.product-link {
+            display: flex !important;
+            width: 100%;
+        }
+
+        .product-item-sale .row {
+            margin: 0 !important;
+            width: 100%;
+        }
+
+    .product-img-wrapper {
+        height: 140px !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .sale-product-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    .category-slider-section .row {
+        justify-content: center !important;
+        margin-left: auto;
+        margin-right: auto;
+        width: fit-content;
+    }
+</style>
+
+<section class="hero-banner-section hero-home-v2">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="hero-image-container"
+                     style="background-image: url('@Url.Content("~/Images/banner1.jpg")');">
+                    <div class="container hero-content">
+                        <h1 class="hero-title text-white">Khoa Học Đằng Sau Làn Da Khỏe</h1>
+                        <p class="hero-slogan text-white">Khám phá các sản phẩm dược mỹ phẩm hiệu quả nhất.</p>
+                        <a href="@Url.Action("Products", "Store")" class="btn btn-lg btn-custom-primary mt-3">MUA NGAY</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-image-container"
+                     style="background-image: url('@Url.Content("~/Images/banner2.jpg")');">
+                    <div class="container hero-content">
+                        <h1 class="hero-title text-white">Khuyến Mãi Lớn Mùa Thu</h1>
+                        <p class="hero-slogan text-white">Giảm giá 50% toàn bộ sản phẩm Innisfree.</p>
+                        <a href="@Url.Action("Products", "Store", new { brand = "Innisfree" })" class="btn btn-lg btn-custom-primary mt-3">XEM CHI TIẾT</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-item">
+                <div class="hero-image-container"
+                     style="background-image: url('@Url.Content("~/Images/banner3.jpg")');">
+                    <div class="container hero-content">
+                        <h1 class="hero-title text-white">Tư Vấn Chăm Sóc Da Miễn Phí</h1>
+                        <p class="hero-slogan text-white">Bắt đầu liệu trình chăm sóc da khoa học ngay hôm nay.</p>
+                        <a href="@Url.Action("Contact", "Home")" class="btn btn-lg btn-custom-primary mt-3">LIÊN HỆ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Trước</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Sau</span>
+        </button>
+    </div>
+</section>
+
+<section class="category-slider-section py-5">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            @if (Model.MainCategory != null)
+            {
+                for (int i = 0; i < Model.MainCategory.Count; i++)
+                {
+                    var category = Model.MainCategory[i];
+                    <div class="col-md-2 col-sm-4 mb-4">
+                        <div class="category-slider-item">
+                            <a href="@Url.Action("Products", "Store", new { categoryId = category.categoryId })">
+                                <div class="category-slider-icon-box mx-auto">
+                                    <i class="fa @category.IconClass category-slider-icon" aria-hidden="true"></i> @* SỬA: Dùng @category.IconClass *@
+                                </div>
+                                <h6 class="mt-2 text-center">@category.name</h6>
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+
+<section class="flash-sale-section py-5 ">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4 flash-sale-header">
+            <h2 class="section-title">FLASH SALE</h2>
+            <div class="timer-box text-right">
+                <span class="text-muted mr-2">Kết thúc sau:</span>
+                <span class="timer-value" id="flash-sale-timer">3 giờ 00 phút 00 giây</span>
+            </div>
+        </div>
+
+        <div class="row">
+            @if (Model.FlashSaleProducts != null)
+            {
+                foreach (var product in Model.FlashSaleProducts)
+                {
+                    // Tính giá trị giảm giá dựa trên costPrice (giá gốc) và price (giá bán)
+                    decimal oldPrice = product.costPrice.HasValue && product.costPrice.Value > product.price
+                                             ? product.costPrice.Value
+                                             : product.price * 1.5m;
+
+                    int discount = (int)Math.Round(((oldPrice - product.price) / oldPrice) * 100);
+
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="product-item-sale">
+                            <a href="@Url.Action("Details", "Store", new { id = product.productId })" class="product-link">
+                                <div class="row g-0">
+                                    <div class="col-5">
+                                        <div class="product-img-wrapper">
+                                            <img src="@Url.Content(product.imageUrl)" alt="@product.name" class="img-fluid sale-product-img">
+                                        </div>
+                                    </div>
+                                    <div class="col-7 product-detail-box">
+                                        <p class="product-name">@product.name</p>
+                                        <p class="price-box">
+                                            <span class="current-price">@string.Format("{0:N0}₫", product.price)</span>
+                                            <span class="old-price">@string.Format("{0:N0}₫", oldPrice)</span>
+                                            <span class="discount-badge">(-@discount%)</span>
+                                        </p>
+                                        <div class="progress mt-2" style="width: 50%; background-color: var(--secondary-color);" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+                                            <div class="progress-bar" style="width: 50%;"></div>
+                                        </div>
+                                        <small class="text-muted">Đã bán 50%</small>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<section class="best-selling-section py-5">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+
+            <div class="col-lg-6 mb-4 justify-content-center">
+                <h2 class="section-title text-left">Sản phẩm bán chạy:</h2>
+                @if (Model.FeaturedProducts != null && Model.FeaturedProducts.Any())
+                {
+                    var bestSeller = Model.FeaturedProducts.First();
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="@Url.Content(bestSeller.imageUrl)" alt="@bestSeller.name" class="img-fluid mb-3"
+                                 style="max-height: 400px; object-fit: contain; width: 100%;" />
+                        </div>
+                        <div class="col-md-6 best-selling-info">
+                            <h3>@bestSeller.name</h3>
+                            @* SỬA CÚ PHÁP SUBSTRING *@
+                            <p class="product-info-point">Bước đột phá trong chăm sóc da: @(bestSeller.description.Length > 150 ? bestSeller.description.Substring(0, 150) + "..." : bestSeller.description)</p>
+                            <p class="product-info-point">Dưỡng ẩm chuyên sâu, phục hồi mạnh mẽ.</p>
+                            <p class="product-info-point">An toàn, lành tính & phù hợp mọi loại da.</p>
+                            <a href="@Url.Action("AddItem", "Cart", new { id = bestSeller.productId })" class="btn btn-primary mr-2">Thêm giờ hàng</a>
+                            <a href="@Url.Action("Details", "Store", new { id = bestSeller.productId })" class="btn btn-outline-primary">Xem chi tiết</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="featured-brands-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-12 mb-4">
+                <h2 class="section-title text-left">Thương hiệu nổi bật:</h2>
+            </div>
+
+            @if (Model.FeaturedBrands != null)
+            {
+                foreach (var brand in Model.FeaturedBrands.Take(4))
+                {
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="brand-item justify-content-center shadow-sm ">
+                            <a href="@Url.Action("Products", "Store", new { brandId = brand.brandId })">
+                                <img src="@Url.Content(brand.logoUrl ?? "/Content/images/placeholder-brand.png")" alt="@brand.brandName" class="img-fluid" style="max-height: 80px; width: auto;" />
+                            </a>
+                            <p class="mt-2 font-weight-bold">@brand.brandName</p>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<section class="reviews-section py-5">
+    <div class="container">
+        <h2 class="section-title text-left">Ý kiến khách hàng:</h2>
+        <div class="row justify-content-center">
+            @if (Model.RecentReviews != null)
+            {
+                foreach (var review in Model.RecentReviews)
+                {
+                    <div class="col-lg-4 mb-4">
+                        <div class="review-card shadow-sm">
+                            <div class="d-flex align-items-center mt-3">
+                                <img src="@Url.Content("~/Content/images/placeholder-avatar.png")" alt="Avatar" class="reviewer-avatar" />
+                                <div>
+                                    <div class="reviewer-name">
+                                        @* Sử dụng ép kiểu an toàn nhất *@
+                                        @(((System.Collections.Generic.IEnumerable<SkinLab.Models.DBContext.UserProfile>)review.Account.UserProfile).FirstOrDefault()?.name ?? "Khách hàng ẩn danh")
+                                    </div>
+                                    <small class="text-muted">Khách hàng @(review.Account.role)</small>
+                                </div>
+                            </div>
+
+                            <hr class="my-3" />
+                            <p class="review-content">“@review.comment”</p>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        // Code JavaScript cho đồng hồ đếm ngược Flash Sale
+        function startTimer(duration, display) {
+            var timer = duration, hours, minutes, seconds;
+            setInterval(function () {
+                hours = parseInt(timer / 3600, 10);
+                minutes = parseInt((timer % 3600) / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = hours + " giờ " + minutes + " phút " + seconds + " giây";
+
+                if (--timer < 0) {
+                    timer = duration;
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            // Giả sử Flash Sale còn 3 giờ (10800 giây)
+            var threeHours = 3 * 60 * 60;
+            var display = document.querySelector('#flash-sale-timer');
+            if (display) {
+                startTimer(threeHours, display);
+            }
+        };
+    </script>
+}

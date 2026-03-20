@@ -1,0 +1,50 @@
+﻿@model SkinLab.Models.ViewModels.CategorySwapVM
+
+@{
+    ViewBag.Title = "Chuyển đổi Danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; // Hoặc layout Admin của bạn
+}
+
+<h2>Xác nhận Xóa Danh mục</h2>
+
+<h3>Danh mục: @Model.CategoryName</h3>
+<p class="text-danger">Danh mục này hiện đang chứa **@Model.ProductCount** sản phẩm. Để tiếp tục xóa, bạn phải chọn một danh mục thay thế cho các sản phẩm này.</p>
+
+@using (Html.BeginForm("DeleteConfirmed", "CategoryAdmin", new { area = "Admin" }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.CategoryIdToDelete)
+
+    <div class="form-group mb-3">
+        @Html.LabelFor(model => model.NewCategoryId, "Chọn Danh mục thay thế", new { @class = "form-label" })
+        @Html.DropDownListFor(model => model.NewCategoryId, Model.AvailableCategories, "--- Chọn danh mục mới ---", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.NewCategoryId, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-danger">Xác nhận chuyển đổi & Xóa</button>
+    @Html.ActionLink("Hủy bỏ", "Index", null, new { @class = "btn btn-secondary ms-2" })
+}
+
+<h4 class="mt-4">Danh sách @Model.ProductCount sản phẩm bị ảnh hưởng:</h4>
+@if (Model.ProductsAffected != null && Model.ProductsAffected.Any())
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên sản phẩm</th>
+                <th>Thương hiệu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ProductsAffected)
+            {
+                <tr>
+                    <td>@item.ProductId</td>
+                    <td>@item.Name</td>
+                    <td>@item.BrandName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

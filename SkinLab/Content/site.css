@@ -1,0 +1,242 @@
+﻿/* ========== RESET VÀ CƠ BẢN ========== */
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fafafa;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+/* ========== NAVBAR (HEADER) ========== */
+.navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #007bff !important;
+}
+
+.navbar-nav .nav-link {
+    color: #333 !important;
+    font-weight: 500;
+    margin-right: 12px;
+    transition: color 0.2s;
+}
+
+    .navbar-nav .nav-link:hover {
+        color: #007bff !important;
+    }
+
+/* ========== SLIDER (BANNER) ========== */
+.carousel-inner img {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1);
+}
+
+/* ========== TIÊU ĐỀ SECTION ========== */
+h4 {
+    border-left: 5px solid #007bff;
+    padding-left: 10px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+/* ========== CARD SẢN PHẨM ========== */
+.card {
+    transition: all 0.25s ease-in-out;
+    border-radius: 10px;
+    overflow: hidden;
+    border: none;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+/* ========== FLASH SALE ========== */
+.flash-sale .card {
+    border: 2px solid #ff6b6b;
+}
+
+.flash-sale h4 {
+    color: #ff4d4d;
+}
+
+/* ========== BEST SELLER ========== */
+.best-seller h4 {
+    color: #e67e22;
+}
+
+/* ========== THƯƠNG HIỆU ========== */
+.brand-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff;
+    transition: all 0.25s;
+}
+
+    .brand-card:hover {
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        transform: translateY(-3px);
+    }
+
+/* ========== FEEDBACK KHÁCH HÀNG ========== */
+.feedback-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 0 10px rgba(0,0,0,0.03);
+    transition: 0.2s;
+}
+
+    .feedback-card:hover {
+        box-shadow: 0 0 15px rgba(0,0,0,0.08);
+    }
+
+/* ========== FOOTER ========== */
+footer {
+    background-color: #212529;
+    color: #f1f1f1;
+    text-align: center;
+    padding: 25px 0;
+    font-size: 0.9rem;
+}
+
+    footer a {
+        color: #17a2b8;
+    }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+/* ========== NÚT VÀ INPUT ========== */
+.btn-outline-primary {
+    border-color: #007bff;
+    color: #007bff;
+}
+
+    .btn-outline-primary:hover {
+        background-color: #007bff;
+        color: #fff;
+    }
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0,123,255,0.3);
+}
+/* ========== ANIMATION ========== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.fade-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.flash-sale .card,
+.best-seller .card,
+.brand-card,
+.feedback-card {
+    animation: fadeInUp 0.6s ease-in-out;
+}
+
+/* Thêm hiệu ứng hover cho ảnh sản phẩm */
+.card img {
+    transition: transform 0.3s ease-in-out;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+/* BLOG STYLES */
+.blog-content {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+    .blog-content img {
+        width: 100%;
+        border-radius: 10px;
+        margin: 20px 0;
+    }
+
+    .blog-content h3, .blog-content h4 {
+        margin-top: 30px;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .blog-content ul {
+        list-style-type: "✨ ";
+        margin-left: 20px;
+    }
+/* REVIEW SECTION */
+.text-warning {
+    color: #ffc107 !important;
+}
+
+textarea.form-control {
+    border-radius: 10px;
+    resize: none;
+}
+
+.border-bottom {
+    border-bottom: 1px solid #eee !important;
+}
+
+    .border-bottom strong {
+        color: #007bff;
+    }

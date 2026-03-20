@@ -1,0 +1,326 @@
+﻿/* File: Content/css/main-layout.css (Gộp Header/Nav và Footer) */
+
+/* =========================================================
+   2. HEADER & NAVIGATION (SkinLab New Responsive Navbar)
+   ========================================================= */
+
+.navbar-container {
+    background-color: #EFECE9;
+    padding: 10px 30px 0 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* --- TOP AREA: Logo, Brand, Toggle, Icons --- */
+.navbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+}
+
+    .navbar-logo img {
+        width: 80px;
+        height: 80px;
+        margin-right: 10px;
+    }
+
+    .navbar-logo .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+    }
+
+.brand-text .brand-name {
+    font-size: 25px;
+    font-weight: 700;
+    color: #19345E;
+}
+
+.brand-text .brand-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: #19345E;
+}
+
+/* --- Menu Toggle --- */
+.menu-toggle {
+    border: none;
+    background: none;
+    font-size: 30px;
+    color: #19345E;
+    cursor: pointer;
+    display: none;
+}
+
+/* --- NAV LINKS --- */
+.navbar-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 0px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+}
+
+    .navbar-links a {
+        text-decoration: none;
+        color: #19345E;
+        font-size: 18px;
+        font-weight: 600;
+        padding: 10px 10px;
+        transition: color 0.2s ease;
+    }
+
+        .navbar-links a:hover {
+            color: #007bff;
+        }
+
+/* --- ICONS --- */
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+    .navbar-icons i {
+        font-size: 20px;
+        color: #19345E;
+        background-color: white;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+        .navbar-icons i:hover {
+            background-color: #19345E;
+            color: #fff;
+        }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 991px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        background-color: #EFECE9;
+        padding: 15px 0;
+        width: 100%;
+        border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+        .navbar-links.active {
+            display: flex;
+        }
+
+    .navbar-top {
+        justify-content: space-between;
+    }
+
+    .navbar-icons {
+        margin-left: auto;
+    }
+}
+
+
+/* ======================================= */
+/* 8. FOOTER (SkinLab Style) */
+/* ======================================= */
+
+.skinlab-footer {
+    /* Sử dụng biến --footer-bg-color */
+    background-color: var(--footer-bg-color);
+    color: var(--primary-color);
+    font-size: 14px;
+    margin-top: 80px;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+    .skinlab-footer a {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+        .skinlab-footer a:hover {
+            color: var(--secondary-color);
+        }
+
+.footer-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Phần Logo và Icon ở cột đầu tiên */
+.footer-col-logo {
+    text-align: center;
+}
+
+    .footer-col-logo .logo-text-main {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--primary-color);
+        margin-top: 10px;
+    }
+
+    .footer-col-logo .logo-text-sub {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--primary-color);
+        display: block;
+        margin-top: -5px;
+    }
+
+.footer-art-icon {
+    max-width: 150px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+/* Icons Mạng xã hội */
+.social-icons {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 0 5px;
+}
+
+    .social-icons a {
+        color: var(--primary-color);
+        font-size: 18px;
+        margin-right: 12px;
+        margin-left: 12px;
+        transition: color 0.3s;
+    }
+
+        .social-icons a:hover {
+            color: var(--secondary-color);
+        }
+
+/* Danh sách liên kết */
+.footer-nav-list li {
+    margin-bottom: 5px;
+}
+
+.footer-nav-list a {
+    display: block;
+    padding: 2px 0;
+}
+
+/* Thông tin liên hệ */
+.footer-contact-list {
+    color: var(--primary-color);
+}
+
+    .footer-contact-list li {
+        margin-bottom: 5px;
+    }
+
+/* Copyright */
+.copyright-text {
+    font-size: 12px;
+}
+/* Container chính cho header */
+.single-row-header {
+    /* Đảm bảo header chiếm toàn bộ chiều ngang */
+    width: 100%;
+    /* Thêm shadow/border nếu cần */
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+}
+
+/* Khối nội dung chính chứa Logo, Menu và Icons */
+.header-main-content {
+    /* Quan trọng: Sử dụng Flexbox để căn chỉnh ngang hàng */
+    display: flex;
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: space-between; /* Đẩy Logo/Menu sang trái, Icons sang phải */
+    max-width: 1200px; /* Hoặc kích thước container mong muốn */
+    margin: 0 auto; /* Căn giữa container */
+    padding: 10px 20px; /* Padding trên dưới và hai bên */
+}
+
+/* Menu Điều hướng */
+.navbar-links {
+    display: flex;
+    flex-grow: 1; /* Cho phép menu chiếm không gian giữa logo và icons */
+    justify-content: center; /* Căn giữa các liên kết menu */
+    margin: 0 40px; /* Thêm khoảng cách hai bên menu */
+}
+
+    .navbar-links a {
+        /* Định dạng liên kết menu như trong hình */
+        color: #333;
+        text-decoration: none;
+        padding: 10px 15px;
+        font-weight: bold;
+        /* Có thể cần chỉnh font-size và hover effect */
+    }
+
+/* Icons Hành động (Tìm kiếm, User, Giỏ hàng) */
+.navbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* Khoảng cách giữa các icon */
+}
+
+/* Ẩn nút toggle trên desktop */
+.menu-toggle {
+    display: none !important;
+}
+
+
+/* CSS cho Dropdown ngang hàng (giữ lại từ câu trả lời trước) */
+.user-actions-row {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px 5px 10px;
+}
+
+    .user-actions-row .action-link {
+        flex-grow: 1;
+        text-align: center;
+        padding: 5px 10px;
+        white-space: nowrap;
+        margin: 0 5px;
+        border-radius: 5px;
+        transition: background-color 0.2s;
+    }
+
+/* Media Queries (Quan trọng cho Mobile) */
+@media (max-width: 992px) {
+    /* Ẩn menu điều hướng trên màn hình nhỏ */
+    .navbar-links {
+        display: none;
+    }
+
+    /* Hiển thị nút toggle trên màn hình nhỏ */
+    .menu-toggle {
+        display: block !important;
+    }
+
+    /* Căn chỉnh Logo và Icons/Toggle trên mobile */
+    .header-main-content {
+        justify-content: space-between;
+    }
+
+    /* Đảm bảo icons không bị phá vỡ */
+    .navbar-icons {
+        gap: 15px;
+    }
+}

@@ -1,0 +1,306 @@
+﻿/* File: Content/css/layout-sections.css (Các Section Layout chính) */
+
+/* ======================================= */
+/* HERO BANNER & CAROUSEL */
+/* ======================================= */
+
+.hero-banner-section {
+    padding: 0;
+    margin-top: 0 !important;
+}
+
+.hero-image-container {
+    height: 60vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    padding-left: 10%;
+}
+
+.hero-home-v2,
+.hero-home-v2 .carousel,
+.hero-home-v2 .carousel-inner {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+.hero-carousel-item {
+    height: 600px !important;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.carousel-caption {
+    top: 50%;
+    transform: translateY(-50%);
+    bottom: auto;
+    left: 10%;
+    right: 10%;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-caption .hero-title {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* ======================================= */
+/* CATEGORY SLIDER */
+/* ======================================= */
+
+.category-slider-section {
+    position: relative; /* Cần position: relative để z-index hoạt động */
+    z-index: 10;
+    padding: 50px 0;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fff;
+}
+
+.category-slider-section .row {
+    margin-left: 0; 
+    margin-right: 0;
+    justify-content: center !important;
+}
+
+.category-slider-section .col-md-2 {
+    padding-left: 15px; 
+    padding-right: 15px;
+}
+
+.category-slider-item {
+    text-align: center;
+    padding: 15px;
+}
+
+.category-slider-item h6 {
+    text-align: center;
+    width: 100%; /* Đảm bảo H6 chiếm toàn bộ chiều rộng */
+    /* LOẠI BỎ thuộc tính float: none; nếu có */
+}
+
+.category-slider-icon-box {
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.category-slider-icon {
+    font-size: 40px;
+    color: var(--secondary-color);
+}
+
+/* ======================================= */
+/* 5. FLASH SALE SECTION */
+/* ======================================= */
+/* Sửa lỗi Flash Sale Header và đường kẻ */
+.flash-sale-header {
+    border-bottom: 2px solid var(--primary-color);
+    /* Tăng khoảng cách dưới đường kẻ để làm lộ nội dung FLASH SALE */
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+/* Sửa lỗi Sản phẩm bán chạy (BEST SELLING) */
+.best-selling-section {
+    /* Đảm bảo nó luôn nằm DƯỚI Flash Sale */
+    clear: both;
+    position: relative;
+    padding-top: 50px; /* Thêm padding trên để tách biệt */
+    /* LOẠI BỎ max-height và overflow: hidden; đã thêm trước đó nếu nó gây lỗi */
+    /* max-height: none; */
+    /* overflow: visible; */
+}
+
+/* Đảm bảo các cột nằm đúng vị trí và không tràn */
+.flash-sale-section .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.flash-sale-section .col-lg-4,
+.flash-sale-section .col-md-6 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* KHỐI SẢN PHẨM RIÊNG LẺ (Chứa ảnh và text) */
+.product-item-sale {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    background-color: #fff;
+    transition: transform 0.2s ease-in-out;
+}
+
+    .product-item-sale:hover {
+        transform: translateY(-3px);
+    }
+
+    /* KHỐI BAO BỌC LINK (Cần xử lý Flexbox để chia 2 cột ảnh và chi tiết) */
+    .product-item-sale .product-link {
+        display: flex;
+        flex-grow: 1;
+        text-decoration: none;
+        color: inherit;
+        width: 100%;
+        padding: 10px; /* Thêm padding cho toàn bộ nội dung link */
+    }
+
+    /* RẤT QUAN TRỌNG: Điều chỉnh Row bên trong Product Link */
+    .product-item-sale .row {
+        display: flex;
+        flex-wrap: nowrap; /* NGĂN CÁC CỘT 5 VÀ 7 XUỐNG HÀNG */
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Đảm bảo nội dung không tràn ra ngoài 2 cột */
+    .product-item-sale .col-5,
+    .product-item-sale .col-7 {
+        padding: 0 5px; /* Giảm padding nội bộ */
+        flex-shrink: 0; /* KHÔNG CHO PHÉP CỘT NÀY BỊ CO LẠI */
+    }
+
+/* VÙNG CHỨA ẢNH (LEFT COLUMN) */
+.product-img-wrapper {
+    height: 120px !important;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.sale-product-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* VÙNG CHI TIẾT TEXT (RIGHT COLUMN) */
+.product-detail-box {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+    justify-content: space-between; /* Tách nội dung và giá */
+}
+
+.product-name {
+    font-size: 0.95rem;
+    line-height: 1.3;
+    margin-bottom: 5px;
+    height: 2.6em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.price-box {
+    margin-top: auto;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.progress {
+    height: 8px !important;
+    margin-top: 10px;
+}
+
+.lookbook-card .card-img-top {
+    height: 250px;
+    width: 100%;
+    object-fit: cover; /* Lấp đầy khung hình chữ nhật 250px */
+    transition: transform 0.5s ease;
+}
+
+/* ======================================= */
+/* 6. BEST SELLING PRODUCT & BRANDS */
+/* ======================================= */
+.best-selling-section {
+    padding: 50px 0;
+    /* RẤT QUAN TRỌNG: Thiết lập chiều cao tối đa an toàn */
+    max-height: 700px; /* Giới hạn chiều cao tổng thể của section */
+    overflow: hidden; /* Cắt bỏ bất kỳ nội dung nào bị tràn ra ngoài */
+}
+
+/* Đảm bảo khối thông tin text bên phải được căn chỉnh */
+.best-selling-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Đảm bảo nội dung trải đều */
+    height: 100%; /* Chiếm hết chiều cao cột */
+}
+
+/* ======================================= */
+/* 7. CUSTOMER REVIEWS */
+/* ======================================= */
+
+.reviewer-avatar {
+    width: 50px; /* Kích thước cố định */
+    height: 50px; /* Kích thước cố định */
+    border-radius: 50%; /* TẠO HÌNH TRÒN */
+    object-fit: cover; /* Đảm bảo ảnh lấp đầy khung */
+    margin-right: 15px; /* Khoảng cách với tên */
+    border: 1px solid var(--border-color); /* Viền nhẹ */
+}
+
+/* ======================================= */
+/* FOOTER */
+/* ======================================= */
+
+.skinlab-footer {
+    background-color: var(--footer-bg-color);
+    color: var(--primary-color);
+    font-size: 14px;
+    margin-top: 80px;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+    /* (Thêm các style chi tiết cho footer ở đây) */
+    .skinlab-footer a { /* ... */
+    }
+
+.footer-heading { /* ... */
+}
+
+/* REVIEWER AVATAR (Views/Home/Index.cshtml) */
+.reviewer-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Hình tròn */
+    object-fit: cover; /* Cắt ảnh để lấp đầy khung */
+    margin-right: 15px;
+    border: 1px solid var(--border-color);
+}
+
+/* ẢNH SẢN PHẨM TRONG GIỎ HÀNG/CHECKOUT (Dạng Thumbnail) */
+/* (Class thường dùng: me-3) */
+.align-items-center img.me-3 {
+    width: 40px;
+    height: 40px;
+    object-fit: cover; /* Đảm bảo hình ảnh được cắt vuông vắn */
+    border-radius: 4px;
+}

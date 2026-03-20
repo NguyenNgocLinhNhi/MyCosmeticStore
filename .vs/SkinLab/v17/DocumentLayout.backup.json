@@ -1,0 +1,1588 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|d:\\skinlab (1)\\skinlab\\skinlab\\skinlab\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\cart\\additem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\cart\\additem.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\home\\lookbook.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\home\\lookbook.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\store\\products.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\store\\products.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\home\\blogdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\home\\blogdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\home\\blog.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\home\\blog.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\models\\viewmodels\\siteviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\models\\viewmodels\\siteviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\MyPhamStore.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|SkinLab||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\productadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\productadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\importadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\importadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\blogadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\blogadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\importadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\importadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\importadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\importadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\importadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\importadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\importadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\importadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\productadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\productadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\filters\\authorizeadminattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\filters\\authorizeadminattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\staffadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\staffadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\staffadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\staffadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\staffadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\staffadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\staffadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\staffadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\shared\\_layoutadmin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\discountadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\discountadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\categoryadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\categoryadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\blogadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\blogadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\orderadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\orderadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\productadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\productadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\brandadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\brandadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\brandadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\brandadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\brandadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\brandadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\brandadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\brandadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\categoryadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\categoryadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\categoryadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\categoryadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\categoryadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\categoryadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\blogadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\blogadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\blogadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\blogadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\blogadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\blogadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\accountadmin\\orderhistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\accountadmin\\orderhistory.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\accountadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\accountadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\accountadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\accountadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\accountadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\accountadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\orderadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\orderadmin\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\orderadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\orderadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\orderadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\orderadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\productadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\productadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\adminarearegistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\adminarearegistration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\dashboard\\report.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\dashboard\\report.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\home\\about.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\packages\\EPPlus.8.2.1\\readme.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:packages\\EPPlus.8.2.1\\readme.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\warehouseadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\warehouseadmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\supplieradmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\supplieradmincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\controllers\\shippercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\controllers\\shippercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\shipper\\updatestatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\shipper\\updatestatus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\shipper\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\shipper\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\discountadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\discountadmin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\discountadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\discountadmin\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\discountadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\discountadmin\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\app_start\\routeconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\content\\css\\admin-style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\content\\css\\admin-style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:SkinLab\\Content\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\app_start\\filterconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\app_start\\filterconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\areas\\admin\\views\\web.config||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\areas\\admin\\views\\web.config||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\skinlab\\content\\js\\admin-dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:skinlab\\content\\js\\admin-dashboard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BE73344D-850D-4748-AAC2-0A39A0563F20}|SkinLab\\SkinLab.csproj|solutionrelative:SkinLab\\Content\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Blog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\Blog.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\Category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.Context.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\MyPhamStore.Context.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.tt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\MyPhamStore.tt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\Product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\home\\View.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\home\\View.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.edmx.diagram||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\MyPhamStore.edmx.diagram||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\BlogCategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\BlogCategory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\OrderDetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\OrderDetail.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\BlogController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Controllers\\BlogController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\shared\\_Footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\shared\\_Footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\shared\\_LoginMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\shared\\_LoginMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\shared\\_BlogMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\shared\\_BlogMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\shared\\_AdminLayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\shared\\_AdminLayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Review.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\Review.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\order\\Detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\order\\Detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\shared\\_LookbookMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\shared\\_LookbookMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\shared\\_CategoryMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\shared\\_CategoryMenu.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Blog\\Details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Views\\Blog\\Details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Lookbook.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SkinLab\\Models\\Lookbook.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Products.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Store\\Products.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Store\\Products.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Store\\Products.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Store\\Products.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-30T13:53:51.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Lookbook.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Lookbook.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\Lookbook.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Lookbook.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\Lookbook.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-30T13:42:46.642Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAPQAAAAAAAAAAAAuwB0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T06:40:53.467Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Web.config",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Web.config",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Web.config",
+              "RelativeToolTip": "SkinLab\\Views\\Web.config",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAuwCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-10-30T08:26:26.612Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\CartController.cs",
+              "RelativeToolTip": "SkinLab\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAG4BAAAAAAAAAAAswJcBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T08:02:31.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "SkinLab\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAGAAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T07:28:48.716Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Blog.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Blog.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\Blog.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Blog.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\Blog.cshtml",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAAAJQAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-30T13:24:37.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BlogDetail.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\BlogDetail.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\BlogDetail.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\BlogDetail.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\BlogDetail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-30T13:39:44.991Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProductAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\ProductAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\ProductAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\ProductAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\ProductAdminController.cs",
+              "ViewState": "AgIAAN0AAAAAAAAAAAAiwOgAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T06:40:39.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T07:18:32.252Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AddItem.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Cart\\AddItem.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Cart\\AddItem.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Cart\\AddItem.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Cart\\AddItem.cshtml",
+              "ViewState": "AgIAAEMAAAAAAAAAAAAuwFYAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-30T13:59:29.895Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "SiteViewModels.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\ViewModels\\SiteViewModels.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\ViewModels\\SiteViewModels.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\ViewModels\\SiteViewModels.cs",
+              "RelativeToolTip": "SkinLab\\Models\\ViewModels\\SiteViewModels.cs",
+              "ViewState": "AgIAAKoBAAAAAAAAAAAgwLEBAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T07:53:45.497Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MyPhamStore.edmx [Diagram1]",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.edmx",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\MyPhamStore.edmx",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.edmx [Diagram1]",
+              "RelativeToolTip": "SkinLab\\Models\\MyPhamStore.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2025-10-18T07:07:33.695Z",
+              "EditorCaption": " [Diagram1]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAHAAAAAAAAAAAAAewIEAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T07:18:08.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Web.config",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Web.config",
+              "RelativeDocumentMoniker": "SkinLab\\Web.config",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Web.config",
+              "RelativeToolTip": "SkinLab\\Web.config",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAuwE8AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-10-20T07:11:22.454Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SkinLab",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\SkinLab.csproj",
+              "RelativeDocumentMoniker": "SkinLab\\SkinLab.csproj",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\SkinLab.csproj",
+              "RelativeToolTip": "SkinLab\\SkinLab.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-10-18T07:35:35.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAcwLEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T03:42:43.047Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 78,
+              "Title": "Blog.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Blog.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\Blog.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Blog.cs",
+              "RelativeToolTip": "SkinLab\\Models\\Blog.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T03:06:10.879Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "BlogAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\BlogAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\BlogAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\BlogAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\BlogAdminController.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAWwGYAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T06:44:44.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ImportAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\ImportAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\ImportAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\ImportAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\ImportAdminController.cs",
+              "ViewState": "AgIAAOgAAAAAAAAAAAAmwP8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T07:21:12.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Details.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Details.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Details.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Details.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAkwE0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-29T10:11:19.362Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Create.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAkwEQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T06:46:49.533Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "AuthorizeAdminAttribute.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Filters\\AuthorizeAdminAttribute.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Filters\\AuthorizeAdminAttribute.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Filters\\AuthorizeAdminAttribute.cs",
+              "RelativeToolTip": "SkinLab\\Filters\\AuthorizeAdminAttribute.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAD4vxwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T11:00:37.447Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Index.cshtml",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAkwGAAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T07:21:46.853Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Create.cshtml",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAkwIkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T07:22:11.627Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ImportAdmin\\Edit.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAkwDoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-29T12:02:48.732Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Edit.cshtml",
+              "ViewState": "AgIAADsAAAAAAAAAAAAAAFEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:45:49.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:45:33.548Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\StaffAdmin\\Index.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAAAkwEkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:45:05.059Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "StaffAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\StaffAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\StaffAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\StaffAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\StaffAdminController.cs",
+              "ViewState": "AgIAAOQAAAAAAAAAAADwv/kAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T04:44:20.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "_LayoutAdmin.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\Shared\\_LayoutAdmin.cshtml",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAAAL8AAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T06:38:52.16Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "DiscountAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\DiscountAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\DiscountAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\DiscountAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\DiscountAdminController.cs",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAiwLUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T04:26:32.797Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "CategoryAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\CategoryAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\CategoryAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\CategoryAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\CategoryAdminController.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAmwKYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T03:44:02.474Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T03:32:29.591Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "web.config",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\web.config",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\web.config",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\web.config",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\web.config",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAACAAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-10-20T07:11:18.327Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Edit.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAADoAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-27T20:40:19.279Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Edit.cshtml",
+              "ViewState": "AgIAADQAAAAAAAAAAAAkwEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-27T20:05:29.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Edit.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAAAkwDEAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:17:45.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Create.cshtml",
+              "ViewState": "AgIAABcAAAAAAAAAAAAkwC8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:17:20.339Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BrandAdmin\\Index.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAkwDoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:16:44.549Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "BrandAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\BrandAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\BrandAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\BrandAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\BrandAdminController.cs",
+              "ViewState": "AgIAAJUAAAAAAAAAAAAmwKwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T04:15:28.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Edit.cshtml",
+              "ViewState": "AgIAABMAAAAAAAAAAAAkwCsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T03:45:13.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACoAAABrAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T03:44:37.703Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\CategoryAdmin\\Create.cshtml",
+              "ViewState": "AgIAABEAAAAAAAAAAAAkwCkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T03:44:58.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 79,
+              "Title": "Category.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\Category.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Category.cs",
+              "RelativeToolTip": "SkinLab\\Models\\Category.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAwwA4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T06:52:37.812Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 80,
+              "Title": "MyPhamStore.Context.tt",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.Context.tt",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\MyPhamStore.Context.tt",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.Context.tt",
+              "RelativeToolTip": "SkinLab\\Models\\MyPhamStore.Context.tt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-10-28T04:51:46.177Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 81,
+              "Title": "MyPhamStore.tt",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.tt",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\MyPhamStore.tt",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.tt",
+              "RelativeToolTip": "SkinLab\\Models\\MyPhamStore.tt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-10-20T07:03:18.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Details.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Details.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Details.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Details.cshtml",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAkwGcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T03:08:11.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Edit.cshtml",
+              "ViewState": "AgIAADUAAAAAAAAAAAAkwE0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-29T02:36:46.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\BlogAdmin\\Index.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAkwE4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T06:45:13.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "OrderHistory.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\OrderHistory.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\OrderHistory.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\OrderHistory.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\OrderHistory.cshtml",
+              "ViewState": "AgIAAFYAAAAAAAAAAAAkwG4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T02:53:59.316Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Details.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Details.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Details.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Details.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAkwD4AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T02:53:35.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\AccountAdmin\\Index.cshtml",
+              "ViewState": "AgIAACUAAAAAAAAAAAAkwD0AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T02:51:40.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "AccountAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\AccountAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\AccountAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\AccountAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\AccountAdminController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAMwBoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-27T21:02:38.409Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Details.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Details.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Details.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Details.cshtml",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAkwGQAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-27T20:44:57.116Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\OrderAdmin\\Index.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAkwHgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T06:43:39.486Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "OrderAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\OrderAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\OrderAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\OrderAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\OrderAdminController.cs",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAmwKYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T06:42:57.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\ProductAdmin\\Index.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T06:41:45.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 82,
+              "Title": "Product.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\Product.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Product.cs",
+              "RelativeToolTip": "SkinLab\\Models\\Product.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAA/wA4AAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T10:26:15.982Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-18T08:20:44.207Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "Report.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Dashboard\\Report.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\Dashboard\\Report.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Dashboard\\Report.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\Dashboard\\Report.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T10:33:38.302Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "AdminAreaRegistration.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\AdminAreaRegistration.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA0AAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T07:45:12.347Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "About.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\About.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\About.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\About.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\About.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T23:29:14.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 83,
+              "Title": "View.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\View.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\View.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\View.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\View.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T23:29:09.645Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Home\\Contact.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T23:29:12.593Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "readme.txt",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\packages\\EPPlus.8.2.1\\readme.txt",
+              "RelativeDocumentMoniker": "packages\\EPPlus.8.2.1\\readme.txt",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\packages\\EPPlus.8.2.1\\readme.txt",
+              "RelativeToolTip": "packages\\EPPlus.8.2.1\\readme.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-10-28T14:14:36.607Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 61,
+              "Title": "SupplierAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\SupplierAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\SupplierAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\SupplierAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\SupplierAdminController.cs",
+              "ViewState": "AgIAADcAAAAAAAAAAAAmwE4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T07:33:24.008Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
+              "Title": "WarehouseAdminController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\WarehouseAdminController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\WarehouseAdminController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\WarehouseAdminController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\WarehouseAdminController.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAmwC4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T07:33:44.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 62,
+              "Title": "ShipperController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\ShipperController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Controllers\\ShipperController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Controllers\\ShipperController.cs",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Controllers\\ShipperController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-28T04:57:47.897Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 63,
+              "Title": "UpdateStatus.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Shipper\\UpdateStatus.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\Shipper\\UpdateStatus.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Shipper\\UpdateStatus.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\Shipper\\UpdateStatus.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:59:15.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 64,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Shipper\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\Shipper\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\Shipper\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\Shipper\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:58:34.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 84,
+              "Title": "MyPhamStore.edmx.diagram",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.edmx.diagram",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\MyPhamStore.edmx.diagram",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\MyPhamStore.edmx.diagram",
+              "RelativeToolTip": "SkinLab\\Models\\MyPhamStore.edmx.diagram",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-10-28T04:53:06.013Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 65,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Index.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Index.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Index.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Index.cshtml",
+              "ViewState": "AgIAADYAAAAAAAAAAAAAAEwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:27:07.22Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 66,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Edit.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Edit.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Edit.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAAAFMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:27:40.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 67,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Create.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Create.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Create.cshtml",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\DiscountAdmin\\Create.cshtml",
+              "ViewState": "AgIAADoAAAAAAAAAAAAkwFIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-28T04:27:24.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 85,
+              "Title": "BlogCategory.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\BlogCategory.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\BlogCategory.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\BlogCategory.cs",
+              "RelativeToolTip": "SkinLab\\Models\\BlogCategory.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAwwBYAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T07:03:17.903Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 86,
+              "Title": "OrderDetail.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\OrderDetail.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\OrderDetail.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\OrderDetail.cs",
+              "RelativeToolTip": "SkinLab\\Models\\OrderDetail.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAADwvxoAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T08:03:05.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 68,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "SkinLab\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAD4vxoAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T08:03:25.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 69,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "SkinLab\\App_Start\\RouteConfig.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "SkinLab\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAAAkAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T07:46:06.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 70,
+              "Title": "Global.asax.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Global.asax.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Global.asax.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Global.asax.cs",
+              "RelativeToolTip": "SkinLab\\Global.asax.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAoAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T08:23:25.65Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 71,
+              "Title": "admin-style.css",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\css\\admin-style.css",
+              "RelativeDocumentMoniker": "SkinLab\\Content\\css\\admin-style.css",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\css\\admin-style.css",
+              "RelativeToolTip": "SkinLab\\Content\\css\\admin-style.css",
+              "ViewState": "AgIAADgAAAAAAAAAAAAAwEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-20T06:58:50.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 72,
+              "Title": "style.css",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\css\\style.css",
+              "RelativeDocumentMoniker": "SkinLab\\Content\\css\\style.css",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\css\\style.css",
+              "RelativeToolTip": "SkinLab\\Content\\css\\style.css",
+              "ViewState": "AgIAAFMAAAAAAAAAAADwv2oAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-15T06:36:55.436Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 87,
+              "Title": "BlogController.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\BlogController.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Controllers\\BlogController.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Controllers\\BlogController.cs",
+              "RelativeToolTip": "SkinLab\\Controllers\\BlogController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T07:31:33.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 73,
+              "Title": "FilterConfig.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\App_Start\\FilterConfig.cs",
+              "RelativeDocumentMoniker": "SkinLab\\App_Start\\FilterConfig.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\App_Start\\FilterConfig.cs",
+              "RelativeToolTip": "SkinLab\\App_Start\\FilterConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAIwAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-18T07:11:05.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 88,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_Footer.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_Footer.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_Footer.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-18T07:51:02.904Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 89,
+              "Title": "_LoginMenu.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_LoginMenu.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_LoginMenu.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_LoginMenu.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_LoginMenu.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAADwvyAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T07:29:25.458Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 90,
+              "Title": "_BlogMenu.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_BlogMenu.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_BlogMenu.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_BlogMenu.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_BlogMenu.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T07:03:06.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 91,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T07:06:02.626Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 74,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T07:18:24.042Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 75,
+              "Title": "web.config",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\web.config",
+              "RelativeDocumentMoniker": "SkinLab\\Areas\\Admin\\Views\\web.config",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Areas\\Admin\\Views\\web.config",
+              "RelativeToolTip": "SkinLab\\Areas\\Admin\\Views\\web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2025-10-20T07:10:30.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 92,
+              "Title": "Review.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Review.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\Review.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Review.cs",
+              "RelativeToolTip": "SkinLab\\Models\\Review.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-20T07:03:08.075Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 76,
+              "Title": "admin-dashboard.js",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\js\\admin-dashboard.js",
+              "RelativeDocumentMoniker": "SkinLab\\Content\\js\\admin-dashboard.js",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\js\\admin-dashboard.js",
+              "RelativeToolTip": "SkinLab\\Content\\js\\admin-dashboard.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-10-20T06:58:46.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 93,
+              "Title": "Detail.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Order\\Detail.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Order\\Detail.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Order\\Detail.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Order\\Detail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-20T06:41:59.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 94,
+              "Title": "_LookbookMenu.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_LookbookMenu.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_LookbookMenu.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_LookbookMenu.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_LookbookMenu.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T06:58:07.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 95,
+              "Title": "_CategoryMenu.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_CategoryMenu.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Shared\\_CategoryMenu.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Shared\\_CategoryMenu.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Shared\\_CategoryMenu.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T06:49:36.787Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 77,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\site.css",
+              "RelativeDocumentMoniker": "SkinLab\\Content\\site.css",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Content\\site.css",
+              "RelativeToolTip": "SkinLab\\Content\\site.css",
+              "ViewState": "AgIAADMAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-15T07:36:57.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 96,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Blog\\Details.cshtml",
+              "RelativeDocumentMoniker": "SkinLab\\Views\\Blog\\Details.cshtml",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Views\\Blog\\Details.cshtml",
+              "RelativeToolTip": "SkinLab\\Views\\Blog\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-15T07:14:42.524Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 97,
+              "Title": "Lookbook.cs",
+              "DocumentMoniker": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Lookbook.cs",
+              "RelativeDocumentMoniker": "SkinLab\\Models\\Lookbook.cs",
+              "ToolTip": "D:\\SkinLab (1)\\SkinLab\\SkinLab\\SkinLab\\Models\\Lookbook.cs",
+              "RelativeToolTip": "SkinLab\\Models\\Lookbook.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABcAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-15T06:58:20.55Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+﻿@* @model SkinLab.Models.ViewModels.BlogViewModel *@
+@{
+    ViewBag.Title = "Blog - Hành Trình Làn Da Mịn Màng Cùng SkinLab";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    /* Bổ sung CSS vào phần <style> của View */
+    .customer-quotes li {
+        /* Cho phép nội dung quá dài tự động xuống dòng */
+        word-wrap: break-word;
+        white-space: normal;
+        /* Đảm bảo có một chút khoảng cách giữa các dòng */
+        margin-bottom: 8px;
+    }
+
+    /* Đảm bảo thẻ <ul> có đủ chiều rộng để tự xuống dòng */
+    .customer-quotes {
+        max-width: 100%;
+        box-sizing: border-box; /* Tính cả padding/border vào chiều rộng */
+    }
+</style>
+
+<div class="container blog-intro-section mt-4 mb-4">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="blog-main-title text-primary mb-2">
+                <i class="fa fa-star text-warning me-2"></i> Hành Trình Làn Da Mịn Màng Cùng SkinLab & Beautiful & Skin
+            </h1>
+            <p class="lead blog-slogan text-secondary">
+                Khám phá trải nghiệm thực tế từ khách hàng thân thiết và beauty blogger – cách SkinLab giúp đỡ bạn căng mịn, đủ ẩm và rạng rỡ mỗi ngày.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="container blog-main-content mb-5">
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="blog-banner-wrapper">
+                <img src="~/Content/images/blogs/featured-caryophy-review.png" class="img-fluid rounded featured-img-full" alt="Review Chăm Sóc Da Caryophy" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 bullet-points-section justify-content-center mb-5">
+
+        <div class="col-md-10 review-point-col-wrapper">
+
+            <div class="review-point-block mb-4">
+                <h4 class="point-main-heading fw-bold text-primary mb-2">
+                    <i class="fa fa-tint text-warning me-2"></i> Cấp ẩm nhanh – Hiệu quả chỉ sau 1 tuần
+                </h4>
+
+                <p class="point-text-main small mb-2 ms-4">
+                    Chăm sóc da không chỉ là thói quen, mà còn là hành trình yêu thương bản thân. Với **Nguyễn Mai Anh** – khách hàng thân thiết, sản phẩm dưỡng ẩm từ SkinLab đã tạo ra sự khác biệt rõ rệt:
+                </p>
+
+                <p class="point-quote ms-3 fst-italic mb-2">
+                    “Sản phẩm cấp ẩm cực nhanh, chỉ sau 1 tuần da mình mềm mịn hẳn.”
+                </p>
+
+                <p class="small fw-bold ms-1 mb-1">Điểm nổi bật:</p>
+                <ul class="list-unstyled review-summary ms-4 mb-3">
+                    <li><i class="fa fa-check-circle text-success me-2"></i> Da mềm mịn, căng bóng, không còn khô ráp</li>
+                    <li><i class="fa fa-check-circle text-success me-2"></i> Công thức lành tính, an toàn cho mọi loại da</li>
+                    <li><i class="fa fa-check-circle text-success me-2"></i> Kết quả nhanh chóng, dễ cảm nhận</li>
+                </ul>
+            </div>
+
+            <div class="review-point-block mb-4">
+                <h4 class="point-main-heading fw-bold text-primary mb-2">
+                    <i class="fa fa-shopping-cart text-warning me-2"></i> Trải nghiệm mua sắm dễ dàng & Tận Tâm
+                </h4>
+
+                <p class="point-text-main small mb-2 ms-4">
+                    Không chỉ chất lượng sản phẩm, trải nghiệm mua sắm trên website cũng khiến khách hàng hài lòng.
+                </p>
+
+                <p class="point-quote ms-3 fst-italic mb-2">
+                    “Thiết kế website dễ dùng, mua hàng nhanh chóng và tư vấn tận tâm.” – **Trần Hồng Nhung**, beauty blogger
+                </p>
+
+                <p class="small fw-bold ms-1 mb-1">Điểm nổi bật:</p>
+                <ul class="list-unstyled review-summary ms-4 mb-3">
+                    <li><i class="fa fa-check-circle text-success me-2"></i> Giao diện thân thiện, dễ tìm kiếm sản phẩm</li>
+                    <li><i class="fa fa-check-circle text-success me-2"></i> Thanh toán nhanh chóng, tiện lợi</li>
+                    <li><i class="fa fa-check-circle text-success me-2"></i> Tư vấn 24/7, giải đáp mọi thắc mắc</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4 review-images-row justify-content-around">
+
+        <div class="col-md-5">
+            <div class="review-image-frame rounded">
+                <img src="~/Content/images/blogs/review-clearskin.png" class="img-fluid rounded review-detail-img" alt="Caryophy Ampoule" style="max-width: 100%; max-height: 100%;" />
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="review-image-frame rounded">
+                <img src="~/Content/images/blogs/review-clearskin-2.png" class="img-fluid rounded review-detail-img" alt="Caryophy Toner pH 5.5" style="max-width: 100%; max-height: 100%;" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10 review-text-block">
+
+            <h4 class="point-main-heading fw-bold text-primary mb-3">
+                <i class="fa fa-handshake-o text-warning me-2"></i> Giá Cả Hợp Lý & Giao Hàng Siêu Nhanh
+            </h4>
+
+            <p class="point-text-main small mb-3">
+                SkinLab mang đến sự yên tâm tuyệt đối về giá và độ tin cậy.
+            </p>
+            <p class="point-quote ms-3 fst-italic mb-3">
+                “Giá cả hợp lý, sản phẩm chính hãng và giao hàng siêu nhanh.” – Lê Thu Trang, khách hàng hài lòng
+            </p>
+
+            <p class="small fw-bold ms-1 mb-2">Điểm nổi bật:</p>
+            <ul class="list-unstyled review-summary ms-4 mb-4">
+                <li><i class="fa fa-check-circle text-success me-2"></i> Sản phẩm chính hãng, đảm bảo chất lượng</li>
+                <li><i class="fa fa-check-circle text-success me-2"></i> Giao hàng nhanh chóng, đóng gói cẩn thận</li>
+                <li><i class="fa fa-check-circle text-success me-2"></i> Giá thành hợp lý, phù hợp với nhiều đối tượng</li>
+            </ul>
+            <h4 class="point-main-heading fw-bold text-primary mb-2 mt-4">
+                <i class="fa fa-comments text-warning me-2"></i> Khách Hàng Nói Gì?
+            </h4>
+            <ul class="list-unstyled customer-quotes ms-4 mb-4">
+                <li>
+                    <i class="fa fa-check-circle text-success me-2"></i>
+                    <strong>Nguyễn Mai Anh</strong> – Khách hàng thân thiết:
+                    "Da mình mềm mịn hẳn, cảm giác rất khác biệt."
+                </li> @* <--- THẺ ĐÓNG </li> BỊ THIẾU TRƯỚC ĐÂY *@
+
+                <li>
+                    <i class="fa fa-check-circle text-success me-2"></i>
+                    <strong>Trần Hồng Nhung</strong> – Beauty blogger:
+                    "Sản phẩm giúp duy trì làn da mịn màng suốt cả ngày."
+                </li>
+
+                <li>
+                    <i class="fa fa-check-circle text-success me-2"></i>
+                    <strong>Lê Thu Trang</strong> – Khách hàng hài lòng:
+                    "Trải nghiệm mua sắm đáng tin cậy và nhanh chóng."
+                </li>
+
+            </ul> @* <--- THẺ ĐÓNG </ul> BỊ THIẾU HOẶC SAI VỊ TRÍ *@
+
+            <h4 class="point-main-heading fw-bold text-primary mb-2 mt-4">
+                Kết Luận
+            </h4>
+            <p class="review-conclusion text-secondary ms-4">
+                Nếu bạn đang tìm kiếm một giải pháp cấp ẩm nhanh, hiệu quả và đáng tin cậy, SkinLab & Beautiful & Skin là lựa chọn hoàn hảo. Một làn da khỏe, mịn màng và rạng rỡ đang chờ bạn – trải nghiệm làm đẹp này chắc chắn sẽ khiến bạn yêu quý ngay từ lần đầu sử dụng.
+            </p>
+
+        </div>
+    </div>
+</div>
+
+<div class="container blog-guide-section mt-5 mb-5">
+
+    <div class="row">
+        <div class="col-12">
+            <h2 class="guide-main-title fw-bold mb-4">Cẩm nang làm đẹp</h2>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="guide-card">
+                <div class="guide-img-container rounded mb-3">
+                    <div class="guide-img-wrapper-safe">
+                        <img src="~/Content/images/blogs/guide-1.png" class="img-fluid guide-img" alt="Mụn dùng kem chống nắng"
+                             width="100%" height="200" style="object-fit: cover; max-width: 100%;" />
+                    </div>
+                </div>
+                <h5 class="guide-title fw-bold text-start">Da mụn có nên dùng kem chống nắng</h5>
+                <p class="guide-author small text-start">Khách hàng: Lê Thu Trang</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="guide-card">
+                <div class="guide-img-container rounded mb-3">
+                    <div class="guide-img-wrapper-safe">
+                        <img src="~/Content/images/blogs/guide-2.png" class="img-fluid guide-img" alt="Cách bảo quản serum"
+                             width="100%" height="200" style="object-fit: cover; max-width: 100%;" />
+                    </div>
+                </div>
+                <h5 class="guide-title fw-bold text-start">Cách bảo quản serum dưỡng da</h5>
+                <p class="guide-author small text-start">Beauty Blogger: Trần Hồng Nhung</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="guide-card">
+                <div class="guide-img-container rounded mb-3">
+                    <div class="guide-img-wrapper-safe">
+                        <img src="~/Content/images/blogs/guide-3.png" class="img-fluid guide-img" alt="Hướng dẫn các bước skincare"
+                             width="100%" height="200" style="object-fit: cover; max-width: 100%;" />
+                    </div>
+                </div>
+                <h5 class="guide-title fw-bold text-start">Hướng dẫn các bước skincare</h5>
+                <p class="guide-author small text-start">Đội ngũ SkinLab</p>
+            </div>
+        </div>
+
+    </div>
+</div>

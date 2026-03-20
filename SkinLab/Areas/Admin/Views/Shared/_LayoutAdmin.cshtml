@@ -1,0 +1,324 @@
+﻿@{
+    // 🔥 XÓA DÒNG NÀY: Layout = null;
+
+    var username = User.Identity.IsAuthenticated ? User.Identity.Name : "Quản trị viên";
+    string currentController = ViewContext.RouteData.Values["Controller"].ToString();
+
+    // Logic xác định menu Quản lý Kho có nên được mở (active) không
+    bool isInventoryActive = currentController == "SupplierAdmin" ||
+                             currentController == "WarehouseAdmin" ||
+                             currentController == "ImportAdmin";
+
+    string collapseClassInventory = isInventoryActive ? "collapse show" : "collapse";
+    string linkActiveClassInventory = isInventoryActive ? "active" : "";
+
+
+    // Logic xác định menu Quản lý Tài khoản có nên được mở (active) không
+    bool isAccountActive = currentController == "AccountAdmin" ||
+                           currentController == "StaffAdmin";
+
+    string collapseClassAccount = isAccountActive ? "collapse show" : "collapse";
+    string linkActiveClassAccount = isAccountActive ? "active" : "";
+
+    // Logic xác định menu Quản lý Bán hàng có nên được mở (active) không (ĐÃ CẬP NHẬT)
+    bool isSalesActive = currentController == "ProductAdmin" ||
+                         currentController == "OrderAdmin" ||
+                         currentController == "DiscountAdmin" ||
+                         currentController == "CategoryAdmin" ||
+                         currentController == "BrandAdmin";
+
+    string collapseClassSales = isSalesActive ? "collapse show" : "collapse";
+    string linkActiveClassSales = isSalesActive ? "active" : "";
+
+    // Lấy thông báo từ TempData
+    string successMessage = TempData["SuccessMessage"] as string;
+    string errorMessage = TempData["ErrorMessage"] as string;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - SkinLab Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f9f9fb;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            background: #1a2b63;
+            color: white;
+            padding-top: 20px;
+        }
+
+            .sidebar .logo {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+                .sidebar .logo img {
+                    width: 120px;
+                }
+
+            .sidebar a {
+                display: block;
+                color: #cdd4f8;
+                text-decoration: none;
+                padding: 10px 20px;
+                border-left: 3px solid transparent;
+                transition: all 0.2s;
+            }
+
+                .sidebar a:hover, .sidebar a.active {
+                    background: #30458c;
+                    color: #fff;
+                    border-left: 3px solid #fff;
+                }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+            .topbar input[type="text"] {
+                width: 250px;
+            }
+
+            .topbar .user-info {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        footer {
+            background: #1a2b63;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Submenu Styling */
+        .submenu-item .nav-link {
+            padding-left: 40px; /* Thụt lề cho submenu */
+            background: #14234d; /* Màu nền hơi khác */
+            border-left: none;
+        }
+
+            .submenu-item .nav-link.active {
+                border-left: 3px solid #fff;
+            }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar d-flex flex-column">
+        <div class="logo mb-4">
+            <img src="~/Images/LOGO.png" alt="Logo SkinLab" />
+            <h6 class="text-white mt-2">SkinLab Admin</h6>
+        </div>
+
+        <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="active">
+            <i class="bi bi-speedometer2 me-2"></i>Tổng quan
+        </a>
+
+        <a class="@linkActiveClassSales"
+           data-bs-toggle="collapse"
+           href="#salesSubmenu"
+           role="button"
+           aria-expanded="@isSalesActive.ToString().ToLower()"
+           aria-controls="salesSubmenu">
+
+            <i class="bi bi-cart me-2"></i> @* Icon cho Quản lý Bán hàng *@
+            Quản lý Bán hàng
+            <i class="bi bi-chevron-down dropdown-icon"></i>
+        </a>
+
+        <div class="@collapseClassSales" id="salesSubmenu">
+            <ul class="nav flex-column submenu-item">
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "ProductAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "ProductAdmin", new { area = "Admin" })">
+                        <i class="bi bi-box-seam me-2"></i>Sản phẩm
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "OrderAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "OrderAdmin", new { area = "Admin" })">
+                        <i class="bi bi-bag-check me-2"></i>Đơn hàng
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "CategoryAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "CategoryAdmin", new { area = "Admin" })">
+                        <i class="bi bi-tag me-2"></i>Danh mục
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "BrandAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "BrandAdmin", new { area = "Admin" })">
+                        <i class="bi bi-bookmark me-2"></i>Thương hiệu
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "DiscountAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "DiscountAdmin", new { area = "Admin" })">
+                        <i class="bi bi-journal-text me-2"></i>Mã khuyến mãi
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <a class="@linkActiveClassAccount"
+           data-bs-toggle="collapse"
+           href="#accountSubmenu"
+           role="button"
+           aria-expanded="@isAccountActive.ToString().ToLower()"
+           aria-controls="accountSubmenu">
+
+            <i class="bi bi-people me-2"></i>
+            Quản lý Tài khoản
+            <i class="bi bi-chevron-down dropdown-icon"></i>
+        </a>
+
+        <div class="@collapseClassAccount" id="accountSubmenu">
+            <ul class="nav flex-column submenu-item">
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "AccountAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "AccountAdmin", new { area = "Admin" })">
+                        <i class="bi bi-person me-2"></i>Khách hàng
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "StaffAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "StaffAdmin", new { area = "Admin" })">
+                        <i class="bi bi-person-badge me-2"></i>Nhân viên
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <a href="@Url.Action("Index", "BlogAdmin", new { area = "Admin" })">
+            <i class="bi bi-journal-text me-2"></i>Quản lý blog
+        </a>
+
+        <a class="@linkActiveClassInventory"
+           data-bs-toggle="collapse"
+           href="#inventorySubmenu"
+           role="button"
+           aria-expanded="@isInventoryActive.ToString().ToLower()"
+           aria-controls="inventorySubmenu">
+
+            <i class="bi bi-boxes me-2"></i>
+            Quản lý Kho
+            <i class="bi bi-chevron-down dropdown-icon"></i>
+        </a>
+
+        <div class="@collapseClassInventory" id="inventorySubmenu">
+            <ul class="nav flex-column submenu-item">
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "ImportAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "ImportAdmin", new { area = "Admin" })">
+                        <i class="bi bi-journal-arrow-down me-2"></i>Nhập kho
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "WarehouseAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "WarehouseAdmin", new { area = "Admin" })">
+                        <i class="bi bi-house-door me-2"></i>Địa điểm Kho hàng
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link @(currentController == "SupplierAdmin" ? "active" : "")"
+                       href="@Url.Action("Index", "SupplierAdmin", new { area = "Admin" })">
+                        <i class="bi bi-truck me-2"></i>Nhà cung cấp
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <hr class="text-white mx-3" />
+        <a href="@Url.Action("Logout", "Account", new { area = "" })" class="text-danger">
+            <i class="bi bi-box-arrow-right me-2"></i>Đăng xuất
+        </a>
+    </nav>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="search-bar d-flex align-items-center">
+                <input type="text" class="form-control form-control-sm me-2" placeholder="Tìm kiếm..." />
+                <button class="btn btn-primary btn-sm"><i class="bi bi-search"></i></button>
+            </div>
+
+            <div class="user-info">
+                <i class="bi bi-person-circle fs-4 text-primary"></i>
+                <div class="fw-semibold">@username</div>
+            </div>
+        </header>
+
+        <main class="flex-grow-1 p-3">
+
+            @* VỊ TRÍ HIỂN THỊ THÔNG BÁO LỖI VÀ THÀNH CÔNG *@
+            @if (!string.IsNullOrEmpty(successMessage))
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="bi bi-check-circle me-2"></i> @successMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i> @errorMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+
+        <footer>
+            <div>© @DateTime.Now.Year SkinLab Admin Dashboard | Thiết kế bởi Nhóm phát triển</div>
+            <div class="mt-1">
+                <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+                <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

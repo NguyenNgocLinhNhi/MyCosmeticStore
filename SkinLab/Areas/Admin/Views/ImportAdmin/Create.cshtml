@@ -1,0 +1,145 @@
+﻿@model SkinLab.Models.ViewModels.ImportReceiptVM 
+@{
+    ViewBag.Title = "Tạo phiếu nhập kho";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Tạo phiếu nhập kho mới</h2>
+    <hr />
+
+    @using (Html.BeginForm("Create", "ImportAdmin", FormMethod.Post, new { id = "importForm" }))
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card shadow-sm p-4 mb-4">
+                    <h4 class="fw-bold text-primary mb-3">Thông tin chung</h4>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Nhà cung cấp</label>
+
+                            @Html.DropDownListFor(m => m.SupplierId, (SelectList)ViewBag.Suppliers, "-- Chọn nhà cung cấp --", new { @class = "form-select" })
+                            @Html.ValidationMessageFor(m => m.SupplierId, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Ghi chú</label>
+
+                            @Html.TextBoxFor(m => m.Note, new { @class = "form-control", placeholder = "Ghi chú về lô hàng" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm p-4">
+                    <h4 class="fw-bold text-primary mb-3">Chi tiết sản phẩm nhập</h4>
+
+                    <table class="table table-bordered" id="detailTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 45%;">Sản phẩm</th>
+                                <th style="width: 15%;">Số lượng</th>
+                                <th style="width: 20%;">Giá vốn (đ/sp)</th>
+                                <th style="width: 10%;">Thành tiền</th>
+                                <th style="width: 10%;">Xóa</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="addDetailBtn">
+                        <i class="bi bi-plus-circle"></i> Thêm sản phẩm
+                    </button>
+
+                    <div class="text-end mt-4">
+                        <h5 class="fw-bold">Tổng tiền phiếu nhập: <span id="totalAmountDisplay">0 VNĐ</span></h5>
+                        @* SỬA: TotalAmount (PascalCase) *@
+                        @Html.HiddenFor(m => m.TotalAmount, new { id = "totalAmountInput" })
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top mt-4">
+                        <button type="submit" class="btn btn-primary">Lưu phiếu nhập</button>
+                        <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            var detailIndex = 0;
+            var productsData = @Html.Raw(Json.Encode(ViewBag.Products)); // Dữ liệu sản phẩm từ Controller
+
+            function calculateTotal() {
+                var total = 0;
+                $('#detailTable tbody tr').each(function () {
+                    var quantity = parseFloat($(this).find('.quantity-input').val()) || 0;
+                    var unitCost = parseFloat($(this).find('.cost-input').val()) || 0;
+                    var subtotal = quantity * unitCost;
+
+                    $(this).find('.subtotal-display').text(subtotal.toLocaleString('vi-VN') + ' VNĐ');
+                    total += subtotal;
+                });
+
+                $('#totalAmountDisplay').text(total.toLocaleString('vi-VN') + ' VNĐ');
+                $('#totalAmountInput').val(total.toFixed(2)); // Gán giá trị vào trường ẩn
+            }
+
+            function addDetailRow() {
+                var newRow = '<tr>' +
+                    '<td>' +
+                        // SỬA: Tên phải là Details[...].ProductId (PascalCase)
+                        '<select name="Details[' + detailIndex + '].ProductId" class="form-select product-select">' +
+                            '<option value="">-- Chọn sản phẩm --</option>' +
+                            $.map(productsData, function(p) {
+                                return '<option value="' + p.Value + '">' + p.Text + '</option>';
+                            }).join('') +
+                        '</select>' +
+                    '</td>' +
+                    '<td>' +
+                        // SỬA: Tên phải là Details[...].Quantity (PascalCase)
+                        '<input type="number" name="Details[' + detailIndex + '].Quantity" class="form-control form-control-sm quantity-input" min="1" value="1" />' +
+                    '</td>' +
+                    '<td>' +
+                        // SỬA: Tên phải là Details[...].UnitCost (PascalCase)
+                        '<input type="number" name="Details[' + detailIndex + '].UnitCost" class="form-control form-control-sm cost-input" min="1" value="0" />' +
+                    '</td>' +
+                    '<td class="subtotal-display text-end">0 VNĐ</td>' +
+                    '<td class="text-center">' +
+                        '<button type="button" class="btn btn-sm btn-danger remove-row"><i class="bi bi-x"></i></button>' +
+                    '</td>' +
+                    '</tr>';
+
+                $('#detailTable tbody').append(newRow);
+                detailIndex++;
+            }
+
+            // Xử lý thêm dòng
+            $('#addDetailBtn').on('click', function () {
+                addDetailRow();
+            });
+
+            // Xử lý xóa dòng
+            $('#detailTable').on('click', '.remove-row', function () {
+                $(this).closest('tr').remove();
+                calculateTotal();
+            });
+
+            // Xử lý tính tổng khi thay đổi số lượng hoặc giá
+            $('#detailTable').on('input', '.quantity-input, .cost-input', function () {
+                calculateTotal();
+            });
+
+            // Thêm dòng đầu tiên khi load
+            addDetailRow();
+            calculateTotal();
+        });
+    </script>
+}

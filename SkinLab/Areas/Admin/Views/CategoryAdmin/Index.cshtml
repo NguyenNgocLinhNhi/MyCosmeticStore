@@ -1,0 +1,56 @@
+﻿@model IEnumerable<SkinLab.Models.ViewModels.CategoryVM>
+@{
+    ViewBag.Title = "Quản lý danh mục sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Danh mục sản phẩm</h2>
+    <hr />
+
+    <div class="d-flex justify-content-between mb-4">
+        <div class="input-group w-50 me-2">
+            <input type="text" class="form-control" placeholder="Tìm kiếm danh mục...">
+            <button class="btn btn-primary" type="button">Tìm kiếm</button>
+        </div>
+        <a href="@Url.Action("Create")" class="btn btn-success">Thêm danh mục</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">STT</th>
+                        <th style="width: 30%;">Tên danh mục</th>
+                        <th style="width: 55%;">Mô tả</th>
+                        @* ĐÃ BỎ: CỘT NGÀY TẠO *@
+                        <th style="width: 10%;" class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{int stt = 1;}
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td>@item.categoryName</td>
+                            <td>@item.description</td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="@Url.Action("Edit", new { id = item.categoryId })" class="btn btn-sm btn-primary">Sửa</a>
+
+                                    @using (Html.BeginForm("Delete", "CategoryAdmin", new { id = item.categoryId }, FormMethod.Post, new { style = "display:inline;", onsubmit = "return confirm('Bạn có chắc chắn muốn xóa danh mục này?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

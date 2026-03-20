@@ -1,0 +1,652 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="MyPhamStoreModelStoreContainer" CdmEntityContainer="MyPhamStoreEntities">
+    <EntitySetMapping Name="Account">
+      <EntityTypeMapping TypeName="SkinLab.Models.Account">
+        <MappingFragment StoreEntitySet="Account">
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="username" ColumnName="username" />
+          <ScalarProperty Name="password" ColumnName="password" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="role" ColumnName="role" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Account_Tier">
+      <EntityTypeMapping TypeName="SkinLab.Models.Account_Tier">
+        <MappingFragment StoreEntitySet="Account_Tier">
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="tierId" ColumnName="tierId" />
+          <ScalarProperty Name="assignedDate" ColumnName="assignedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AdminActionLog">
+      <EntityTypeMapping TypeName="SkinLab.Models.AdminActionLog">
+        <MappingFragment StoreEntitySet="AdminActionLog">
+          <ScalarProperty Name="actionId" ColumnName="actionId" />
+          <ScalarProperty Name="adminId" ColumnName="adminId" />
+          <ScalarProperty Name="actionType" ColumnName="actionType" />
+          <ScalarProperty Name="targetTable" ColumnName="targetTable" />
+          <ScalarProperty Name="targetId" ColumnName="targetId" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Blog">
+      <EntityTypeMapping TypeName="SkinLab.Models.Blog">
+        <MappingFragment StoreEntitySet="Blog">
+          <ScalarProperty Name="imageUrl" ColumnName="imageUrl" />
+          <ScalarProperty Name="blogId" ColumnName="blogId" />
+          <ScalarProperty Name="authorId" ColumnName="authorId" />
+          <ScalarProperty Name="title" ColumnName="title" />
+          <ScalarProperty Name="content" ColumnName="content" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+          <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BlogCategory">
+      <EntityTypeMapping TypeName="SkinLab.Models.BlogCategory">
+        <MappingFragment StoreEntitySet="BlogCategory">
+          <ScalarProperty Name="blogCategoryId" ColumnName="blogCategoryId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="description" ColumnName="description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Brand">
+      <EntityTypeMapping TypeName="SkinLab.Models.Brand">
+        <MappingFragment StoreEntitySet="Brand">
+          <ScalarProperty Name="brandId" ColumnName="brandId" />
+          <ScalarProperty Name="brandName" ColumnName="brandName" />
+          <ScalarProperty Name="country" ColumnName="country" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="logoUrl" ColumnName="logoUrl" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Cart">
+      <EntityTypeMapping TypeName="SkinLab.Models.Cart">
+        <MappingFragment StoreEntitySet="Cart">
+          <ScalarProperty Name="cartId" ColumnName="cartId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CartItem">
+      <EntityTypeMapping TypeName="SkinLab.Models.CartItem">
+        <MappingFragment StoreEntitySet="CartItem">
+          <ScalarProperty Name="cartItemId" ColumnName="cartItemId" />
+          <ScalarProperty Name="cartId" ColumnName="cartId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Category">
+      <EntityTypeMapping TypeName="SkinLab.Models.Category">
+        <MappingFragment StoreEntitySet="Category">
+          <ScalarProperty Name="categoryId" ColumnName="categoryId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="description" ColumnName="description" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CostOfGoodsSoldLog">
+      <EntityTypeMapping TypeName="SkinLab.Models.CostOfGoodsSoldLog">
+        <MappingFragment StoreEntitySet="CostOfGoodsSoldLog">
+          <ScalarProperty Name="cogsLogId" ColumnName="cogsLogId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="orderDetailId" ColumnName="orderDetailId" />
+          <ScalarProperty Name="transactionDate" ColumnName="transactionDate" />
+          <ScalarProperty Name="unitCost" ColumnName="unitCost" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="sourceType" ColumnName="sourceType" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CustomerSurvey">
+      <EntityTypeMapping TypeName="SkinLab.Models.CustomerSurvey">
+        <MappingFragment StoreEntitySet="CustomerSurvey">
+          <ScalarProperty Name="surveyId" ColumnName="surveyId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="gender" ColumnName="gender" />
+          <ScalarProperty Name="birthYear" ColumnName="birthYear" />
+          <ScalarProperty Name="skinType" ColumnName="skinType" />
+          <ScalarProperty Name="concerns" ColumnName="concerns" />
+          <ScalarProperty Name="favoriteBrands" ColumnName="favoriteBrands" />
+          <ScalarProperty Name="preferredProductTypes" ColumnName="preferredProductTypes" />
+          <ScalarProperty Name="surveyDate" ColumnName="surveyDate" />
+          <ScalarProperty Name="lastUpdated" ColumnName="lastUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ChatMessage">
+      <EntityTypeMapping TypeName="SkinLab.Models.ChatMessage">
+        <MappingFragment StoreEntitySet="ChatMessage">
+          <ScalarProperty Name="messageId" ColumnName="messageId" />
+          <ScalarProperty Name="ticketId" ColumnName="ticketId" />
+          <ScalarProperty Name="senderId" ColumnName="senderId" />
+          <ScalarProperty Name="receiverId" ColumnName="receiverId" />
+          <ScalarProperty Name="message" ColumnName="message" />
+          <ScalarProperty Name="sentAt" ColumnName="sentAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DiscountCode">
+      <EntityTypeMapping TypeName="SkinLab.Models.DiscountCode">
+        <MappingFragment StoreEntitySet="DiscountCode">
+          <ScalarProperty Name="discountCodeId" ColumnName="discountCodeId" />
+          <ScalarProperty Name="code" ColumnName="code" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="discountPercent" ColumnName="discountPercent" />
+          <ScalarProperty Name="minOrderAmount" ColumnName="minOrderAmount" />
+          <ScalarProperty Name="startDate" ColumnName="startDate" />
+          <ScalarProperty Name="endDate" ColumnName="endDate" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Feedback">
+      <EntityTypeMapping TypeName="SkinLab.Models.Feedback">
+        <MappingFragment StoreEntitySet="Feedback">
+          <ScalarProperty Name="feedbackId" ColumnName="feedbackId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="rating" ColumnName="rating" />
+          <ScalarProperty Name="content" ColumnName="content" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ImportReceipt">
+      <EntityTypeMapping TypeName="SkinLab.Models.ImportReceipt">
+        <MappingFragment StoreEntitySet="ImportReceipt">
+          <ScalarProperty Name="importId" ColumnName="importId" />
+          <ScalarProperty Name="supplierId" ColumnName="supplierId" />
+          <ScalarProperty Name="staffId" ColumnName="staffId" />
+          <ScalarProperty Name="importDate" ColumnName="importDate" />
+          <ScalarProperty Name="totalAmount" ColumnName="totalAmount" />
+          <ScalarProperty Name="note" ColumnName="note" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ImportReceiptDetail">
+      <EntityTypeMapping TypeName="SkinLab.Models.ImportReceiptDetail">
+        <MappingFragment StoreEntitySet="ImportReceiptDetail">
+          <ScalarProperty Name="importDetailId" ColumnName="importDetailId" />
+          <ScalarProperty Name="importId" ColumnName="importId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="unitCost" ColumnName="unitCost" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Invoice">
+      <EntityTypeMapping TypeName="SkinLab.Models.Invoice">
+        <MappingFragment StoreEntitySet="Invoice">
+          <ScalarProperty Name="invoiceId" ColumnName="invoiceId" />
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="issueDate" ColumnName="issueDate" />
+          <ScalarProperty Name="vat" ColumnName="vat" />
+          <ScalarProperty Name="totalAmount" ColumnName="totalAmount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Lookbook">
+      <EntityTypeMapping TypeName="SkinLab.Models.Lookbook">
+        <MappingFragment StoreEntitySet="Lookbook">
+          <ScalarProperty Name="lookbookId" ColumnName="lookbookId" />
+          <ScalarProperty Name="lookbookName" ColumnName="lookbookName" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="imageUrl" ColumnName="imageUrl" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdBy" ColumnName="createdBy" />
+          <ScalarProperty Name="createdDate" ColumnName="createdDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoyaltyPoint">
+      <EntityTypeMapping TypeName="SkinLab.Models.LoyaltyPoint">
+        <MappingFragment StoreEntitySet="LoyaltyPoint">
+          <ScalarProperty Name="pointId" ColumnName="pointId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="points" ColumnName="points" />
+          <ScalarProperty Name="lastUpdated" ColumnName="lastUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoyaltyTier">
+      <EntityTypeMapping TypeName="SkinLab.Models.LoyaltyTier">
+        <MappingFragment StoreEntitySet="LoyaltyTier">
+          <ScalarProperty Name="tierId" ColumnName="tierId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="minPoints" ColumnName="minPoints" />
+          <ScalarProperty Name="discountRate" ColumnName="discountRate" />
+          <ScalarProperty Name="upgradeCriteria" ColumnName="upgradeCriteria" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Notification">
+      <EntityTypeMapping TypeName="SkinLab.Models.Notification">
+        <MappingFragment StoreEntitySet="Notification">
+          <ScalarProperty Name="notificationId" ColumnName="notificationId" />
+          <ScalarProperty Name="adminId" ColumnName="adminId" />
+          <ScalarProperty Name="blogId" ColumnName="blogId" />
+          <ScalarProperty Name="message" ColumnName="message" />
+          <ScalarProperty Name="isRead" ColumnName="isRead" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NotificationPreference">
+      <EntityTypeMapping TypeName="SkinLab.Models.NotificationPreference">
+        <MappingFragment StoreEntitySet="NotificationPreference">
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="emailMarketing" ColumnName="emailMarketing" />
+          <ScalarProperty Name="smsUpdates" ColumnName="smsUpdates" />
+          <ScalarProperty Name="orderAlerts" ColumnName="orderAlerts" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Order">
+      <EntityTypeMapping TypeName="SkinLab.Models.Order">
+        <MappingFragment StoreEntitySet="Order">
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="orderDate" ColumnName="orderDate" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="totalAmount" ColumnName="totalAmount" />
+          <ScalarProperty Name="shippingAddress" ColumnName="shippingAddress" />
+          <ScalarProperty Name="discountCodeId" ColumnName="discountCodeId" />
+          <ScalarProperty Name="assignedShipperId" ColumnName="assignedShipperId" />
+          <ScalarProperty Name="shippingFee" ColumnName="shippingFee" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="paymentStatus" ColumnName="paymentStatus" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OrderDetail">
+      <EntityTypeMapping TypeName="SkinLab.Models.OrderDetail">
+        <MappingFragment StoreEntitySet="OrderDetail">
+          <ScalarProperty Name="orderDetailId" ColumnName="orderDetailId" />
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="quantity" ColumnName="quantity" />
+          <ScalarProperty Name="unitPrice" ColumnName="unitPrice" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Payment">
+      <EntityTypeMapping TypeName="SkinLab.Models.Payment">
+        <MappingFragment StoreEntitySet="Payment">
+          <ScalarProperty Name="paymentId" ColumnName="paymentId" />
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="paymentMethod" ColumnName="paymentMethod" />
+          <ScalarProperty Name="paymentDate" ColumnName="paymentDate" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="transactionCode" ColumnName="transactionCode" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="gateway" ColumnName="gateway" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Product">
+      <EntityTypeMapping TypeName="SkinLab.Models.Product">
+        <MappingFragment StoreEntitySet="Product">
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="price" ColumnName="price" />
+          <ScalarProperty Name="stock" ColumnName="stock" />
+          <ScalarProperty Name="imageUrl" ColumnName="imageUrl" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="categoryId" ColumnName="categoryId" />
+          <ScalarProperty Name="brandId" ColumnName="brandId" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+          <ScalarProperty Name="costPrice" ColumnName="costPrice" />
+          <ScalarProperty Name="weight" ColumnName="weight" />
+          <ScalarProperty Name="origin" ColumnName="origin" />
+          <ScalarProperty Name="updatedAt" ColumnName="updatedAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductAttributes">
+      <EntityTypeMapping TypeName="SkinLab.Models.ProductAttributes">
+        <MappingFragment StoreEntitySet="ProductAttributes">
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="suitableSkinType" ColumnName="suitableSkinType" />
+          <ScalarProperty Name="targetConcern" ColumnName="targetConcern" />
+          <ScalarProperty Name="productType" ColumnName="productType" />
+          <ScalarProperty Name="expiryDate" ColumnName="expiryDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductImage">
+      <EntityTypeMapping TypeName="SkinLab.Models.ProductImage">
+        <MappingFragment StoreEntitySet="ProductImage">
+          <ScalarProperty Name="imageId" ColumnName="imageId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="imageUrl" ColumnName="imageUrl" />
+          <ScalarProperty Name="isPrimary" ColumnName="isPrimary" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ProductRanking">
+      <EntityTypeMapping TypeName="SkinLab.Models.ProductRanking">
+        <MappingFragment StoreEntitySet="ProductRanking">
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="views" ColumnName="views" />
+          <ScalarProperty Name="purchases" ColumnName="purchases" />
+          <ScalarProperty Name="averageRating" ColumnName="averageRating" />
+          <ScalarProperty Name="lastUpdated" ColumnName="lastUpdated" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Recommendation">
+      <EntityTypeMapping TypeName="SkinLab.Models.Recommendation">
+        <MappingFragment StoreEntitySet="Recommendation">
+          <ScalarProperty Name="recommendationId" ColumnName="recommendationId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="reason" ColumnName="reason" />
+          <ScalarProperty Name="sourceType" ColumnName="sourceType" />
+          <ScalarProperty Name="confidenceScore" ColumnName="confidenceScore" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Referral">
+      <EntityTypeMapping TypeName="SkinLab.Models.Referral">
+        <MappingFragment StoreEntitySet="Referral">
+          <ScalarProperty Name="referralId" ColumnName="referralId" />
+          <ScalarProperty Name="referrerId" ColumnName="referrerId" />
+          <ScalarProperty Name="referredId" ColumnName="referredId" />
+          <ScalarProperty Name="rewardPoints" ColumnName="rewardPoints" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Report">
+      <EntityTypeMapping TypeName="SkinLab.Models.Report">
+        <MappingFragment StoreEntitySet="Report">
+          <ScalarProperty Name="reportId" ColumnName="reportId" />
+          <ScalarProperty Name="type" ColumnName="type" />
+          <ScalarProperty Name="generatedDate" ColumnName="generatedDate" />
+          <ScalarProperty Name="createdBy" ColumnName="createdBy" />
+          <ScalarProperty Name="data" ColumnName="data" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ReturnRequest">
+      <EntityTypeMapping TypeName="SkinLab.Models.ReturnRequest">
+        <MappingFragment StoreEntitySet="ReturnRequest">
+          <ScalarProperty Name="returnId" ColumnName="returnId" />
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="reason" ColumnName="reason" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="requestDate" ColumnName="requestDate" />
+          <ScalarProperty Name="processedBy" ColumnName="processedBy" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Review">
+      <EntityTypeMapping TypeName="SkinLab.Models.Review">
+        <MappingFragment StoreEntitySet="Review">
+          <ScalarProperty Name="reviewId" ColumnName="reviewId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="rating" ColumnName="rating" />
+          <ScalarProperty Name="comment" ColumnName="comment" />
+          <ScalarProperty Name="reviewDate" ColumnName="reviewDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Shipment">
+      <EntityTypeMapping TypeName="SkinLab.Models.Shipment">
+        <MappingFragment StoreEntitySet="Shipment">
+          <ScalarProperty Name="shipmentId" ColumnName="shipmentId" />
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="shippingCompanyId" ColumnName="shippingCompanyId" />
+          <ScalarProperty Name="trackingCode" ColumnName="trackingCode" />
+          <ScalarProperty Name="shipDate" ColumnName="shipDate" />
+          <ScalarProperty Name="estimatedDeliveryDate" ColumnName="estimatedDeliveryDate" />
+          <ScalarProperty Name="actualDeliveryDate" ColumnName="actualDeliveryDate" />
+          <ScalarProperty Name="shipperId" ColumnName="shipperId" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+          <ScalarProperty Name="note" ColumnName="note" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ShipperProfile">
+      <EntityTypeMapping TypeName="SkinLab.Models.ShipperProfile">
+        <MappingFragment StoreEntitySet="ShipperProfile">
+          <ScalarProperty Name="shipperId" ColumnName="shipperId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="vehicleInfo" ColumnName="vehicleInfo" />
+          <ScalarProperty Name="currentLocation" ColumnName="currentLocation" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ShippingCompany">
+      <EntityTypeMapping TypeName="SkinLab.Models.ShippingCompany">
+        <MappingFragment StoreEntitySet="ShippingCompany">
+          <ScalarProperty Name="shippingCompanyId" ColumnName="shippingCompanyId" />
+          <ScalarProperty Name="companyName" ColumnName="companyName" />
+          <ScalarProperty Name="hotline" ColumnName="hotline" />
+          <ScalarProperty Name="feePerKm" ColumnName="feePerKm" />
+          <ScalarProperty Name="website" ColumnName="website" />
+          <ScalarProperty Name="status" ColumnName="status" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ShippingHistory">
+      <EntityTypeMapping TypeName="SkinLab.Models.ShippingHistory">
+        <MappingFragment StoreEntitySet="ShippingHistory">
+          <ScalarProperty Name="historyId" ColumnName="historyId" />
+          <ScalarProperty Name="shipmentId" ColumnName="shipmentId" />
+          <ScalarProperty Name="oldStatus" ColumnName="oldStatus" />
+          <ScalarProperty Name="newStatus" ColumnName="newStatus" />
+          <ScalarProperty Name="changedAt" ColumnName="changedAt" />
+          <ScalarProperty Name="note" ColumnName="note" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StockTransaction">
+      <EntityTypeMapping TypeName="SkinLab.Models.StockTransaction">
+        <MappingFragment StoreEntitySet="StockTransaction">
+          <ScalarProperty Name="transactionId" ColumnName="transactionId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="warehouseId" ColumnName="warehouseId" />
+          <ScalarProperty Name="quantityChange" ColumnName="quantityChange" />
+          <ScalarProperty Name="transactionType" ColumnName="transactionType" />
+          <ScalarProperty Name="relatedId" ColumnName="relatedId" />
+          <ScalarProperty Name="note" ColumnName="note" />
+          <ScalarProperty Name="transactionDate" ColumnName="transactionDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Supplier">
+      <EntityTypeMapping TypeName="SkinLab.Models.Supplier">
+        <MappingFragment StoreEntitySet="Supplier">
+          <ScalarProperty Name="supplierId" ColumnName="supplierId" />
+          <ScalarProperty Name="supplierName" ColumnName="supplierName" />
+          <ScalarProperty Name="contactName" ColumnName="contactName" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="email" ColumnName="email" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="country" ColumnName="country" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SupportTicket">
+      <EntityTypeMapping TypeName="SkinLab.Models.SupportTicket">
+        <MappingFragment StoreEntitySet="SupportTicket">
+          <ScalarProperty Name="ticketId" ColumnName="ticketId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="staffId" ColumnName="staffId" />
+          <ScalarProperty Name="subject" ColumnName="subject" />
+          <ScalarProperty Name="description" ColumnName="description" />
+          <ScalarProperty Name="status" ColumnName="status" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+          <ScalarProperty Name="closedAt" ColumnName="closedAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TransactionLog">
+      <EntityTypeMapping TypeName="SkinLab.Models.TransactionLog">
+        <MappingFragment StoreEntitySet="TransactionLog">
+          <ScalarProperty Name="logId" ColumnName="logId" />
+          <ScalarProperty Name="action" ColumnName="action" />
+          <ScalarProperty Name="tableName" ColumnName="tableName" />
+          <ScalarProperty Name="recordId" ColumnName="recordId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="actionTime" ColumnName="actionTime" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserBehavior">
+      <EntityTypeMapping TypeName="SkinLab.Models.UserBehavior">
+        <MappingFragment StoreEntitySet="UserBehavior">
+          <ScalarProperty Name="behaviorId" ColumnName="behaviorId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="actionType" ColumnName="actionType" />
+          <ScalarProperty Name="actionDate" ColumnName="actionDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserProfile">
+      <EntityTypeMapping TypeName="SkinLab.Models.UserProfile">
+        <MappingFragment StoreEntitySet="UserProfile">
+          <ScalarProperty Name="AvatarUrl" ColumnName="AvatarUrl" />
+          <ScalarProperty Name="profileId" ColumnName="profileId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="phone" ColumnName="phone" />
+          <ScalarProperty Name="address" ColumnName="address" />
+          <ScalarProperty Name="birthDate" ColumnName="birthDate" />
+          <ScalarProperty Name="skinType" ColumnName="skinType" />
+          <ScalarProperty Name="concerns" ColumnName="concerns" />
+          <ScalarProperty Name="favoriteBrands" ColumnName="favoriteBrands" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VoucherUsageHistory">
+      <EntityTypeMapping TypeName="SkinLab.Models.VoucherUsageHistory">
+        <MappingFragment StoreEntitySet="VoucherUsageHistory">
+          <ScalarProperty Name="usageId" ColumnName="usageId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="discountCodeId" ColumnName="discountCodeId" />
+          <ScalarProperty Name="orderId" ColumnName="orderId" />
+          <ScalarProperty Name="usedDate" ColumnName="usedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Warehouse">
+      <EntityTypeMapping TypeName="SkinLab.Models.Warehouse">
+        <MappingFragment StoreEntitySet="Warehouse">
+          <ScalarProperty Name="warehouseId" ColumnName="warehouseId" />
+          <ScalarProperty Name="warehouseName" ColumnName="warehouseName" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="managerId" ColumnName="managerId" />
+          <ScalarProperty Name="capacity" ColumnName="capacity" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Wishlist">
+      <EntityTypeMapping TypeName="SkinLab.Models.Wishlist">
+        <MappingFragment StoreEntitySet="Wishlist">
+          <ScalarProperty Name="wishlistId" ColumnName="wishlistId" />
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="createdAt" ColumnName="createdAt" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WishlistItem">
+      <EntityTypeMapping TypeName="SkinLab.Models.WishlistItem">
+        <MappingFragment StoreEntitySet="WishlistItem">
+          <ScalarProperty Name="wishlistItemId" ColumnName="wishlistItemId" />
+          <ScalarProperty Name="wishlistId" ColumnName="wishlistId" />
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="addedDate" ColumnName="addedDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="vw_CustomerLoyaltySummary">
+      <EntityTypeMapping TypeName="SkinLab.Models.vw_CustomerLoyaltySummary">
+        <MappingFragment StoreEntitySet="vw_CustomerLoyaltySummary">
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+          <ScalarProperty Name="TotalPoints" ColumnName="TotalPoints" />
+          <ScalarProperty Name="CurrentTier" ColumnName="CurrentTier" />
+          <ScalarProperty Name="TierDiscount" ColumnName="TierDiscount" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="vw_ProductRanking">
+      <EntityTypeMapping TypeName="SkinLab.Models.vw_ProductRanking">
+        <MappingFragment StoreEntitySet="vw_ProductRanking">
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="views" ColumnName="views" />
+          <ScalarProperty Name="purchases" ColumnName="purchases" />
+          <ScalarProperty Name="averageRating" ColumnName="averageRating" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="vw_UserBehaviorSummary">
+      <EntityTypeMapping TypeName="SkinLab.Models.vw_UserBehaviorSummary">
+        <MappingFragment StoreEntitySet="vw_UserBehaviorSummary">
+          <ScalarProperty Name="accountId" ColumnName="accountId" />
+          <ScalarProperty Name="totalViews" ColumnName="totalViews" />
+          <ScalarProperty Name="totalAdds" ColumnName="totalAdds" />
+          <ScalarProperty Name="totalPurchases" ColumnName="totalPurchases" />
+          <ScalarProperty Name="totalReviews" ColumnName="totalReviews" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="Blog_BlogCategory" TypeName="SkinLab.Models.Blog_BlogCategory" StoreEntitySet="Blog_BlogCategory">
+      <EndProperty Name="BlogCategory">
+        <ScalarProperty Name="blogCategoryId" ColumnName="blogCategoryId" />
+      </EndProperty>
+      <EndProperty Name="Blog">
+        <ScalarProperty Name="blogId" ColumnName="blogId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <AssociationSetMapping Name="LookbookProduct" TypeName="SkinLab.Models.LookbookProduct" StoreEntitySet="LookbookProduct">
+      <EndProperty Name="Lookbook">
+        <ScalarProperty Name="lookbookId" ColumnName="lookbookId" />
+      </EndProperty>
+      <EndProperty Name="Product">
+        <ScalarProperty Name="productId" ColumnName="productId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <FunctionImportMapping FunctionImportName="RecommendProductsForUser" FunctionName="MyPhamStoreModel.Store.RecommendProductsForUser">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="SkinLab.Models.RecommendProductsForUser_Result">
+          <ScalarProperty Name="productId" ColumnName="productId" />
+          <ScalarProperty Name="name" ColumnName="name" />
+          <ScalarProperty Name="price" ColumnName="price" />
+          <ScalarProperty Name="productType" ColumnName="productType" />
+          <ScalarProperty Name="suitableSkinType" ColumnName="suitableSkinType" />
+          <ScalarProperty Name="targetConcern" ColumnName="targetConcern" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="sp_AddNewAdmin" FunctionName="MyPhamStoreModel.Store.sp_AddNewAdmin" />
+    <FunctionImportMapping FunctionImportName="sp_ProcessOrderFulfillment" FunctionName="MyPhamStoreModel.Store.sp_ProcessOrderFulfillment" />
+  </EntityContainerMapping>
+</Mapping>

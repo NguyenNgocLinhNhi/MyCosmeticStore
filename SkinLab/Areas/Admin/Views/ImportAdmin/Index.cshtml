@@ -1,0 +1,107 @@
+﻿@model IEnumerable<SkinLab.Models.DBContext.ImportReceipt>
+@{
+    // Thiết lập tiêu đề và Layout
+    ViewBag.Title = "Quản lý Nhập kho";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">📝 Danh sách Phiếu nhập kho</h2>
+    <hr />
+
+    @* --- HIỂN THỊ THÔNG BÁO --- *@
+    @if (ViewBag.SuccessMessage != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ViewBag.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @ViewBag.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+     
+        <div class="input-group w-50 me-2">
+            <input type="text" class="form-control" placeholder="Tìm kiếm phiếu nhập...">
+            <button class="btn btn-primary" type="button">Tìm kiếm</button>
+        </div>
+
+        @* NÚT TẠO MỚI *@
+        <a href="@Url.Action("Create")" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Tạo phiếu nhập mới
+        </a>
+    </div>
+
+    @* --- BẢNG DANH SÁCH PHIẾU NHẬP --- *@
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            @if (!Model.Any())
+            {
+                <p class="p-4 text-center text-muted">Chưa có phiếu nhập nào được tạo.</p>
+            }
+            else
+            {
+                <table class="table table-hover table-striped mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 10%;">Mã Phiếu</th>
+                            <th style="width: 20%;">Nhà cung cấp</th>
+                            <th style="width: 15%;">Ngày nhập</th>
+                            <th style="width: 15%;">Tổng tiền hàng</th>
+                            <th style="width: 20%;">Nhân viên tạo</th>
+                            <th style="width: 20%;" class="text-center">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td><span class="fw-semibold">#@item.importId</span></td>
+                                <td>@item.Supplier.supplierName</td>
+
+                                <td>
+                                    @* Định dạng ngày tháng *@
+                                    @(item.importDate.HasValue ? item.importDate.Value.ToString("dd/MM/yyyy HH:mm") : "N/A")
+                                </td>
+
+                                <td>
+                                    @* Định dạng tiền tệ: N0 (có dấu phân cách hàng nghìn) *@
+                                    <span class="fw-bold text-danger">@(item.totalAmount.HasValue ? item.totalAmount.Value.ToString("N0") : "0") VNĐ</span>
+                                </td>
+
+                                <td>
+                                    @* Hiển thị tên nhân viên (sử dụng UserProfile nếu có, nếu không dùng username) *@
+                                    @(item.Account.UserProfile.FirstOrDefault()?.name ?? item.Account.username)
+                                </td>
+
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        @* Nút Xem Chi Tiết *@
+                                        <a href="@Url.Action("Details", new { id = item.importId })" class="btn btn-sm btn-info text-white" title="Xem Chi tiết">
+                                            <i class="bi bi-eye"></i> Chi tiết
+                                        </a>
+
+                                        @* Form Xóa (Sử dụng Confirmation JS) *@
+                                        @using (Html.BeginForm("Delete", "ImportAdmin", new { id = item.importId }, FormMethod.Post, new { style = "display:inline;", onsubmit = "return confirm('CẢNH BÁO: Việc xóa phiếu nhập sẽ HOÀN TÁC tồn kho đã nhập. Bạn có chắc chắn muốn xóa không?');" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Xóa Phiếu nhập">
+                                                <i class="bi bi-trash"></i> Xóa
+                                            </button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>

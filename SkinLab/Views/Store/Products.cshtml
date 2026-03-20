@@ -1,0 +1,113 @@
+﻿@model IEnumerable<SkinLab.Models.DBContext.Product>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = ViewBag.Title;
+}
+
+<section class="container py-5">
+    <div class="row">
+
+        <div class="col-lg-3 d-none d-lg-block">
+            <div class="sidebar-filter-box mb-4">
+                <h4 class="filter-heading mb-3">Danh Mục Sản Phẩm</h4>
+                <ul class="filter-list">
+                    @* "Tất cả" phải về Products không có tham số lọc nào *@
+                    <li><a href="@Url.Action("Products", "Store")" class="@(ViewBag.CurrentCategory == null && ViewBag.FilterType == null && ViewBag.SearchQuery == null ? "active-filter" : "")">Tất cả</a></li>
+                    @foreach (var cat in ViewBag.Categories)
+                    {
+                        <li><a href="@Url.Action("Products", "Store", new { id = cat.categoryId })" class="@(cat.name == ViewBag.CurrentCategory ? "active-filter" : "")">@cat.name</a></li>}
+                        </ul>
+                    </div>
+
+            <div class="sidebar-filter-box mb-4">
+                <h4 class="filter-heading mb-3">Thương Hiệu</h4>
+                <ul class="filter-list" style="max-height: 250px; overflow-y: auto;">
+                    @foreach (var brand in ViewBag.Brands)
+                    {
+        <li><a href="@Url.Action("Products", "Store", new { brandId = brand.brandId })">@brand.brandName</a></li>
+        @* Giả định thêm lọc theo brand *@}
+                </ul>
+            </div>
+
+            <div class="sidebar-filter-box">
+                <h4 class="filter-heading mb-3">Lọc Đặc Biệt</h4>
+                <ul class="filter-list">
+                    @* Lọc SALE *@
+                    <li><a href="@Url.Action("Products", "Store", new { sale = true })" class="@(ViewBag.FilterType == "Đang Sale" ? "active-filter" : "")">🔥 Sản phẩm đang SALE</a></li>
+                    @* Lọc HOT *@
+                    <li><a href="@Url.Action("Products", "Store", new { isHot = true })" class="@(ViewBag.FilterType == "Sản phẩm Hot" ? "active-filter" : "")">❤️ Sản phẩm Hot</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <h3 class="mb-4 text-dark">
+                @if (ViewBag.SearchQuery != null)
+                {
+    <i class="fa fa-search me-2"></i> <span>Kết quả tìm kiếm cho: "@ViewBag.SearchQuery"</span> }
+                else
+                {
+    @Html.Raw(ViewBag.CurrentCategory ?? ViewBag.FilterType ?? "Tất Cả Sản Phẩm")}
+            </h3>
+
+            @* BỎ DÒNG NÀY: <p class="text-muted">Tìm thấy <span class="font-weight-bold">@ViewBag.TotalProducts</span> sản phẩm.</p> *@
+
+            <div class="row g-4 product-list">
+                @if (Model.Any())
+                {
+                    foreach (var product in Model)
+                    {
+    @Html.Partial("_ProductCard", product) @* Sử dụng Partial View *@ }
+                }
+                else
+                {
+    <div class="col-12 alert alert-warning text-center">Không tìm thấy sản phẩm nào phù hợp với tiêu chí tìm kiếm.</div>}
+            </div>
+
+            @if (ViewBag.TotalPages > 1)
+            {
+                @Html.Partial("_Pagination")           
+            }
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        // Hàm xử lý AJAX Add to Cart (dùng cho cả lưới và trang chi tiết)
+        function handleAddToCart(productId, quantity) {
+             if (!'@User.Identity.IsAuthenticated'.toLowerCase() === 'true') {
+                toastr.warning("Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.");
+                window.location.href = '@Url.Action("Login", "Account")';
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("AddToCart", "Store")',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    quantity: quantity
+                },
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        window.updateCartCount(response.count);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function () {
+                    toastr.error("Có lỗi xảy ra khi xử lý yêu cầu.");
+                }
+            });
+        }
+
+        // Gắn sự kiện cho nút trên lưới sản phẩm
+        $(document).on('click', '.btn-add-to-cart', function (e) {
+            e.preventDefault();
+            const productId = $(this).data('product-id');
+            handleAddToCart(productId, 1); // Thêm 1 sản phẩm
+        });
+    </script>
+}

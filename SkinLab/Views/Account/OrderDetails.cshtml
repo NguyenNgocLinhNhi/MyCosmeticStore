@@ -1,0 +1,121 @@
+﻿@model SkinLab.Models.ViewModels.OrderDetailsViewModel
+
+@{
+    ViewBag.Title = "Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+    <h2 class="text-center mb-4">Chi tiết đơn hàng</h2>
+
+    <div class="card shadow-sm p-4">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <p><strong>Order ID:</strong> @Model.OrderId</p>
+                <p><strong>Order Date:</strong> @Model.OrderDate.ToString("dd/MM/yyyy")</p>
+                <p>
+                    <strong>Status:</strong>
+                    @{
+                        string statusClass = "";
+                        switch (Model.Status)
+                        {
+                            case "Pending":
+                                statusClass = "badge bg-warning text-dark";
+                                break;
+                            case "Confirmed":
+                                statusClass = "badge bg-info text-dark";
+                                break;
+                            case "Shipped":
+                                statusClass = "badge bg-primary";
+                                break;
+                            case "Delivered":
+                                statusClass = "badge bg-success";
+                                break;
+                            case "Cancelled":
+                                statusClass = "badge bg-danger";
+                                break;
+                            default:
+                                statusClass = "badge bg-secondary";
+                                break;
+                        }
+                    }
+                    <span class="@statusClass">@Model.Status</span>
+                </p>
+
+                <p><strong>Payment:</strong> @Model.PaymentStatus</p>
+            </div>
+
+            <div class="col-md-6">
+                <p><strong>Customer:</strong> @Model.CustomerName</p>
+                <p><strong>Phone:</strong> @Model.CustomerPhone</p>
+                <p><strong>Address:</strong> @Model.ShippingAddress</p>
+
+                @if (!string.IsNullOrEmpty(Model.ShipperName))
+                {
+                    <hr />
+                    <p><strong>Shipper:</strong> @Model.ShipperName</p>
+                    <p><strong>Shipper Phone:</strong> @Model.ShipperPhone</p>
+                }
+            </div>
+        </div>
+
+        <hr />
+
+        <h5 class="mb-3">Ordered Products</h5>
+
+        <table class="table table-bordered align-middle text-center">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>Brand</th>
+                    <th>Image</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Items != null && Model.Items.Any())
+                {
+                    int index = 1;
+                    foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@index</td>
+                            <td>@item.ProductName</td>
+                            <td>@item.BrandName</td>
+                            <td>
+                                <img src="~/images/products/@item.ImageUrl"
+                                     alt="@item.ProductName"
+                                     width="60" height="60"
+                                     class="rounded" />
+                            </td>
+                            <td>@item.Quantity</td>
+                            <td>@String.Format("{0:N0} ₫", item.UnitPrice)</td>
+                            <td>@String.Format("{0:N0} ₫", item.LineTotal)</td>
+                        </tr>
+                        index++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-muted">No products found in this order.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-end mt-3">
+            <p><strong>Shipping Fee:</strong> @String.Format("{0:N0} ₫", Model.ShippingFee)</p>
+            <h5><strong>Total Amount:</strong> @String.Format("{0:N0} ₫", Model.TotalAmount)</h5>
+        </div>
+
+        <div class="mt-4 text-center">
+            <a href="@Url.Action("OrderHistory", "Account")" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Back to Order History
+            </a>
+        </div>
+    </div>
+</div>

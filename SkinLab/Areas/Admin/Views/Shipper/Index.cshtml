@@ -1,0 +1,54 @@
+﻿@model IEnumerable<SkinLab.Models.Shipment>
+    @{
+        ViewBag.Title = "Quản lý Giao hàng";
+        Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml"; // Dùng layout admin nhưng giới hạn menu
+    }
+
+    <div class="container py-4">
+        <h2 class="fw-bold mb-4 text-primary">Danh sách Lô hàng được giao</h2>
+        <hr />
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-truck me-2"></i>Các đơn hàng cần xử lý
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%;">Mã LH</th>
+                            <th style="width: 15%;">Mã Đơn</th>
+                            <th style="width: 20%;">Khách hàng</th>
+                            <th style="width: 25%;">Địa chỉ giao hàng</th>
+                            <th style="width: 15%;">Trạng thái</th>
+                            <th style="width: 10%;">Dự kiến giao</th>
+                            <th style="width: 10%;" class="text-center">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var shipment in Model)
+                        {
+                            <tr>
+                                <td>@shipment.shipmentId</td>
+                                <td>@shipment.orderId</td>
+                                <td>@shipment.Order?.Account?.UserProfile?.FirstOrDefault()?.name</td>
+                                <td>@shipment.Order?.shippingAddress</td>
+                                <td>
+                                    @{
+                                        string statusClass = shipment.status == "Đang giao" ? "bg-primary"
+                                                           : shipment.status == "Đã giao" ? "bg-success"
+                                                           : "bg-warning text-dark";
+                                    }
+                                    <span class="badge @statusClass">@shipment.status</span>
+                                </td>
+                                <td>@shipment.estimatedDeliveryDate?.ToString("dd/MM/yyyy")</td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("UpdateStatus", new { id = shipment.shipmentId })" class="btn btn-sm btn-info">Cập nhật</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>

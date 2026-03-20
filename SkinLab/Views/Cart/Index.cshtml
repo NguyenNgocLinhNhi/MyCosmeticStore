@@ -1,0 +1,352 @@
+﻿@using SkinLab.Models.ViewModels
+@model List<SkinLab.Models.ViewModels.CartItemViewModel>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Giỏ Hàng Của Bạn";
+}
+
+<section class="container py-5">
+    <h2 class="section-title text-center mb-4">Giỏ Hàng Của Bạn</h2>
+
+    @* Hiển thị thông báo thành công hoặc thất bại *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (Model != null && Model.Count > 0)
+    {
+        <div class="row">
+
+            <div class="col-lg-8 mb-4">
+                <div class="card shadow-sm cart-table-card">
+                    <div class="card-body p-0">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th scope="col" style="width: 5%;">Chọn</th>
+                                    <th scope="col" style="width: 10%;">Ảnh</th>
+                                    <th scope="col" style="width: 30%;">Sản phẩm</th>
+                                    <th scope="col" style="width: 15%;">Giá</th>
+                                    <th scope="col" style="width: 15%;">Số lượng</th>
+                                    <th scope="col" style="width: 15%;">Tổng</th>
+                                    <th scope="col" style="width: 10%;"></th> @* Cột Xóa *@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr class="cart-item-row @(item.IsOutOfStock ? "table-danger" : "")"
+                                        data-item-id="@item.CartItemId"
+                                        data-quantity="@item.Quantity"
+                                        data-price-value="@item.Price">
+                                        <td>
+                                            <input type="checkbox" class="form-check-input item-select-checkbox"
+                                                   data-id="@item.CartItemId"
+                                                   @(item.IsOutOfStock ? "disabled" : "checked")>
+                                        </td>
+                                        <td>
+                                            <img src="@Url.Content(item.ImageUrl ?? "~/Content/images/placeholder.png")" alt="@item.ProductName" class="img-fluid" style="max-height: 50px;">
+                                        </td>
+                                        <td>
+                                            <a href="@Url.Action("Details", "Store", new { id = item.ProductId })">@item.ProductName</a>
+                                            <p class="small text-muted mb-0">Thương hiệu: @item.BrandName</p>
+                                            @if (item.IsOutOfStock)
+                                            {
+                                                <span class="badge bg-danger">Hết hàng (@item.StockAvailable còn lại)</span>
+                                            }
+                                        </td>
+                                        <td class="item-price" data-price="@item.Price">@string.Format("{0:N0}₫", item.Price)</td>
+                                        <td>
+                                            @* Bổ sung nút +/- cho input *@
+                                            <div class="input-group input-group-sm quantity-control" style="width: 120px;">
+                                                <button class="btn btn-outline-secondary btn-minus" type="button" data-id="@item.CartItemId" data-max="@item.StockAvailable">-</button>
+                                                <input type="number" value="@item.Quantity" class="form-control text-center item-quantity-input"
+                                                       min="1" max="@item.StockAvailable" data-id="@item.CartItemId" readonly>
+                                                <button class="btn btn-outline-secondary btn-plus" type="button" data-id="@item.CartItemId" data-max="@item.StockAvailable">+</button>
+                                            </div>
+                                        </td>
+                                        <td class="item-total-price font-weight-bold" data-price="@item.Price">@string.Format("{0:N0}₫", item.TotalPrice)</td>
+                                        <td>
+                                            @* Nút Xóa (Sử dụng AJAX) *@
+                                            <button type="button" class="btn btn-sm btn-outline-danger btn-remove-ajax" data-id="@item.CartItemId" title="Xóa">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </td>
+
+                                        
+                                    </tr>
+                                  }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <a href="@Url.Action("Products", "Store")" class="btn btn-outline-secondary mt-3">
+                    <i class="fa fa-arrow-left me-2"></i> Tiếp Tục Mua Sắm
+                </a>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm order-summary-card sticky-top" style="top: 100px;">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Tóm Tắt Đơn Hàng</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Tổng tiền hàng (@Model.Count sản phẩm)</span>
+                            <span class="font-weight-bold" id="subtotal-amount">@string.Format("{0:N0}₫", ViewBag.Subtotal)</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Phí vận chuyển</span>
+                            <span class="text-success" id="shipping-fee">Miễn phí</span>
+                        </div>
+
+                        @* KHỐI VOUCHER INPUT VÀ DROPDOWN GỢI Ý *@
+                        <div class="input-group my-3 d-flex flex-column position-relative" id="voucher-input-group-wrapper">
+                            @* <--- Wrapper MỚI *@
+                            <div class="d-flex w-100">
+                                <input type="text" class="form-control" id="voucher-input" placeholder="Mã giảm giá (nếu có)">
+                                <button class="btn btn-sm btn-info text-white" type="button" id="apply-voucher-btn">Áp Dụng</button>
+                            </div>
+
+                            @* KHỐI HIỂN THỊ GỢI Ý *@
+                            <div id="voucher-suggestions" class="list-group w-100 position-absolute"
+                                 style="z-index: 1000; top: 100%; border: 1px solid #ccc; max-height: 200px; overflow-y: auto; display: none;">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between font-weight-bold mt-3 pt-3 border-top">
+                            <h4>Tổng cộng</h4>
+                            <h4 class="text-danger" id="final-total-amount">@string.Format("{0:N0}₫", ViewBag.Subtotal)</h4>
+                        </div>
+
+                        <a href="@Url.Action("Checkout", "Cart")" id="checkout-button"
+                           class="btn btn-custom-primary btn-lg btn-block mt-4 w-100 disabled">
+                            Tiến Hành Thanh Toán
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row text-center empty-cart-section">
+            <div class="col-12">
+
+                <div class="empty-cart-icon mx-auto mb-4">
+                    <img src="@Url.Content("~/Content/images/cart-empty-icon.png")" alt="Giỏ hàng trống" style="max-width: 150px;">
+                </div>
+
+                <h3 class="mb-2 text-danger">"Hổng" có gì trong giỏ hết</h3>
+                <p class="text-muted mb-4">Về trang cửa hàng để chọn mua sản phẩm bạn nhé!</p>
+
+                <a href="@Url.Action("Products", "Store")" class="btn btn-custom-primary btn-lg empty-cart-btn">
+                    Mua sắm ngay thôi
+                </a>
+
+                <h4 class="mt-5 mb-4 text-primary">Có thể bạn sẽ thích:</h4>
+
+                @{ var recommendedProducts = ViewBag.RecommendedProducts as List<SkinLab.Models.DBContext.Product>; }
+                @if (recommendedProducts != null && recommendedProducts.Any())
+                {
+                    <div class="row justify-content-center">
+                        @foreach (var product in recommendedProducts)
+                        {
+                            <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                                @* Cần partial view riêng cho card đề xuất hoặc code logic hiển thị *@
+                                @* @Html.Partial("_ProductCard", product) *@
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</section>
+
+@section scripts {
+    <script>
+        const BASE_URL = '@Url.Content("~/")';
+
+        // --- HÀM TÍNH TOÁN VÀ CẬP NHẬT GIAO DIỆN ---
+        function updateSummary() {
+            let total = 0;
+            let totalSelectedItems = 0;
+            const $checkoutButton = $('#checkout-button');
+
+            // Lặp qua TẤT CẢ các hàng có class 'cart-item-row'
+            $('.cart-item-row').each(function() {
+                const $row = $(this);
+                // CHỈ tính tổng nếu checkbox TÍCH và sản phẩm KHÔNG hết hàng
+                if ($row.find('.item-select-checkbox').is(':checked') && !$row.hasClass('table-danger')) {
+
+                    // Lấy giá trị từ cột tổng tiền (đã được cập nhật qua AJAX)
+                    let priceText = $row.find('.item-total-price').text().replace(/[^0-9]/g, '');
+                    total += parseInt(priceText) || 0;
+                    totalSelectedItems++;
+                }
+            });
+
+            // Giả định phí ship = 0
+            const shippingFee = 0;
+            const finalTotal = total + shippingFee;
+
+            // Cập nhật giao diện Tóm Tắt
+            $('#subtotal-amount').html(finalTotal.toLocaleString('vi-VN') + '&nbsp;₫');
+            $('#final-total-amount').html(finalTotal.toLocaleString('vi-VN') + '&nbsp;₫');
+
+            // Cập nhật số lượng sản phẩm trong tóm tắt
+            $('.order-summary-card span:contains("Tổng tiền hàng")').html(`Tổng tiền hàng (${totalSelectedItems} sản phẩm được chọn)`);
+
+            // Xử lý nút Thanh Toán
+            if (totalSelectedItems > 0) {
+                $checkoutButton.removeClass('disabled');
+                // Cập nhật URL Thanh Toán để chỉ chuyển các CartItemId đã chọn
+                const selectedIds = $('.item-select-checkbox:checked').map(function() {
+                    return $(this).data('id');
+                }).get();
+
+                // Thay đổi link Checkout để Controller biết chỉ thanh toán các ID này
+                // Ví dụ: /Cart/Checkout?items=123,456,789
+                $checkoutButton.attr('href', BASE_URL + 'Cart/Checkout?items=' + selectedIds.join(','));
+
+            } else {
+                $checkoutButton.addClass('disabled');
+                $checkoutButton.attr('href', '#'); // Vô hiệu hóa link
+            }
+        }
+
+        // --- GẮN SỰ KIỆN CHO CHECKBOX ---
+        $(document).on('change', '.item-select-checkbox', function() {
+            updateSummary();
+        });
+
+        // --- GẮN SỰ KIỆN TĂNG/GIẢM (Cập nhật lại updateQuantityAjax để gọi updateSummary) ---
+        // Sửa lại hàm AJAX để sau khi cập nhật số lượng thành công, nó gọi updateSummary
+        function updateQuantityAjax(cartItemId, newQuantity, rowElement) {
+            if (newQuantity < 1) return;
+            const $row = $(rowElement);
+            const $input = $row.find('.item-quantity-input');
+            const oldValue = $row.data('quantity');
+
+            $.ajax({
+                url: BASE_URL + 'Cart/UpdateQuantity',
+                type: 'POST',
+                data: { cartItemId: cartItemId, quantity: newQuantity },
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+
+                        $row.find('.item-total-price').html(response.newTotal);
+                        $row.attr('data-quantity', newQuantity);
+
+                        window.updateCartCount(response.count);
+                        updateSummary(); // <--- GỌI LẠI ĐỂ TÍNH TỔNG MỚI
+
+                    } else {
+                        toastr.error(response.message);
+                        $input.val(oldValue);
+                    }
+                },
+                error: function () {
+                    toastr.error("Lỗi kết nối khi cập nhật số lượng.");
+                    $input.val(oldValue);
+                }
+            });
+        }
+
+        // Sửa lại sự kiện remove AJAX để gọi updateSummary
+        $(document).on('click', '.btn-remove-ajax', function() {
+            // ... (Mã AJAX xóa sản phẩm giữ nguyên) ...
+            // Thay thế dòng updateSummary(); để đảm bảo nó được gọi sau khi xóa khỏi DOM
+
+            const cartItemId = $(this).data('id');
+            const $row = $(`.cart-item-row[data-item-id="${cartItemId}"]`);
+
+            if (confirm("Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?")) {
+                $.ajax({
+                    url: BASE_URL + 'Cart/RemoveItem',
+                    type: 'POST',
+                    data: { id: cartItemId },
+                    success: function (response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            window.updateCartCount(response.count);
+
+                            $row.fadeOut(300, function() {
+                                $(this).remove();
+                                updateSummary(); // <--- GỌI LẠI ĐỂ TÍNH TỔNG MỚI
+
+                                if ($('.cart-item-row').length === 0) {
+                                    window.location.reload();
+                                }
+                            });
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function () {
+                        toastr.error("Lỗi hệ thống khi xóa sản phẩm.");
+                    }
+                });
+            }
+        });
+
+        // Khởi tạo tổng tiền khi trang tải (Dòng cuối cùng của script)
+        updateSummary();
+
+        // --- 2. HÀM HIỂN THỊ VÀ LỌC GỢI Ý ---
+        function renderSuggestions(searchTerm) {
+            $suggestionsBox.empty().hide();
+
+            // SỬA ĐỔI LOGIC LỌC: Hiển thị tất cả mã nếu người dùng chỉ nhấn vào hộp input
+            // (Bỏ qua điều kiện searchTerm.length < 1 nếu muốn thấy gợi ý ngay khi click)
+
+            var filtered = activeVouchers.filter(v =>
+                v.Code.toUpperCase().includes(searchTerm.toUpperCase())
+            );
+
+            if (filtered.length > 0) {
+                filtered.forEach(v => {
+                    // ... (Logic tạo thẻ <a> giữ nguyên) ...
+                    const minAmount = v.MinAmount.toLocaleString('vi-VN');
+                    const item = `
+                <a href="#" class="list-group-item list-group-item-action" 
+                   data-code="${v.Code}" data-min="${v.MinAmount}">
+                    <span class="fw-bold">${v.Code}</span> 
+                    <span class="text-muted small ms-2">(-${v.DiscountPercent}% | Min: ${minAmount}₫)</span>
+                    <p class="text-secondary small mb-0">${v.Description}</p>
+                </a>
+            `;
+                    $suggestionsBox.append(item);
+                });
+                $suggestionsBox.show(); // HIỂN THỊ HỘP GỢI Ý
+            }
+        }
+
+
+        // --- 3. GẮN SỰ KIỆN GÕ PHÍM VÀ CLICK (Sau khi Document Ready) ---
+        $(document).ready(function () {
+            loadActiveVouchers();
+
+            // BẮT SỰ KIỆN GÕ PHÍM VÀ CẢ SỰ KIỆN FOCUS (CLICK)
+            $voucherInput.on('keyup focus', function () {
+                renderSuggestions($(this).val());
+            });
+
+            
+        });
+    </script>
+}

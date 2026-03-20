@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="607327362bcb49108f4a3e1058da4eb6" Name="Diagram1" ZoomLevel="10">
+        <EntityTypeShape EntityType="SkinLab.Models.Account" PointX="0.75" PointY="51.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Account_Tier" PointX="6" PointY="51.75" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.AdminActionLog" PointX="3" PointY="32.125" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Blog" PointX="3" PointY="54.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.BlogCategory" PointX="0.75" PointY="48.875" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Brand" PointX="3" PointY="42.375" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Cart" PointX="3" PointY="35.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.CartItem" PointX="10.5" PointY="54.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Category" PointX="3" PointY="29.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.CostOfGoodsSoldLog" PointX="12.75" PointY="65.125" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.CustomerSurvey" PointX="3" PointY="38.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ChatMessage" PointX="8.25" PointY="71.875" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.DiscountCode" PointX="3" PointY="70.75" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Feedback" PointX="3" PointY="48.875" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ImportReceipt" PointX="9" PointY="50.375" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ImportReceiptDetail" PointX="11.25" PointY="58.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Invoice" PointX="7.5" PointY="88.375" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Lookbook" PointX="3" PointY="64.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.LoyaltyPoint" PointX="3" PointY="74.75" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.LoyaltyTier" PointX="3.75" PointY="45.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Notification" PointX="8.25" PointY="54.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.NotificationPreference" PointX="3" PointY="77.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Order" PointX="5.25" PointY="70.875" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.OrderDetail" PointX="10.5" PointY="67.875" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Payment" PointX="7.5" PointY="91.75" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Product" PointX="5.25" PointY="62.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ProductAttributes" PointX="7.5" PointY="68" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ProductImage" PointX="7.5" PointY="75.875" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ProductRanking" PointX="7.5" PointY="64.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Recommendation" PointX="6" PointY="58.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Referral" PointX="3" PointY="80.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Report" PointX="3" PointY="83.375" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ReturnRequest" PointX="8.5" PointY="60.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Review" PointX="3" PointY="58.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Shipment" PointX="10.5" PointY="71.375" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ShipperProfile" PointX="3" PointY="86.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ShippingCompany" PointX="8.25" PointY="96.125" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.ShippingHistory" PointX="12.75" PointY="72.125" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.StockTransaction" PointX="7.5" PointY="81.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Supplier" PointX="6.75" PointY="44.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.SupportTicket" PointX="3" PointY="89.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.TransactionLog" PointX="3" PointY="93.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.UserBehavior" PointX="6" PointY="54.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.UserProfile" PointX="3" PointY="96.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.VoucherUsageHistory" PointX="6" PointY="48.5" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Warehouse" PointX="3" PointY="100.25" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.Wishlist" PointX="3" PointY="103.625" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.WishlistItem" PointX="7.5" PointY="85" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.vw_CustomerLoyaltySummary" PointX="0.75" PointY="3.75" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.vw_ProductRanking" PointX="2.75" PointY="0.75" Width="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="SkinLab.Models.vw_UserBehaviorSummary" PointX="0.75" PointY="0.75" Width="1.5" IsExpanded="true" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Account_T__accou__1C873BEC" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__AdminActi__admin__345EC57D" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Blog__authorId__690797E6" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Cart__accountId__06CD04F7" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__CustomerS__accou__0E391C95" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ChatMessa__recei__078C1F06" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ChatMessa__sende__0697FACD" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Feedback__accoun__27F8EE98" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ImportRec__staff__4F47C5E3" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Lookbook__create__7755B73D" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__LoyaltyPo__accou__18B6AB08" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Notificat__accou__13F1F5EB" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Notificat__admin__719CDDE7" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Order__accountId__1332DBDC" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Recommend__accou__76969D2E" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Referral__referr__22401542" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Referral__referr__2334397B" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Report__createdB__2CBDA3B5" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ReturnReq__accou__31B762FC" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ReturnReq__proce__32AB8735" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Review__accountI__6D0D32F4" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ShipperPr__accou__4316F928" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__SupportTi__accou__00DF2177" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__SupportTi__staff__01D345B0" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Transacti__accou__308E3499" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__UserBehav__accou__72C60C4A" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__UserProfi__accou__3F466844" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__VoucherUs__accou__2A164134" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Warehouse__manag__498EEC8D" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Wishlist__accoun__7C4F7684" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Account_T__tierI__1D7B6025" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Notificat__blogI__72910220" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Product__brandId__5AEE82B9" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__CartItem__cartId__0A9D95DB" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__CartItem__produc__0B91BA14" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Product__categor__59FA5E80" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__CostOfGoo__order__607251E5" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__CostOfGoo__produ__5F7E2DAC" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ChatMessa__ticke__05A3D694" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Order__discountC__14270015" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__VoucherUs__disco__2B0A656D" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ImportRec__impor__540C7B00" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ImportRec__suppl__4E53A1AA" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ImportRec__produ__55009F39" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Invoice__orderId__2645B050" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Order__assignedS__151B244E" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__OrderDeta__order__19DFD96B" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Payment__orderId__2180FB33" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ReturnReq__order__30C33EC3" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Shipment__orderI__3D2915A8" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__VoucherUs__order__2BFE89A6" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__OrderDeta__produ__1AD3FDA4" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ProductAt__produ__5DCAEF64" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ProductIm__produ__619B8048" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ProductRa__produ__68487DD7" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Recommend__produ__778AC167" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Review__productI__6E01572D" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__StockTran__produ__59C55456" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__UserBehav__produ__73BA3083" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__WishlistI__produ__02084FDA" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__Shipment__shippi__3E1D39E1" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__ShippingH__shipm__41EDCAC5" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__StockTran__wareh__5AB9788F" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.FK__WishlistI__wishl__01142BA1" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.Blog_BlogCategory" />
+        <AssociationConnector ManuallyRouted="false" Association="SkinLab.Models.LookbookProduct" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

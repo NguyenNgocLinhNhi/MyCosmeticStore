@@ -1,0 +1,33 @@
+﻿@model List<SkinLab.Models.ViewModels.OrderDetailItem>
+
+<div class="card shadow-sm">
+    <table class="table table-striped mb-0 align-middle small">
+        <thead class="thead-light">
+            <tr>
+                <th style="width: 50%;">Sản phẩm</th>
+                <th style="width: 15%;">Đơn giá</th>
+                <th style="width: 15%;">Số lượng</th>
+                <th style="width: 20%;" class="text-right">Thành tiền</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <img src="@Url.Content(item.ImageUrl ?? "~/Content/images/placeholder.png")" alt="@item.ProductName" style="max-height: 40px;" class="me-3 rounded">
+                            <div>
+                                <strong>@item.ProductName</strong>
+                                <p class="small text-muted mb-0">Thương hiệu: @item.BrandName</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td>@string.Format("{0:N0}₫", item.UnitPrice)</td>
+                    <td>@item.Quantity</td>
+                    <td class="text-right font-weight-bold">@string.Format("{0:N0}₫", item.LineTotal)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

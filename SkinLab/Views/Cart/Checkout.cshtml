@@ -1,0 +1,119 @@
+﻿@model SkinLab.Models.ViewModels.OrderViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Thanh Toán Đơn Hàng";
+}
+
+<section class="container py-5">
+    <h2 class="section-title text-center mb-5">Xác Nhận Thanh Toán</h2>
+
+    <div class="row g-5">
+
+        <div class="col-lg-8">
+            <h4 class="mb-4 text-primary"><i class="fa fa-map-marker me-2"></i> Địa Chỉ Giao Hàng</h4>
+            <div class="card p-3 mb-5 shadow-sm">
+                <p class="font-weight-bold mb-1">Người nhận: @Model.CustomerName</p>
+                <p class="mb-1">Điện thoại: @Model.CustomerPhone</p>
+                <p class="mb-1">Địa chỉ: @Model.ShippingAddress</p>
+                <p class="mb-0 text-muted small">
+                    <a href="@Url.Action("Profile", "Account")">Thay đổi thông tin hồ sơ</a>
+                </p>
+            </div>
+
+            <h4 class="mb-4 text-primary"><i class="fa fa-credit-card me-2"></i> Phương Thức Thanh Toán</h4>
+            <div class="card p-4 shadow-sm">
+
+                @* Dùng form để có thể lấy giá trị PaymentMethod dễ dàng *@
+                @using (Html.BeginForm("ProcessOrder", "Cart", FormMethod.Post, new { id = "payment-form" }))
+                {
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="COD" checked>
+                        <label class="form-check-label" for="cod">Thanh toán khi nhận hàng (COD)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentMethod" id="e_wallet" value="EWallet" disabled>
+                        <label class="form-check-label" for="e_wallet">Thẻ/Ví điện tử (Chưa hỗ trợ)</label>
+                    </div>
+
+                    @* Hidden field để truyền data cần thiết cho ProcessOrder nếu cần (tùy thuộc vào logic controller) *@
+                    @* Ví dụ: items đã chọn (nếu chưa lưu trong session) *@
+                    @* @Html.Hidden("selectedItems", string.Join(",", Model.Items.Select(i => i.CartItemId))) *@
+                }
+            </div>
+
+            <h4 class="mt-5 mb-4 text-primary"><i class="fa fa-cube me-2"></i> Chi Tiết Sản Phẩm (@Model.Items.Count() sản phẩm)</h4>
+            @Html.Partial("_CheckoutProductList", Model.Items)
+
+        </div>
+
+        <div class="col-lg-4">
+            <div class="p-4 border rounded shadow-lg sticky-top" style="top: 100px;">
+                <h5 class="mb-4">Tổng Kết Đơn Hàng</h5>
+
+                <ul class="list-unstyled small mb-4">
+                    <li class="d-flex justify-content-between mb-2">
+                        <span>Tổng tiền hàng</span>
+                        <span>@string.Format("{0:N0}₫", Model.Subtotal)</span>
+                    </li>
+                    <li class="d-flex justify-content-between mb-2">
+                        <span>Phí vận chuyển</span>
+                        <span>@string.Format("{0:N0}₫", Model.ShippingFee)</span>
+                    </li>
+                    <li class="d-flex justify-content-between border-top pt-3 font-weight-bold h4">
+                        <span>Thành Tiền</span>
+                        <span class="text-danger">@string.Format("{0:N0}₫", Model.FinalTotal)</span>
+                    </li>
+                </ul>
+
+                @* Nút Đặt hàng (Kích hoạt AJAX Submit) *@
+                <button id="btn-place-order" class="btn btn-success btn-lg btn-block w-100 mt-3">
+                    <i class="fa fa-lock me-2"></i> ĐẶT HÀNG
+                </button>
+
+                <p class="small text-muted text-center mt-2">Bằng cách đặt hàng, bạn đồng ý với các điều khoản của chúng tôi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        const BASE_URL = '@Url.Content("~/")';
+
+        $('#btn-place-order').click(function() {
+            if (confirm("Xác nhận thông tin chính xác và tiến hành đặt hàng?")) {
+
+                // Lấy phương thức thanh toán đã chọn
+                const paymentMethod = $('input[name="paymentMethod"]:checked').val();
+
+                // Thu thập các ID của sản phẩm trong đơn hàng (Dùng để xác nhận trên Server)
+                const itemIds = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.Items.Select(i => i.CartItemId)));
+
+                // Tạm thời sử dụng AJAX POST với data tối thiểu
+                $.ajax({
+                    url: BASE_URL + 'Cart/ProcessOrder',
+                    type: 'POST',
+                    data: {
+                        paymentMethod: paymentMethod,
+                        selectedItems: itemIds // Mảng các CartItemId
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            toastr.success(response.message);
+                            // Chuyển hướng đến trang xác nhận/chi tiết đơn hàng
+                            setTimeout(function() {
+                                // Giả định có OrderDetails Action
+                                window.location.href = '@Url.Action("OrderDetails", "Account", new { id = "ORDER_ID_PLACEHOLDER" })'.replace("ORDER_ID_PLACEHOLDER", response.orderId);
+                            }, 1000);
+                        } else {
+                            toastr.error(response.message);
+                        }
+                    },
+                    error: function() {
+                        toastr.error("Lỗi kết nối khi gửi đơn hàng.");
+                    }
+                });
+            }
+        });
+    </script>
+}

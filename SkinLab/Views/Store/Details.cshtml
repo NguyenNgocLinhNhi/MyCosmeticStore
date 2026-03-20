@@ -1,0 +1,168 @@
+﻿@model SkinLab.Models.DBContext.Product
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = Model.name;
+}
+
+<section class="container py-5">
+    <div class="row">
+
+        <div class="col-lg-6 mb-4 ">
+            @* Hiển thị ảnh chính *@
+            <img src="@Url.Content(Model.imageUrl ?? "~/Content/images/placeholder.png")"
+                 alt="@Model.name" class="img-fluid rounded shadow-sm w-100 mb-3" style="max-height: 500px; object-fit: cover;">
+
+            @* Thumbnail Gallery (Cần logic hiển thị) *@
+        </div>
+
+        <div class="col-lg-6 mb-4 mt-4 mt-lg-0">
+            <p class="product-brand text-muted mb-1">Thương hiệu: <span class="font-weight-bold">@Model.Brand.brandName</span></p>
+            <h1 class="mb-3" style="font-size: 2rem;">
+                @{ string originalName = Model.name;
+                                string cleanedName = originalName;
+
+                                if (originalName.StartsWith("Sản phẩm 1 - "))
+                                {
+                                    cleanedName = originalName.Substring("Sản phẩm 1 - ".Length);
+                                }
+                                @cleanedName 
+                }
+            </h1>
+
+            @* Đánh giá và SKU *@
+            <div class="d-flex align-items-center mb-3">
+                <div class="rating me-3">
+                    @* Giả định logic hiển thị rating *@
+                    <i class="fa fa-star text-warning"></i>
+                    <span class="text-muted small ms-2">(4.5/5 - @Model.Review.Count đánh giá)</span>
+                </div>
+                <span class="text-muted small">| Loại: @Model.Category.name</span>
+            </div>
+
+            @* Giá *@
+            <div class="d-flex align-items-center mb-4">
+                <h3 class="current-price me-3">@string.Format("{0:N0}₫", Model.price)</h3>
+                @if (Model.costPrice.HasValue && Model.costPrice.Value > Model.price)
+                {
+                    <span class="old-price">@string.Format("{0:N0}₫", Model.costPrice.Value)</span>
+                }
+            </div>
+
+            @* Mô tả ngắn *@
+            <p class="text-muted">@(Model.description.Length > 200 ? Model.description.Substring(0, 200) + "..." : Model.description) </p>
+
+            <hr class="my-4" />
+
+            @* Form chọn số lượng và nút mua hàng *@
+            <div class="d-flex align-items-center mb-4" style="gap: 25px;">
+                <label for="quantity-input" class="fw-bold">Số lượng:</label>
+
+                <div class="quantity-control"
+                     style="display: flex; flex-direction: row; align-items: center; gap: 6px;">
+                    <button type="button" class="btn btn-outline-secondary" id="btn-minus"
+                            style="width: 36px; height: 36px; line-height: 1;">
+                        −
+                    </button>
+                    <input type="text" id="quantity-input" class="form-control text-center"
+                           value="1" min="1" max="@Model.stock" readonly
+                           style="width: 60px; height: 36px;">
+                    <button type="button" class="btn btn-outline-secondary" id="btn-plus"
+                            style="width: 36px; height: 36px; line-height: 1;">
+                        +
+                    </button>
+                </div>
+
+                <button type="button" id="btn-details-add-cart"
+                        data-product-id="@Model.productId"
+                        class="btn btn-primary btn-lg px-4">
+                    <i class="fa fa-shopping-cart me-2"></i> Thêm vào giỏ
+                </button>
+            </div>
+
+            @* Thông tin tồn kho *@
+            <p class="text-success small"><i class="fa fa-check-circle me-1"></i> Còn hàng: @Model.stock sản phẩm</p>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="productTabs" role="tablist">
+                <li class="nav-item"><a class="nav-link active" id="desc-tab" data-toggle="tab" href="#description" role="tab">Mô tả Chi tiết</a></li>
+                <li class="nav-item"><a class="nav-link" id="review-tab" data-toggle="tab" href="#reviews" role="tab">Đánh giá (@Model.Review.Count)</a></li>
+            </ul>
+            <div class="tab-content border border-top-0 p-4" id="productTabsContent">
+
+                <div class="tab-pane fade show active" id="description" role="tabpanel">
+                    @Html.Raw(Model.description)
+                </div>
+
+                <div class="tab-pane fade" id="reviews" role="tabpanel">
+                    @Html.Partial("_ProductReviews", Model.Review)
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            // Logic điều chỉnh số lượng
+            $('#btn-plus').click(function () {
+                var input = $('#quantity-input');
+                var max = parseInt(input.attr('max'));
+                var currentVal = parseInt(input.val());
+                if (currentVal < max) {
+                    input.val(currentVal + 1);
+                }
+            });
+
+            $('#btn-minus').click(function () {
+                var input = $('#quantity-input');
+                var currentVal = parseInt(input.val());
+                if (currentVal > 1) {
+                    input.val(currentVal - 1);
+                }
+            });
+
+            // Logic Add to Cart từ trang chi tiết
+            $('#btn-details-add-cart').click(function () {
+                const productId = $(this).data('product-id');
+                const quantity = parseInt($('#quantity-input').val());
+
+                // Sử dụng hàm handleAddToCart đã định nghĩa ở Products.cshtml
+                handleAddToCart(productId, quantity);
+            });
+        });
+
+        // Hàm xử lý AJAX Add to Cart (dùng cho cả lưới và trang chi tiết)
+        function handleAddToCart(productId, quantity) {
+             if (!'@User.Identity.IsAuthenticated'.toLowerCase() === 'true') {
+                toastr.warning("Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng.");
+                window.location.href = '@Url.Action("Login", "Account")';
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("AddToCart", "Store")',
+                type: 'POST',
+                data: {
+                    productId: productId,
+                    quantity: quantity
+                },
+                success: function (response) {
+                    if (response.success) {
+                        toastr.success(response.message);
+                        window.updateCartCount(response.count);
+                    } else {
+                        toastr.error(response.message);
+                    }
+                },
+                error: function () {
+                    toastr.error("Có lỗi xảy ra khi xử lý yêu cầu.");
+                }
+            });
+        }
+    </script>
+}

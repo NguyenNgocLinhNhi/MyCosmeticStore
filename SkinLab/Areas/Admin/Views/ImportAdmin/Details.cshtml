@@ -1,0 +1,78 @@
+﻿@model SkinLab.Models.DBContext.ImportReceipt
+@{
+    ViewBag.Title = "Chi tiết Phiếu nhập #" + Model.importId;
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Chi tiết Phiếu nhập kho #@Model.importId</h2>
+    <hr />
+
+    <div class="card shadow-sm p-4 mb-5">
+        <h4 class="fw-bold text-primary mb-3">Thông tin chung</h4>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Nhà cung cấp:</label>
+                <p class="form-control-static form-control bg-light">@Model.Supplier.supplierName</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Ngày nhập:</label>
+                <p class="form-control-static form-control bg-light">@Model.importDate?.ToString("dd/MM/yyyy HH:mm")</p>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Nhân viên tạo:</label>
+                <p class="form-control-static form-control bg-light">@(Model.Account.UserProfile.FirstOrDefault()?.name ?? Model.Account.username)</p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-semibold">Ghi chú:</label>
+            <p class="form-control-static form-control bg-light" style="min-height: 50px;">Model.note</p>
+        </div>
+
+        <h4 class="fw-bold text-primary mt-4 mb-3 border-top pt-3">Chi tiết Sản phẩm</h4>
+
+        <table class="table table-bordered mb-4">
+            <thead>
+            </thead>
+            <tbody>
+                @{int stt = 1;}
+                @if (Model.ImportReceiptDetail != null)
+                {
+                    foreach (var detail in Model.ImportReceiptDetail)
+                    {
+                        <tr>
+                            <td>@(stt++)</td>
+                            <td>@detail.Product.name</td>
+                            <td>@detail.quantity</td>
+
+                            <td>
+                                @(detail.unitCost.HasValue ? detail.unitCost.Value.ToString("N0") : "0") VNĐ
+                            </td>
+
+                            <td>
+                                @{
+                                    decimal quantityValue = detail.quantity;
+                                    decimal unitCostValue = detail.unitCost ?? 0;
+                                    decimal rowTotal = quantityValue * unitCostValue;
+                                }
+                                @rowTotal.ToString("N0") VNĐ
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-end align-items-center mt-3 p-3 bg-light rounded border">
+            <h4 class="fw-bold text-dark mb-0">Tổng tiền phiếu nhập:</h4>
+            <h3 class="fw-bold text-danger mb-0">@Model.totalAmount?.ToString("N0") VNĐ</h3>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 pt-4 border-top mt-4">
+            <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại Danh sách</a>
+            <a href="@Url.Action("Edit", new { id = Model.importId })" class="btn btn-primary">Chỉnh sửa</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,111 @@
+﻿@model List<SkinLab.Models.ViewModels.OrderVM>
+@{
+    // Dữ liệu khách hàng được lấy từ ViewBag
+    SkinLab.Models.ViewModels.AccountVM customer = ViewBag.Customer;
+    decimal totalRevenue = ViewBag.TotalRevenue;
+
+    ViewBag.Title = "Lịch sử mua hàng - " + customer.CustomerName;
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Lịch sử mua hàng - @customer.CustomerName</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <h4 class="fw-bold text-dark mb-3">Thông tin tổng quát:</h4>
+            <div class="alert alert-info p-3 mb-4">
+                <p class="mb-1"><strong>Khách hàng:</strong> @customer.CustomerName (@customer.email)</p>
+                <p class="mb-1"><strong>Tổng số đơn hàng:</strong> @Model.Count</p>
+                <p class="mb-0"><strong>Tổng doanh thu (Đã giao/Thanh toán):</strong> <span class="fw-bold text-success">@totalRevenue.ToString("N0") VNĐ</span></p>
+            </div>
+
+            <h4 class="fw-bold text-dark mb-3">Danh sách đơn hàng:</h4>
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%;">STT</th>
+                                <th style="width: 15%;">Mã đơn hàng</th>
+                                <th style="width: 15%;">Ngày đặt</th>
+                                <th style="width: 25%;">Sản phẩm tiêu biểu</th>
+                                <th style="width: 15%;">Tổng tiền</th>
+                                <th style="width: 15%;">Trạng thái</th>
+                                <th style="width: 10%;">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{int stt = 1;}
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@(stt++)</td>
+                                    <td>@item.orderId</td>
+
+                                    <td>
+                                        @{
+                                            if (item.createdAt.HasValue)
+                                            {
+                                                // Đảm bảo hiển thị cả ngày, giờ, phút, giây như trong ảnh lỗi
+                                                @item.createdAt.Value.ToString("dd/MM/yyyy HH:mm:ss")
+                                            }
+                                            else
+                                            {
+                                                @:N/A
+                                            }
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @{
+                                            // Hiển thị tên sản phẩm đầu tiên và đếm số lượng còn lại
+                                            string productInfo = item.Details != null && item.Details.Any()
+                                                               ? item.Details.First().ProductName + (item.Details.Count > 1 ? $" (+{item.Details.Count - 1})" : "")
+                                                               : "Không có sản phẩm";
+                                        }
+                                        @productInfo
+                                    </td>
+                                    <td>@(item.totalAmount.HasValue ? item.totalAmount.Value.ToString("N0") + " VNĐ" : "0 VNĐ")</td>
+                                    <td>
+                                        @{
+                                            // Logic xác định màu sắc trạng thái
+                                            string statusClass = "bg-secondary";
+                                            string statusLower = item.status.ToLower();
+
+                                            if (statusLower.Contains("đã giao hàng"))
+                                            {
+                                                statusClass = "bg-success";
+                                            }
+                                            else if (statusLower.Contains("đang giao hàng"))
+                                            {
+                                                statusClass = "bg-primary";
+                                            }
+                                            else if (statusLower.Contains("chờ xử lý") || statusLower.Contains("xác nhận"))
+                                            {
+                                                statusClass = "bg-info";
+                                            }
+                                            else if (statusLower.Contains("hủy"))
+                                            {
+                                                statusClass = "bg-danger";
+                                            }
+                                        }
+                                        <span class="badge @statusClass">@item.status</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="@Url.Action("Details", "OrderAdmin", new { id = item.orderId })" class="btn btn-sm btn-secondary">Xem</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+                <a href="@Url.Action("Index", "AccountAdmin")" class="btn btn-secondary me-2">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,77 @@
+﻿@model SkinLab.Models.ViewModels.BlogVM
+@{
+    ViewBag.Title = "Chỉnh sửa Blog - " + Model.title;
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+    List<SkinLab.Models.DBContext.BlogCategory> categories = ViewBag.BlogCategories as List<SkinLab.Models.DBContext.BlogCategory>;}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Chỉnh sửa bài Blog</h2>
+    <hr />
+
+    @using (Html.BeginForm("Edit", "BlogAdmin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.blogId)
+
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="card shadow-sm p-4">
+                    <h3 class="card-title fw-bold text-primary mb-4">Chỉnh sửa nội dung</h3>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tiêu đề blog</label>
+                        @Html.TextBoxFor(m => m.title, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.title, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nội dung (Content)</label>
+                        @Html.TextAreaFor(m => m.content, new { @class = "form-control", rows = 10 })
+                        @Html.ValidationMessageFor(m => m.content, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Link Hình ảnh đại diện (URL)</label>
+                        @Html.TextBoxFor(m => m.imageUrl, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(m => m.imageUrl, "", new { @class = "text-danger" })
+                    </div>
+
+                    <h4 class="fw-bold text-dark mb-3">Cập nhật Danh mục</h4>
+                    <div class="p-3 border rounded mb-4">
+                        @if (categories != null)
+                        {
+                            foreach (var cat in categories)
+                            {
+                                // Kiểm tra xem danh mục này có trong danh sách đã chọn không
+                                bool isChecked = Model.SelectedCategoryIds?.Contains(cat.blogCategoryId) ?? false;
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="selectedCategories" value="@cat.blogCategoryId" id="cat_@cat.blogCategoryId" @(isChecked ? "checked" : "")>
+                                    <label class="form-check-label" for="cat_@cat.blogCategoryId">
+                                        @cat.name
+                                    </label>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <a href="@Url.Action("Details", new { id = Model.blogId })" class="btn btn-secondary">Hủy</a>
+                        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card shadow-sm p-3 border-primary">
+                    <h3 class="card-title text-center fw-bold mb-3 text-primary">
+                        [Ảnh hiện tại]
+                    </h3>
+                    <div class="text-center" style="min-height: 300px;">
+                        <img src="@(Model.imageUrl ?? "https://via.placeholder.com/400x300.png?text=Current+Image")" alt="Ảnh Blog hiện tại" class="img-fluid rounded">
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

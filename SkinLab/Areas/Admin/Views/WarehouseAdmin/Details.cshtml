@@ -1,0 +1,46 @@
+﻿@model SkinLab.Models.Warehouse
+
+@{
+    ViewBag.Title = "Chi Tiết Kho Hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml"; // Giả định layout admin của bạn
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-info-circle"></i> Chi Tiết Kho Hàng</h2>
+        <hr />
+    </div>
+</div>
+
+<div>
+    <h4>**@Html.DisplayFor(model => model.warehouseName)**</h4>
+    <hr />
+    <dl class="dl-horizontal">
+
+        <dt>@Html.DisplayNameFor(model => model.warehouseName)</dt>
+        <dd>@Html.DisplayFor(model => model.warehouseName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.warehouseName)</dt>
+        <dd>@Html.DisplayFor(model => model.warehouseName)</dd>
+
+        <dt>Quản lý Kho</dt>
+        <dd>
+            @{
+                // Hiển thị tên đầy đủ hoặc username của người quản lý
+                var managerName = Model.Account?.UserProfile?.fullName ?? Model.Account?.username ?? "Chưa gán";
+            }
+            **@managerName**
+            <span class="badge badge-info">ID: @Html.DisplayFor(model => model.managerId)</span>
+        </dd>
+
+    </dl>
+</div>
+
+<p class="mt-4">
+    <a href="@Url.Action("Edit", new { id = Model.warehouseId })" class="btn btn-warning">
+        <i class="fas fa-edit"></i> Chỉnh Sửa
+    </a>
+    <a href="@Url.Action("Index")" class="btn btn-secondary ml-2">
+        <i class="fas fa-undo"></i> Quay lại Danh sách
+    </a>
+</p>

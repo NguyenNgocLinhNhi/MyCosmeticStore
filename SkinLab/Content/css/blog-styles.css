@@ -1,0 +1,284 @@
+﻿/* ========================================================= */
+/* STYLE CHO TRANG BLOG (ĐÃ TỐI ƯU HÓA CHO BỐ CỤC 1 CỘT) */
+/* ========================================================= */
+
+/* --- TIÊU ĐỀ VÀ INTRO --- */
+.blog-main-title {
+    color: #1231A6 !important;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.blog-slogan {
+    font-size: 28px;
+    color: #555;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.4;
+    text-align: center !important;
+}
+
+/* --- BANNER CHÍNH --- */
+.blog-featured-banner {
+    max-width: 900px;
+    margin: 0 auto 30px auto;
+}
+
+.blog-main-content .row {
+    line-height: 0; /* Quan trọng: Xóa chiều cao dòng mặc định */
+}
+
+.blog-banner-wrapper {
+    /* Đảm bảo khối này là khối block và không có padding thừa */
+    display: block;
+    padding: 0;
+    margin: 0;
+}
+
+    .blog-banner-wrapper img {
+        /* Bắt buộc: Loại bỏ khoảng trắng do inline/inline-block gây ra */
+        display: block;
+        max-width: 100%;
+        height: auto; /* Giữ tỷ lệ khung hình */
+    }
+
+.main-blog-banner {
+    background-color: #f7f9fc !important;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+.featured-img-full {
+    max-height: 400px;
+    object-fit: contain;
+    width: 100%;
+    display: block;
+}
+
+
+/* --- CÁC ĐIỂM NHẤN CHÍNH (BULLET POINTS - 1 CỘT) --- */
+.bullet-points-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.review-point-col-wrapper {
+    /* Khối bọc 10 cột, không cần padding vì đã có từ .container */
+    padding: 0;
+}
+
+/* Khối riêng lẻ (Cấp ẩm, Mua sắm) */
+.review-point-block {
+    margin-bottom: 30px;
+}
+
+
+/* Tiêu đề chính của khối (Cấp ẩm nhanh, Trải nghiệm mua sắm) */
+.point-main-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1231A6;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+}
+
+/* Đoạn văn mô tả chính & Trích dẫn */
+.point-text-main {
+    font-size: 16px !important;
+    color: #4a4a4a;
+    line-height: 1.6;
+    margin-bottom: 5px !important;
+}
+
+.point-quote {
+    font-size: 16px !important;
+    color: #4a4a4a;
+    font-style: italic;
+    line-height: 1.6;
+    border-left: 3px solid #1231A6;
+    padding-left: 10px;
+    margin-left: 15px !important;
+    margin-bottom: 15px !important;
+}
+
+/* Danh sách điểm nổi bật (ul) */
+.review-summary {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 5px;
+}
+
+    .review-summary li {
+        font-size: 16px !important;
+        color: #333 !important;
+        line-height: 1.6;
+        margin-bottom: 5px;
+    }
+
+        /* Icon Check (fa-check-circle) trong danh sách */
+        .review-summary li .fa-check-circle {
+            color: #28a745 !important; /* Màu xanh lá cây (Success color) */
+            font-size: 14px;
+        }
+
+
+/* --- KHỐI BÀI VIẾT ĐÁNH GIÁ & REVIEW CHI TIẾT --- */
+
+/* Khối chính (đảm bảo căn giữa) */
+.customer-experience-section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+/* --- ẢNH REVIEW CHI TIẾT (2 ảnh nằm ngang) --- */
+.review-images-row {
+    max-width: 900px; /* Chiều rộng cho hàng ảnh */
+    margin: 0 auto 30px auto !important;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* THÊM QUY TẮC CẮT ẢNH CHO CÁC CỘT CHỨA (col-md-5) */
+.review-images-row > div {
+    /* Quan trọng: Cắt ảnh nếu nó tràn ra khỏi cột */
+    overflow: hidden !important;
+}
+
+.review-image-frame {
+    height: 300px; /* Khung cố định 300px */
+    overflow: hidden !important; /* Cắt phần tràn */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Đảm bảo có màu nền và bo viền */
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.review-detail-img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    width: auto !important;
+    height: auto !important;
+    display: block;
+}
+
+
+/* Text "Khách hàng nói gì?" và "Kết luận" */
+.review-text-block {
+    max-width: 900px;
+    padding: 0 15px;
+}
+
+.customer-quotes li {
+    font-size: 16px;
+    color: #333;
+}
+
+    .customer-quotes li .fa-dot-circle-o {
+        color: #1231A6 !important;
+    }
+
+.review-conclusion {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.7;
+    margin-top: 15px;
+    text-align: left !important; /* CĂN TRÁI CHO ĐOẠN KẾT LUẬN */
+}
+
+/* --- ICON MỚI (Vàng cho tiêu đề phụ) --- */
+.point-main-heading .fa-tint,
+.point-main-heading .fa-shopping-cart,
+.point-main-heading .fa-handshake-o,
+.point-main-heading .fa-comments,
+.point-main-heading .fa-lightbulb-o
+.point-main-heading .fa-handshake-o,
+.point-main-heading .fa-comments,
+.point-main-heading .fa-lightbulb-o {
+    color: #ffc107 !important; /* Màu vàng (warning) cho icon phụ */
+}
+
+/* ======================================= */
+/* STYLE CHO CẨM NANG LÀM ĐẸP (GUIDE SECTION) */
+/* ======================================= */
+
+.blog-guide-section {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.guide-main-title {
+    /* Màu thống nhất và căn trái */
+    color: #1231A6;
+    font-size: 30px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.guide-card {
+    /* Đảm bảo thẻ có khoảng cách */
+    height: 100%;
+    text-align: left !important;
+}
+
+.guide-img-container {
+    /* Tạo khung viền xanh nổi bật cho ảnh */
+    border: 3px solid #1231A6;
+    overflow: hidden !important;
+    height: 200px !important; /* Chiều cao cố định cho khung ảnh */
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: 8px; /* Thêm bo góc cho khung */
+}
+
+.guide-img-wrapper-safe {
+    /* Đảm bảo khối này không thể vượt quá 100% của khối cha (guide-img-container) */
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden; /* CẮT BỎ nếu ảnh vật lý cố gắng tràn ra */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guide-img {
+    /* Đảm bảo ảnh lấp đầy khung */
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    display: block;
+    transition: transform 0.3s ease;
+    min-width: 100% !important;
+    min-height: 100% !important;
+}
+
+.guide-img-container:hover .guide-img {
+    transform: scale(1.05); /* Hiệu ứng zoom nhẹ khi hover */
+}
+
+.guide-title {
+    /* Tiêu đề bài viết */
+    font-size: 16px;
+    color: #1231A6;
+    margin-bottom: 5px;
+    margin-top: 10px;
+    text-align: left !important;
+}
+
+.guide-author {
+    /* Thông tin tác giả */
+    font-size: 14px;
+    color: #666;
+    text-align: left !important;
+    margin-top: 5px;
+}

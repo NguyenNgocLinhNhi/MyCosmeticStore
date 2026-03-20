@@ -1,0 +1,45 @@
+﻿@model SkinLab.Models.Shipment
+@{
+    ViewBag.Title = "Cập nhật trạng thái lô hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Cập nhật trạng thái lô hàng</h2>
+    <hr />
+
+    @using (Html.BeginForm("UpdateStatus", "Shipper", FormMethod.Post, new { @class = "row" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.shipmentId)
+        @Html.HiddenFor(m => m.orderId)
+        @Html.HiddenFor(m => m.shipperId)
+
+        <div class="col-lg-6 offset-lg-3">
+            <div class="card shadow-sm p-4">
+                <h3 class="card-title fw-bold text-primary mb-4">Lô hàng: #@Model.shipmentId (Đơn hàng #@Model.orderId)</h3>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Địa chỉ giao hàng:</label>
+                    <p class="form-control-static form-control bg-light">@Model.Order.shippingAddress</p>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Trạng thái hiện tại:</label>
+                    <p class="form-control-static form-control bg-warning text-dark fw-bold">@Model.status</p>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Cập nhật trạng thái:</label>
+                    @Html.DropDownListFor(m => m.status, (SelectList)ViewBag.StatusList, new { @class = "form-select" })
+                    @Html.ValidationMessageFor(m => m.status, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-primary">Xác nhận cập nhật</button>
+                </div>
+            </div>
+        </div>
+    }
+</div>

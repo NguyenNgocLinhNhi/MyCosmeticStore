@@ -1,0 +1,131 @@
+﻿@using SkinLab.Models.ViewModels
+@model UserProfileViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Chỉnh Sửa Hồ Sơ";
+}
+
+<section class="container py-5">
+
+    @* SỬA LỖI 1: Căn giữa toàn bộ card trên trang *@
+    <div class="row ">
+        <div class="col-lg-15 mx-auto">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4 p-md-5">
+
+                    <h2 class="text-center mb-5 text-dark" style="font-weight: 700;">Chỉnh Sửa Hồ Sơ Cá Nhân</h2>
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success">@TempData["Success"]</div>
+                    }
+
+                    @using (Html.BeginForm("Profile", "Account", FormMethod.Post, new { @class = "row g-4", enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="col-12">
+                                @Html.ValidationSummary(false, "Vui lòng kiểm tra lại các lỗi sau:", new { @class = "alert alert-danger" })
+                            </div>
+                        }
+
+                        <div class="col-12 row g-5 align-items-start">
+                            @* Dùng g-5 và align-items-start *@
+
+                            <div class="col-md-7">
+                                <div class="row g-4">
+                                    @* Giữ g-4 cho khoảng cách đều giữa các trường input *@
+
+                                    <div class="col-12 mb-3"><h5 class="text-primary" style="font-weight: 700;">Thông Tin Cơ Bản</h5></div>
+
+                                    @* Hàng 1: HỌ TÊN và EMAIL *@
+                                    <div class="col-md-6 mb-3">
+                                        @* Thêm mb-3 *@
+                                        @Html.LabelFor(m => m.Name, new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.Name, new { @class = "form-control", @placeholder = "Họ tên" })
+                                        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        @* Thêm mb-3 *@
+                                        @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder = "Email" })
+                                        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    @* Hàng 2: ĐIỆN THOẠI và NGÀY SINH *@
+                                    <div class="col-md-6 mb-3">
+                                        @* Thêm mb-3 *@
+                                        @Html.LabelFor(m => m.Phone, new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.Phone, new { @class = "form-control", @placeholder = "Số điện thoại" })
+                                        @Html.ValidationMessageFor(m => m.Phone, "", new { @class = "text-danger" })
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        @* Thêm mb-3 *@
+                                        @Html.LabelFor(m => m.BirthDate, new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.BirthDate, new { @class = "form-control", @type = "date" })
+                                        @Html.ValidationMessageFor(m => m.BirthDate, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    @* Hàng 3: ĐỊA CHỈ (Toàn bộ chiều rộng) *@
+                                    <div class="col-12 mb-4">
+                                        @* Thêm mb-4 *@
+                                        @Html.LabelFor(m => m.Address, new { @class = "form-label" })
+                                        @Html.TextBoxFor(m => m.Address, new { @class = "form-control", @placeholder = "Địa chỉ chi tiết" })
+                                    </div>
+
+                                    <div class="col-12 my-3"><hr class="my-0" /></div> @* Dùng my-3 cho khoảng cách trên/dưới *@
+
+                                    <div class="col-12 mb-3">
+                                        <h5 class="text-primary" style="font-weight: 700;">Đổi Mật Khẩu (Bỏ trống nếu không muốn đổi)</h5>
+                                    </div>
+
+                                    <div class="col-md-6 mb-4">
+                                        @* Thêm mb-4 *@
+                                        @Html.LabelFor(m => m.NewPassword, new { @class = "form-label" })
+                                        @Html.PasswordFor(m => m.NewPassword, new { @class = "form-control", @placeholder = "Mật khẩu mới (ít nhất 6 ký tự)" })
+                                        @Html.ValidationMessageFor(m => m.NewPassword, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <div class="col-md-6"></div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-5 text-center order-1 order-md-2 d-flex flex-column align-items-center">
+
+                                <h5 class="text-primary mb-4 mt-5" style="font-weight: 700;">Ảnh Đại Diện</h5> @* Dùng mt-5 để căn chỉnh tương đối *@
+
+                                <div class="avatar-upload-wrapper position-relative d-inline-block">
+                                    @* ... Mã hiển thị và chọn Avatar ... *@
+                                    <img src="@Url.Content(Model.CurrentAvatarUrl ?? "~/Content/images/placeholder-avatar.png")"
+                                         alt="Ảnh đại diện"
+                                         class="rounded-circle avatar-xl shadow-sm" id="avatarPreview">
+
+                                    @Html.TextBoxFor(m => m.AvatarFile, new { @type = "file", id = "avatarInput", accept = "image/*", style = "display: none;" })
+
+                                    <button type="button" id="editAvatarBtn" class="btn btn-sm btn-edit-avatar" title="Chỉnh sửa ảnh đại diện">
+                                        <i class="fa fa-camera"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-end pt-4 mt-4 border-top">
+
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary btn-lg px-5 me-3">
+                                <i class="fa fa-arrow-left me-2"></i> Quay Lại
+                            </a>
+
+                            <button type="submit" class="btn btn-success btn-lg px-5">
+                                <i class="fa fa-save me-2"></i> Lưu Thay Đổi
+                            </button>
+                        </div>
+
+                     }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

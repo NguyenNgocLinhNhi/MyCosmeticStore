@@ -1,0 +1,51 @@
+﻿@model SkinLab.Models.DBContext.Product
+@{ // Cắt bỏ phần trước dấu '-' nếu tồn tại
+   string displayName = Model.name.Contains(" - ")
+       ? Model.name.Substring(Model.name.IndexOf(" - ") + 3)
+       : Model.name;
+
+   // Sử dụng imageUrl từ CSDL/Google Search (đã cập nhật trong Controller)
+   string imageUrl = !string.IsNullOrEmpty(Model.imageUrl) ? Model.imageUrl : Url.Content("~/Content/images/placeholder.png"); }
+
+<div class="col-lg-4 col-md-6 col-sm-6 mb-4">
+    <div class="product-card">
+        @if (Model.price < Model.costPrice)
+        {
+            <span class="product-badge badge-sale">SALE</span>
+        }
+
+        <div class="text-center mb-3">
+            @* Dùng imageUrl đã được Controller xử lý *@
+            <img src="@imageUrl"
+                 alt="@Model.name" class="img-fluid product-img-f">
+        </div>
+
+        <p class="product-brand mb-1">@Model.Brand.brandName</p>
+        <h5 class="product-name" title="@Model.name">@displayName</h5>
+
+        <div class="d-flex align-items-center mb-2">
+            @* Giả định Rating *@
+            <i class="fa fa-star text-warning me-1"></i>
+            <span class="text-muted small">(4.5/5)</span>
+        </div>
+
+        <div class="d-flex align-items-center mb-3">
+            <span class="current-price me-3">@string.Format("{0:N0}₫", Model.price)</span>
+            @if (Model.costPrice.HasValue && Model.costPrice.Value > Model.price)
+            {
+                <span class="old-price">@string.Format("{0:N0}₫", Model.costPrice.Value)</span>
+            }
+        </div>
+
+        <div class="product-actions">
+            <a href="@Url.Action("Details", "Store", new { id = Model.productId })"
+               class="btn btn-outline-secondary product-btn-separated">
+                Xem chi tiết
+            </a>
+
+            <button type="button" class="btn btn-primary product-btn-icon-circle btn-add-to-cart" data-product-id="@Model.productId" title="Thêm vào giỏ">
+                <i class="fa fa-shopping-cart"></i>
+            </button>
+        </div>
+    </div>
+</div>

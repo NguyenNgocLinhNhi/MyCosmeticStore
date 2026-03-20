@@ -1,0 +1,53 @@
+﻿body {
+    background: #f7f7fb;
+    color: #222;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.site-header {
+    border-bottom: 1px solid #eee;
+}
+
+.small-banner img {
+    height: 120px;
+    object-fit: cover;
+}
+
+.cat-box {
+    background: #fff;
+    cursor: pointer;
+}
+
+    .cat-box .fa-2x {
+        color: #2b7be4;
+    }
+
+.product-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+    .product-card .card-body {
+        padding: .6rem;
+    }
+
+.brand-item {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    padding: 10px;
+}
+
+.flash-sale .product-card {
+    transition: transform .15s ease-in-out;
+}
+
+    .flash-sale .product-card:hover {
+        transform: translateY(-6px);
+    }
+
+.carousel .carousel-item img {
+    border-radius: 8px;
+}

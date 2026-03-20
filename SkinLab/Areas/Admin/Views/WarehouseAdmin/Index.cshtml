@@ -1,0 +1,76 @@
+﻿@model IEnumerable<SkinLab.Models.Warehouse>
+
+@{
+    ViewBag.Title = "Quản lý Kho Hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml"; // Giả định layout admin của bạn
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h2><i class="fas fa-warehouse"></i> Danh Sách Kho Hàng</h2>
+        <hr />
+    </div>
+</div>
+
+<p>
+    <a href="@Url.Action("Create")" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Thêm Kho Mới
+    </a>
+</p>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.warehouseName)</th>
+                <th>@Html.DisplayNameFor(model => model.warehouseName)</th>
+                <th>Quản lý Kho</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.warehouseName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Account)
+                        </td>
+                        <td>
+                            @{
+                                // Lấy tên người quản lý: UserProfile.fullName
+                                // (Giả định rằng Account có thuộc tính Navigation là UserProfile)
+                                var managerName = item.Account?.UserProfile?.fullName ?? item.Account?.username ?? "Chưa gán";
+                            }
+                            @managerName
+                            <span class="badge badge-secondary">ID: @Html.DisplayFor(modelItem => item.managerId)</span>
+                        </td>
+                        <td class="text-center" style="width: 150px;">
+                            <a href="@Url.Action("Edit", new { id = item.warehouseId })" class="btn btn-sm btn-warning" title="Sửa">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="@Url.Action("Details", new { id = item.warehouseId })" class="btn btn-sm btn-info" title="Chi tiết">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            <a href="@Url.Action("Delete", new { id = item.warehouseId })" class="btn btn-sm btn-danger" title="Xóa">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center">
+                        <p class="alert alert-info">Không có kho hàng nào được tìm thấy.</p>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

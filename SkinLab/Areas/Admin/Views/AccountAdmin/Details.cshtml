@@ -1,0 +1,63 @@
+﻿@model SkinLab.Models.ViewModels.AccountVM
+@{
+    ViewBag.Title = "Xem chi tiết khách hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Xem chi tiết khách hàng</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card shadow-sm p-4">
+                <h3 class="card-title fw-bold text-primary mb-4">Thông tin: @Model.CustomerName</h3>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tên khách hàng:</label>
+                        <p class="form-control-static form-control bg-light">@Model.CustomerName</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Email:</label>
+                        <p class="form-control-static form-control bg-light">@Model.email</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">SĐT:</label>
+                        <p class="form-control-static form-control bg-light">@Model.CustomerPhone</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tên đăng nhập:</label>
+                        <p class="form-control-static form-control bg-light">@Model.username</p>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Ngày sinh:</label>
+                        <p class="form-control-static form-control bg-light">@(Model.CustomerBirthDate.HasValue ? Model.CustomerBirthDate.Value.ToString("dd/MM/yyyy") : "N/A")</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Trạng thái:</label>
+                        <p class="form-control-static form-control bg-light">
+                            <span class="badge @(Model.status == "Active" ? "bg-success" : "bg-danger")">@Model.status</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Địa chỉ:</label>
+                    <p class="form-control-static form-control bg-light">@Model.CustomerAddress</p>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <a href="@Url.Action("Index")" class="btn btn-secondary me-2">Quay lại</a>
+                    <a href="@Url.Action("OrderHistory", new { id = Model.accountId })" class="btn btn-primary">Lịch sử mua hàng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
